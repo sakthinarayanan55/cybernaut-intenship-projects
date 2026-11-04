@@ -1,0 +1,455 @@
+{% extends "base.html" %}
+
+{% block title %}Academic Profile: {{ student.name }} ({{ student.student_id }}) - EduVision AI{% endblock %}
+
+{% block content %}
+<!-- Top Header Bar -->
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+  <div>
+    <div class="d-flex align-items-center gap-2 mb-1">
+      {% if session.get('role') in ['admin', 'faculty'] %}
+      <a href="{{ url_for('students') }}" class="text-muted text-decoration-none small">
+        <i class="bi bi-arrow-left"></i> Students Directory
+      </a>
+      <span class="text-muted small">/</span>
+      {% endif %}
+      <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1">
+        {% if session.get('role') == 'student' %}
+          <i class="bi bi-person-badge me-1"></i> My Academic Record
+        {% else %}
+          <i class="bi bi-mortarboard me-1"></i> Academic 360° Profile
+        {% endif %}
+      </span>
+      <span class="text-muted small">Semester {{ student.semester }}</span>
+    </div>
+    <h2 class="h4 fw-bold mb-1 d-flex align-items-center flex-wrap gap-2 text-dark">
+      <span>{{ student.name }}</span>
+      <span class="badge bg-primary-subtle text-primary border border-primary-subtle fs-6 fw-normal">{{ student.student_id }}</span>
+      <span class="badge bg-secondary-subtle fs-6 fw-normal">{{ student.department }}</span>
+    </h2>
+    <div class="small text-muted">
+      <i class="bi bi-envelope-at me-1 text-primary"></i> Parent Email: <strong class="text-dark">{{ student.parent_email }}</strong>
+      <span class="mx-2">&bull;</span>
+      <i class="bi bi-gender-ambiguous me-1"></i> {{ student.gender }}, Age: {{ student.age }}
+    </div>
+  </div>
+  
+  <div class="d-flex gap-2 flex-wrap">
+    <!-- Download PDF / Print -->
+    <button type="button" class="btn btn-sm btn-outline-interactive" onclick="window.print()" title="Print or Save as Official PDF Report">
+      <i class="bi bi-printer-fill me-1"></i> Print / PDF
+    </button>
+    <!-- Download CSV Report -->
+    <a href="{{ url_for('download_student_report', student_id=student.student_id) }}" class="btn btn-sm btn-outline-interactive" title="Download Official Report Card">
+      <i class="bi bi-download me-1 text-cyan"></i> Export CSV
+    </a>
+    {% if session.get('role') in ['admin', 'faculty'] %}
+    <!-- Edit Student Profile -->
+    <a href="{{ url_for('edit_student', student_id=student.student_id) }}" class="btn btn-sm btn-outline-interactive" title="Edit Student Marks & Records">
+      <i class="bi bi-pencil-square me-1 text-warning"></i> Edit Profile
+    </a>
+    <!-- Send Email to Parent -->
+    <button type="button" class="btn btn-sm btn-success-gradient" data-bs-toggle="modal" data-bs-target="#parentEmailDetailModal">
+      <i class="bi bi-send-fill me-1"></i> Parent Advisory
+    </button>
+    <!-- Log Intervention Action -->
+    <button type="button" class="btn btn-sm btn-primary-gradient" data-bs-toggle="modal" data-bs-target="#recordInterventionModal">
+      <i class="bi bi-shield-plus me-1"></i> Log Intervention
+    </button>
+    <!-- Remove Student Profile -->
+    <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteStudentDetailModal" title="Remove Student Profile">
+      <i class="bi bi-trash3"></i>
+    </button>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Primary Prediction & Risk Overview Card (4 Aligned Equal Columns) -->
+<div class="card mb-3 p-3 p-md-4">
+  <div class="row g-3 align-items-center">
+    <!-- Col 1: Projected Outcome -->
+    <div class="col-sm-6 col-lg-3 border-end">
+      <div class="metric-label mb-1">Projected Outcome</div>
+      <div class="d-flex align-items-center gap-2">
+        {% if student.latest_prediction == 'High' %}
+          <span class="badge bg-success-subtle text-success fs-5 px-3 py-1 border border-success-subtle">
+            <i class="bi bi-trophy-fill me-1"></i> HIGH
+          </span>
+        {% elif student.latest_prediction == 'Average' %}
+          <span class="badge bg-primary-subtle text-primary fs-5 px-3 py-1 border border-primary-subtle">
+            <i class="bi bi-graph-up me-1"></i> AVERAGE
+          </span>
+        {% else %}
+          <span class="badge bg-danger-subtle text-danger fs-5 px-3 py-1 border border-danger-subtle">
+            <i class="bi bi-exclamation-octagon-fill me-1"></i> LOW
+          </span>
+        {% endif %}
+      </div>
+      <div class="text-muted small mt-1">End-Semester Grade Projection</div>
+    </div>
+
+    <!-- Col 2: Risk Classification -->
+    <div class="col-sm-6 col-lg-3 border-end">
+      <div class="metric-label mb-1">Risk Classification</div>
+      <div>
+        {% if student.latest_risk_level == 'HIGH RISK' %}
+          <span class="badge badge-risk badge-risk-high fs-6 py-1 px-3">
+            <i class="bi bi-shield-exclamation"></i> HIGH RISK
+          </span>
+        {% elif student.latest_risk_level == 'MEDIUM RISK' %}
+          <span class="badge badge-risk badge-risk-medium fs-6 py-1 px-3">
+            <i class="bi bi-exclamation-triangle"></i> MEDIUM RISK
+          </span>
+        {% else %}
+          <span class="badge badge-risk badge-risk-low fs-6 py-1 px-3">
+            <i class="bi bi-shield-check"></i> LOW RISK
+          </span>
+        {% endif %}
+      </div>
+      <div class="text-muted small mt-1">Diagnostic Score: <strong class="text-dark">{{ risk_data.risk_score }}/100</strong></div>
+    </div>
+
+    <!-- Col 3: Model Confidence -->
+    <div class="col-sm-6 col-lg-3 border-end">
+      <div class="metric-label mb-1">Model Confidence</div>
+      <div class="fs-4 fw-bold text-dark">
+        {{ student.latest_confidence or 85.0 }}%
+      </div>
+      <div class="progress mt-1 bg-light border" style="height: 6px;">
+        <div class="progress-bar bg-primary" role="progressbar" style="width: {{ student.latest_confidence or 85 }}%;"></div>
+      </div>
+      <div class="text-muted small mt-1">Ensemble Probability</div>
+    </div>
+
+    <!-- Col 4: Attendance Standing -->
+    <div class="col-sm-6 col-lg-3">
+      <div class="metric-label mb-1">Attendance Standing</div>
+      <div class="fs-4 fw-bold {% if student.attendance_percentage < 75 %}text-danger{% else %}text-success{% endif %}">
+        {{ student.attendance_percentage }}%
+      </div>
+      <div class="small {% if student.attendance_percentage < 75 %}text-danger{% else %}text-muted{% endif %} mt-1">
+        {% if student.attendance_percentage < 75 %}
+          <i class="bi bi-exclamation-circle-fill me-1"></i> Below 75% threshold
+        {% else %}
+          <i class="bi bi-check-circle-fill text-success me-1"></i> Complies with 75% rule
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Continuous Academic Indicators Grid (9 Aligned Equal Pills) -->
+<div class="card mb-3 p-3 p-md-4">
+  <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+    <h3 class="chart-title">
+      <i class="bi bi-mortarboard-fill text-primary"></i> Academic Assessment Indicators & Arrears
+    </h3>
+    <span class="badge bg-secondary-subtle">Continuous Tracking</span>
+  </div>
+
+  <div class="row g-2">
+    <!-- Stat 1: Class Attendance -->
+    <div class="col-6 col-md-4 col-xl-4">
+      <div class="result-stat-pill">
+        <div class="small text-muted">Class Attendance</div>
+        <div class="fw-bold fs-5 {% if student.attendance_percentage < 75 %}text-danger{% else %}text-dark{% endif %}">
+          {{ student.attendance_percentage }}%
+        </div>
+      </div>
+    </div>
+
+    <!-- Stat 2: Prev Sem CGPA -->
+    <div class="col-6 col-md-4 col-xl-4">
+      <div class="result-stat-pill">
+        <div class="small text-muted">Prev Sem CGPA</div>
+        <div class="fw-bold fs-5 text-primary">
+          {{ (student.previous_semester_percentage / 9.5)|round(2) }} <span class="fs-6 text-muted">/ 10</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stat 3: IA 1 -->
+    <div class="col-6 col-md-4 col-xl-4">
+      <div class="result-stat-pill">
+        <div class="small text-muted">Internal Exam 1</div>
+        <div class="fw-bold fs-5 text-dark">{{ student.internal_exam_1 }} <span class="fs-6 text-muted">/ 100</span></div>
+      </div>
+    </div>
+
+    <!-- Stat 4: IA 2 -->
+    <div class="col-6 col-md-4 col-xl-4">
+      <div class="result-stat-pill">
+        <div class="small text-muted">Internal Exam 2</div>
+        <div class="fw-bold fs-5 text-dark">{{ student.internal_exam_2 }} <span class="fs-6 text-muted">/ 100</span></div>
+      </div>
+    </div>
+
+    <!-- Stat 5: IA Average -->
+    <div class="col-6 col-md-4 col-xl-4">
+      <div class="result-stat-pill">
+        <div class="small text-muted">Continuous Assessment Avg</div>
+        <div class="fw-bold fs-5 text-primary">
+          {{ ((student.internal_exam_1 + student.internal_exam_2) / 2.0)|round(1) }} <span class="fs-6 text-muted">/ 100</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stat 6: Standing Backlogs -->
+    <div class="col-6 col-md-4 col-xl-4">
+      <div class="result-stat-pill">
+        <div class="small text-muted">Standing Backlogs</div>
+        <div class="fw-bold fs-5 {% if student.backlogs > 0 %}text-danger{% else %}text-success{% endif %}">
+          {% if student.backlogs > 0 %}{{ student.backlogs }} Arrear(s){% else %}0 (All Clear){% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Stat 7: Past Failures -->
+    <div class="col-6 col-md-4 col-xl-4">
+      <div class="result-stat-pill">
+        <div class="small text-muted">History of Backlogs</div>
+        <div class="fw-bold fs-5 {% if student.previous_failures > 0 %}text-warning{% else %}text-dark{% endif %}">
+          {{ student.previous_failures }} Past Failure(s)
+        </div>
+      </div>
+    </div>
+
+    <!-- Stat 8: Assignment Average -->
+    <div class="col-6 col-md-4 col-xl-4">
+      <div class="result-stat-pill">
+        <div class="small text-muted">Assignment Average</div>
+        <div class="fw-bold fs-5 text-dark">{{ student.assignment_average }} <span class="fs-6 text-muted">/ 100</span></div>
+      </div>
+    </div>
+
+    <!-- Stat 9: Lab Score -->
+    <div class="col-6 col-md-4 col-xl-4">
+      <div class="result-stat-pill">
+        <div class="small text-muted">Laboratory Score</div>
+        <div class="fw-bold fs-5 text-dark">{{ student.lab_score }} <span class="fs-6 text-muted">/ 100</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Symmetrical Visual Diagnostics (2 Balanced Columns) -->
+<div class="row g-3 mb-4">
+  <!-- Left Column: Radar Chart + Trajectory -->
+  <div class="col-lg-6 d-flex flex-column gap-3">
+    <!-- Radar Chart -->
+    <div class="chart-card flex-grow-1">
+      <div class="card-header-clean">
+        <h3 class="chart-title">
+          <i class="bi bi-radar text-info"></i> Skill Competency Radar
+        </h3>
+        <span class="badge bg-secondary-subtle">6 Core Dimensions</span>
+      </div>
+      <div id="student-radar-chart" class="plotly-graph-div" style="height: 300px; width: 100%;"></div>
+    </div>
+
+    <!-- Assessment Trajectory Chart -->
+    <div class="chart-card">
+      <div class="card-header-clean">
+        <h3 class="chart-title">
+          <i class="bi bi-graph-up text-primary"></i> Assessment Progression Trajectory
+        </h3>
+        <span class="badge bg-secondary-subtle">IA1 &bull; IA2 &bull; Pre-Final</span>
+      </div>
+      <div id="student-trajectory-chart" class="plotly-graph-div" style="height: 240px; width: 100%;"></div>
+    </div>
+  </div>
+
+  <!-- Right Column: Model Continuous Indicators + Prescribed Interventions -->
+  <div class="col-lg-6 d-flex flex-column gap-3">
+    <!-- Decision Indicators -->
+    <div class="chart-card flex-grow-1">
+      <div class="card-header-clean">
+        <h3 class="chart-title">
+          <i class="bi bi-cpu text-primary"></i> Model Continuous Indicators
+        </h3>
+        <span class="badge bg-secondary-subtle">Diagnostic Drivers</span>
+      </div>
+      <p class="small text-muted mb-2">
+        Primary behavioral and assessment features steering model predictions:
+      </p>
+      <div class="d-flex flex-column gap-2">
+        {% for ind in latest_indicators %}
+        <div class="indicator-item {{ ind.status }} p-2">
+          <div>
+            <div class="fw-semibold small text-dark">{{ ind.indicator }}</div>
+            <div class="text-muted" style="font-size: 0.74rem;">{{ ind.note }}</div>
+          </div>
+          <div class="fw-bold text-dark">{{ ind.value }}</div>
+        </div>
+        {% else %}
+        <div class="text-muted small py-2">Continuous assessment records loaded.</div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Prescribed Interventions -->
+    <div class="chart-card">
+      <div class="card-header-clean">
+        <h3 class="chart-title">
+          <i class="bi bi-shield-check text-success"></i> Prescribed Early Interventions
+        </h3>
+        <span class="badge bg-success-subtle text-success border border-success-subtle">Targeted Action</span>
+      </div>
+      <div class="d-flex flex-column gap-2">
+        {% for interv in fresh_interventions %}
+        <div class="intervention-item priority-{{ interv.priority|lower }} p-2 mb-0">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="badge {% if interv.priority == 'High' %}bg-danger{% elif interv.priority == 'Medium' %}bg-warning text-dark{% else %}bg-success{% endif %} small">
+              {{ interv.priority }} Priority
+            </span>
+            <span class="small text-primary fw-semibold">{{ interv.type }}</span>
+          </div>
+          <div class="fw-semibold text-dark small mb-1">{{ interv.recommendation }}</div>
+          <div class="text-muted" style="font-size: 0.78rem;"><i class="bi bi-arrow-right-short text-primary"></i> {{ interv.action_plan }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Send Email to Parent -->
+{% if session.get('role') in ['admin', 'faculty'] %}
+<div class="modal fade" id="parentEmailDetailModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold text-dark">
+          <i class="bi bi-envelope-paper text-primary me-2"></i> Send Academic Advisory to Parent
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form method="POST" action="{{ url_for('send_parent_email', student_id=student.student_id) }}">
+        <div class="modal-body">
+          <p class="small text-muted mb-3">
+            Dispatch an official academic performance advisory to the student's parent/guardian with attendance, internal assessment scores, and AI projections.
+          </p>
+          <div class="mb-3">
+            <label class="form-label">Student</label>
+            <input type="text" class="form-control" value="{{ student.name }} ({{ student.student_id }})" readonly>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Parent's Mail ID</label>
+            <input type="email" class="form-control" name="parent_email" value="{{ student.parent_email }}" required>
+          </div>
+          <div class="p-3 rounded-3 border small" style="background: var(--bg-subtle);">
+            <div class="text-dark fw-semibold mb-1">Included Report Metrics:</div>
+            <div>&bull; Attendance: <strong class="text-dark">{{ student.attendance_percentage }}%</strong></div>
+            <div>&bull; IA 1: <strong class="text-dark">{{ student.internal_exam_1 }}</strong> | IA 2: <strong class="text-dark">{{ student.internal_exam_2 }}</strong></div>
+            <div>&bull; Prev Sem CGPA: <strong class="text-dark">{{ (student.previous_semester_percentage / 9.5)|round(2) }} / 10</strong></div>
+            <div>&bull; Projected Outcome: <strong class="text-dark">{{ student.latest_prediction }} ({{ student.latest_risk_level }})</strong></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm btn-outline-interactive" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-sm btn-success-gradient">
+            <i class="bi bi-send-fill me-1"></i> Send Official Email
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Record Intervention Action -->
+<div class="modal fade" id="recordInterventionModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold text-dark">
+          <i class="bi bi-shield-plus text-primary me-2"></i> Log Faculty Intervention
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form method="POST" action="{{ url_for('interventions') }}">
+        <input type="hidden" name="student_id" value="{{ student.student_id }}">
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Intervention Action</label>
+            <textarea class="form-control" name="action_taken" rows="2" placeholder="e.g. Conducted 1-on-1 counseling, assigned remedial practice for IA2..." required></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Faculty Advisory Note</label>
+            <textarea class="form-control" name="faculty_note" rows="2" placeholder="Private faculty notes on student progress..."></textarea>
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label class="form-label">Status</label>
+              <select class="form-select" name="status">
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+                <option value="Pending">Pending</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="form-label">Follow-Up Date</label>
+              <input type="date" class="form-control" name="follow_up_date">
+            </div>
+          </div>
+          <input type="hidden" name="recommendation" value="Personal faculty counseling and remedial academic tracking.">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm btn-outline-interactive" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-sm btn-primary-gradient">Save Intervention Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Student Confirmation Modal -->
+<div class="modal fade" id="deleteStudentDetailModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-danger fw-bold d-flex align-items-center gap-2">
+          <i class="bi bi-exclamation-triangle-fill"></i>
+          Permanently Remove Student Profile
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form method="POST" action="{{ url_for('delete_student', student_id=student.student_id) }}">
+        <div class="modal-body">
+          <p class="text-dark mb-2">
+            Are you sure you want to permanently remove the complete profile for:
+          </p>
+          <div class="p-3 rounded-3 border mb-3" style="background: var(--bg-subtle);">
+            <div class="fw-bold text-dark fs-5">{{ student.name }}</div>
+            <div class="text-muted small">Student ID: <strong class="text-primary">{{ student.student_id }}</strong> &bull; Dept: {{ student.department }}</div>
+          </div>
+          <div class="alert alert-danger py-2 small mb-0">
+            <i class="bi bi-shield-slash-fill me-1"></i>
+            <strong>Warning:</strong> This action will permanently remove this student's complete academic record, continuous assessment marks, historical predictions, and intervention logs.
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm btn-outline-interactive" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-sm btn-danger px-3">
+            <i class="bi bi-trash3-fill me-1"></i> Confirm & Delete Profile
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  {% if charts.radar %}
+    renderPlotlyChart("student-radar-chart", {{ charts.radar|safe }});
+  {% endif %}
+  
+  {% if charts.trajectory %}
+    renderPlotlyChart("student-trajectory-chart", {{ charts.trajectory|safe }});
+  {% endif %}
+});
+</script>
+{% endblock %}

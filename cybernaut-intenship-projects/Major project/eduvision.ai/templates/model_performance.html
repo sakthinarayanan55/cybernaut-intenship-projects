@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+
+{% block title %}Machine Learning Model Diagnostics - EduVision AI{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+  <div>
+    <h2 class="h4 fw-bold mb-1 d-flex align-items-center gap-2 text-dark">
+      <i class="bi bi-cpu-fill text-primary"></i> Machine Learning Model Performance & Diagnostics
+    </h2>
+    <p class="text-muted small mb-0">Multi-classifier evaluation, confusion matrix heatmaps, feature importance weights, and selection criteria.</p>
+  </div>
+  <div class="d-flex gap-2 align-items-center">
+    <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 fs-6">
+      <i class="bi bi-check-circle-fill me-1"></i> Deployed Model: {{ metrics.selected_model }}
+    </span>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-sm btn-outline-interactive">
+      <i class="bi bi-grid-1x2 me-1"></i> Dashboard
+    </a>
+  </div>
+</div>
+
+<!-- Dataset & Pipeline Specifications Grid (4 Aligned Cards) -->
+<div class="row g-3 mb-3">
+  <div class="col-sm-6 col-lg-3">
+    <div class="metric-card">
+      <div class="metric-label">Dataset Population</div>
+      <div class="metric-value">{{ metrics.dataset_size }}</div>
+      <div class="small text-muted mt-1">Anonymized Engineering Records</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="metric-card">
+      <div class="metric-label">Train / Test Split</div>
+      <div class="metric-value">{{ metrics.train_records }} / {{ metrics.test_records }}</div>
+      <div class="small text-muted mt-1">80% Train / 20% Stratified Test</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="metric-card">
+      <div class="metric-label">Input Features</div>
+      <div class="metric-value">{{ metrics.feature_count }}</div>
+      <div class="small text-muted mt-1">Academic, Behavioral & Encoded</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="metric-card">
+      <div class="metric-label">Target Classes</div>
+      <div class="metric-value">{{ metrics.target_classes|length }}</div>
+      <div class="small text-muted mt-1">{{ metrics.target_classes|join(' | ') }}</div>
+    </div>
+  </div>
+</div>
+
+<!-- Model Selection Criterion Banner -->
+<div class="alert alert-info p-3 mb-3 d-flex align-items-center gap-3">
+  <div class="p-2 rounded-3 text-info shadow-sm d-flex align-items-center justify-content-center" style="background: var(--bg-card); width: 44px; height: 44px; flex-shrink: 0;">
+    <i class="bi bi-award-fill fs-4"></i>
+  </div>
+  <div class="flex-grow-1">
+    <div class="fw-bold mb-1 text-dark">Selection Decision: {{ metrics.selected_model }}</div>
+    <div class="small text-muted mb-0">
+      Candidate models were benchmarked on a stratified 20% held-out test partition. 
+      <strong class="text-primary">{{ metrics.selected_model }}</strong> was automatically chosen based on 
+      <strong class="text-primary">{{ metrics.selection_criterion }}</strong>, ensuring high sensitivity and precision across all performance cohorts.
+    </div>
+  </div>
+</div>
+
+<!-- Section 1: Comparative Metric Benchmark Chart & Multi-Classifier Table -->
+<div class="card-table-wrapper mb-3 p-3">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom">
+    <h3 class="chart-title">
+      <i class="bi bi-bar-chart-fill text-primary"></i> Multi-Classifier Benchmark Comparison
+    </h3>
+    <span class="badge bg-secondary-subtle">Evaluated on {{ metrics.test_records }} Held-Out Samples</span>
+  </div>
+
+  <!-- Grouped Bar Chart -->
+  <div class="mb-3">
+    <div id="chart-model-comparison" style="height: 310px; width: 100%;"></div>
+  </div>
+
+  <!-- Comparison Data Table -->
+  <div class="table-responsive">
+    <table class="table table-custom align-middle">
+      <thead>
+        <tr>
+          <th>Algorithm Candidate</th>
+          <th>Test Accuracy</th>
+          <th>Precision (Weighted)</th>
+          <th>Recall (Weighted)</th>
+          <th>F1-Score (Weighted)</th>
+          <th>Pipeline Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in metrics.comparison_table %}
+        <tr class="{% if m.is_selected %}table-success-subtle bg-success-subtle{% endif %}">
+          <td class="fw-bold text-dark">
+            {{ m.model }}
+            {% if m.is_selected %}
+              <span class="badge bg-success ms-1 small"><i class="bi bi-check-lg"></i> Optimal</span>
+            {% endif %}
+          </td>
+          <td>{{ (m.accuracy * 100)|round(2) }}%</td>
+          <td>{{ (m.precision * 100)|round(2) }}%</td>
+          <td>{{ (m.recall * 100)|round(2) }}%</td>
+          <td class="fw-bold text-primary">{{ (m.f1_score * 100)|round(2) }}%</td>
+          <td>
+            {% if m.is_selected %}
+              <span class="badge bg-success-subtle text-success border border-success-subtle">
+                <i class="bi bi-cpu me-1"></i> Active Pipeline
+              </span>
+            {% else %}
+              <span class="text-muted small">Evaluated</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Section 2: Deep Diagnostics - Confusion Matrix & Feature Importances (2 Equal Symmetrical Columns) -->
+<div class="row g-3 mb-3">
+  <!-- Chart 1: Confusion Matrix -->
+  <div class="col-lg-6">
+    <div class="chart-card">
+      <div class="card-header-clean">
+        <h3 class="chart-title">
+          <i class="bi bi-grid-3x3 text-primary"></i> Multi-Class Confusion Matrix
+        </h3>
+        <span class="badge bg-secondary-subtle">{{ metrics.selected_model }}</span>
+      </div>
+      <div id="chart-confusion-matrix" style="height: 330px; width: 100%;"></div>
+      <div class="small text-muted text-center mt-2">
+        Diagonal cells indicate correctly predicted instances across High, Average, and Low cohorts.
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart 2: Feature Importance Weights -->
+  <div class="col-lg-6">
+    <div class="chart-card">
+      <div class="card-header-clean">
+        <h3 class="chart-title">
+          <i class="bi bi-bar-chart-steps text-info"></i> Key Feature Importance Weights
+        </h3>
+        <span class="badge bg-secondary-subtle">Explainability</span>
+      </div>
+      <div id="chart-feature-importance" style="height: 330px; width: 100%;"></div>
+      <div class="small text-muted text-center mt-2">
+        Relative predictive contribution from Gini impurity reduction across ensemble decision trees.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Section 3: Class Distribution & Preprocessing Documentation (2 Equal Symmetrical Columns) -->
+<div class="row g-3 mb-3">
+  <!-- Class Distribution -->
+  <div class="col-lg-6">
+    <div class="card h-100 p-3">
+      <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+        <h4 class="chart-title">
+          <i class="bi bi-pie-chart-fill text-warning"></i> Class Distribution & Imbalance
+        </h4>
+        <span class="badge bg-secondary-subtle">{{ metrics.dataset_size }} Total Students</span>
+      </div>
+      <div class="row g-2 mb-3">
+        {% for cls_name, cls_cnt in metrics.class_distribution.items() %}
+        <div class="col-4">
+          <div class="p-2 rounded-3 text-center border" style="background: var(--bg-subtle);">
+            <div class="small text-muted fw-semibold">{{ cls_name }}</div>
+            <div class="fw-bold fs-5 text-dark">{{ cls_cnt }}</div>
+            <div class="extra-small text-muted">{{ ((cls_cnt / metrics.dataset_size) * 100)|round(1) }}%</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <p class="small text-muted mb-0">
+        In real-world grading cohorts, 'Average' forms the bulk, while 'Low' represents an urgent ~8% minority.
+        To mitigate bias without synthetic artifact distortion, models utilize <code>class_weight="balanced"</code> to penalize misclassifications proportionally.
+      </p>
+    </div>
+  </div>
+
+  <!-- Pipeline & Target Leakage Prevention -->
+  <div class="col-lg-6">
+    <div class="card h-100 p-3">
+      <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+        <h4 class="chart-title">
+          <i class="bi bi-shield-check text-success"></i> Pipeline Architecture & Safeguards
+        </h4>
+        <span class="badge bg-success-subtle text-success">Leakage-Free</span>
+      </div>
+      <ul class="small text-muted mb-0 list-unstyled d-flex flex-column gap-2">
+        <li class="d-flex align-items-start gap-2">
+          <i class="bi bi-check2-circle text-success mt-1"></i>
+          <div><strong>Zero Target Leakage:</strong> <code>final_exam_score</code> is strictly excluded from all training and inference feature sets.</div>
+        </li>
+        <li class="d-flex align-items-start gap-2">
+          <i class="bi bi-check2-circle text-success mt-1"></i>
+          <div><strong>Numerical Preprocessing:</strong> Handled via <code>SimpleImputer(strategy='median')</code> followed by <code>StandardScaler()</code>.</div>
+        </li>
+        <li class="d-flex align-items-start gap-2">
+          <i class="bi bi-check2-circle text-success mt-1"></i>
+          <div><strong>Categorical Preprocessing:</strong> Handled via <code>SimpleImputer(strategy='most_frequent')</code> followed by <code>OneHotEncoder(handle_unknown='ignore')</code>.</div>
+        </li>
+        <li class="d-flex align-items-start gap-2">
+          <i class="bi bi-check2-circle text-success mt-1"></i>
+          <div><strong>Model Artifact:</strong> Serialized using <code>joblib</code> pipeline at <code>models/student_performance_model.pkl</code>.</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  {% if charts.model_comparison_chart %}
+    renderPlotlyChart("chart-model-comparison", {{ charts.model_comparison_chart|safe }});
+  {% endif %}
+
+  {% if charts.confusion_matrix %}
+    renderPlotlyChart("chart-confusion-matrix", {{ charts.confusion_matrix|safe }});
+  {% endif %}
+
+  {% if charts.feature_importance %}
+    renderPlotlyChart("chart-feature-importance", {{ charts.feature_importance|safe }});
+  {% endif %}
+});
+</script>
+{% endblock %}
