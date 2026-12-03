@@ -19,6 +19,11 @@ if not IS_VERCEL:
     load_dotenv(BASE_DIR / ".env")
 
 DEBUG = env_bool("DJANGO_DEBUG", default=not IS_VERCEL)
+DEMO_PORTAL_MODE = env_bool("VC_DEMO_PORTAL_MODE", default=IS_VERCEL)
+DEFAULT_DEMO_PASSWORD = os.environ.get(
+    "DEMO_SEED_PASSWORD",
+    "Volunteer@2026" if IS_VERCEL else "",
+).strip()
 SECRET_KEY = resolve_secret_key(debug=DEBUG, is_vercel=IS_VERCEL)
 
 ALLOWED_HOSTS = build_allowed_hosts(is_vercel=IS_VERCEL)

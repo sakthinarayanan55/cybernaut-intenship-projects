@@ -127,8 +127,8 @@ class SyntheticVolunteerRegistrationForm(forms.Form):
         chosen = (self.cleaned_data.get("portal_role") or "").strip() or PortalRole.VOLUNTEER
         if chosen not in PortalRole.values:
             raise forms.ValidationError("Select a valid account role.")
-        # In production mode (DEBUG=False), public registration safely locks to Volunteer.
-        if not settings.DEBUG:
+        # In strict production mode, public registration safely locks to Volunteer.
+        if not (settings.DEBUG or getattr(settings, "DEMO_PORTAL_MODE", False)):
             return PortalRole.VOLUNTEER
         return chosen
 

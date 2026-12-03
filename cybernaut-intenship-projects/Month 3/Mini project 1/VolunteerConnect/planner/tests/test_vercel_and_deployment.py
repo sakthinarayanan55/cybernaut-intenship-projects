@@ -1,11 +1,17 @@
 """Tests for Vercel serverless configuration, host/CSRF trust, static serving, and DB fallback."""
+import io
+import os
 from pathlib import Path
 import tempfile
+from unittest import mock
 
+from django.contrib.auth import get_user_model
 from django.core.exceptions import ImproperlyConfigured
+from django.core.management import call_command
 from django.test import Client, SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
 
+from planner.models import PortalRole
 from volunteerconnect.runtime import (
     build_allowed_hosts,
     build_csrf_trusted_origins,
@@ -112,3 +118,52 @@ class VercelHttpRoutingTests(TestCase):
             HTTP_X_FORWARDED_PROTO="https",
         )
         self.assertEqual(css_resp.status_code, 200)
+
+    @override_settings(
+        DEBUG=False,
+        IS_VERCEL=True,
+        DEMO_PORTAL_MODE=True,
+        DEFAULT_DEMO_PASSWORD="Volunteer@2026",
+        ALLOWED_HOSTS=["127.0.0.1", "localhost", ".vercel.app"],
+        CSRF_TRUSTED_ORIGINS=["https://*.vercel.app"],
+    )
+    def test_vercel_demo_accounts_and_registration_role_options_visible(self):
+        call_command("seed_demo", "--reset", "--password", "Volunteer@2026", stdout=io.StringIO())
+        env_without_override = {k: v for k, v in os.environ.items() if k != "DEMO_SEED_PASSWORD"}
+        with mock.patch.dict(os.environ, env_without_override, clear=True):
+            client = Client()
+            login_resp = client.get(
+                reverse("login"),
+                HTTP_HOST="volunteerconnect-theta.vercel.app",
+                HTTP_X_FORWARDED_PROTO="https",
+            )
+            self.assertEqual(login_resp.status_code, 200)
+            for username in ("admin_vc", "raj_org", "maya_lead", "alice_vol", "bob_vol", "neha_vol"):
+                self.assertContains(login_resp, username)
+            self.assertContains(login_resp, "js-demo-login")
+
+            reg_resp = client.get(
+                reverse("register"),
+                HTTP_HOST="volunteerconnect-theta.vercel.app",
+                HTTP_X_FORWARDED_PROTO="https",
+            )
+            self.assertEqual(reg_resp.status_code, 200)
+            self.assertContains(reg_resp, 'name="portal_role"')
+            for role_val in PortalRole.values:
+                self.assertContains(reg_resp, f'value="{role_val}"')
+
+            post_reg = client.post(
+                reverse("register"),
+                data={
+                    "username": "vercel_demo_lead",
+                    "display_name": "Vercel Demo Lead",
+                    "portal_role": PortalRole.ZONE_LEAD,
+                    "password": "StrongPassword!2026",
+                    "confirm_password": "StrongPassword!2026",
+                },
+                HTTP_HOST="volunteerconnect-theta.vercel.app",
+                HTTP_X_FORWARDED_PROTO="https",
+            )
+            self.assertEqual(post_reg.status_code, 302)
+            created_user = get_user_model().objects.get(username="vercel_demo_lead")
+            self.assertEqual(created_user.profile.role, PortalRole.ZONE_LEAD)

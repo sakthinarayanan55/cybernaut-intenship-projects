@@ -453,8 +453,14 @@ def login_view(request):
             messages.error(request, "Invalid username or password.")
 
     demo_accounts = []
-    demo_password = os.environ.get("DEMO_SEED_PASSWORD", "").strip()
-    if settings.DEBUG and demo_password:
+    demo_enabled = settings.DEBUG or getattr(settings, "DEMO_PORTAL_MODE", False)
+    if "DEMO_SEED_PASSWORD" in os.environ:
+        demo_password = os.environ.get("DEMO_SEED_PASSWORD", "").strip()
+    elif demo_enabled:
+        demo_password = getattr(settings, "DEFAULT_DEMO_PASSWORD", "").strip()
+    else:
+        demo_password = ""
+    if demo_enabled and demo_password:
         seeded_order = ["admin_vc", "raj_org", "maya_lead", "alice_vol", "bob_vol", "neha_vol"]
         by_username = {
             v.user.username: v
@@ -531,7 +537,7 @@ def register_view(request):
             "form": form,
             "zones": Zone.objects.filter(is_active=True).order_by("code"),
             "role_choices": _known_role_options(),
-            "debug_mode": settings.DEBUG,
+            "debug_mode": settings.DEBUG or getattr(settings, "DEMO_PORTAL_MODE", False),
         },
     )
 
