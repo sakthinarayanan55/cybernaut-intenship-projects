@@ -2,34 +2,31 @@
 from pathlib import Path
 import os
 
-from django.core.exceptions import ImproperlyConfigured
-from django.core.management.utils import get_random_secret_key
 from dotenv import load_dotenv
 
+from .runtime import (
+    build_allowed_hosts,
+    build_csrf_trusted_origins,
+    build_databases_config,
+    env_bool,
+    is_vercel_env,
+    resolve_secret_key,
+)
+
 BASE_DIR = Path(__file__).resolve().parent.parent
-load_dotenv(BASE_DIR / ".env")
+IS_VERCEL = is_vercel_env()
+if not IS_VERCEL:
+    load_dotenv(BASE_DIR / ".env")
 
+DEBUG = env_bool("DJANGO_DEBUG", default=not IS_VERCEL)
+SECRET_KEY = resolve_secret_key(debug=DEBUG, is_vercel=IS_VERCEL)
 
-def _env_bool(name: str, default: bool = False) -> bool:
-    val = os.environ.get(name)
-    if val is None or val.strip() == "":
-        return default
-    return val.strip().lower() in {"1", "true", "yes", "on"}
+ALLOWED_HOSTS = build_allowed_hosts(is_vercel=IS_VERCEL)
+CSRF_TRUSTED_ORIGINS = build_csrf_trusted_origins(is_vercel=IS_VERCEL)
 
-
-DEBUG = _env_bool("DJANGO_DEBUG", default=True)
-
-SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "").strip()
-if not SECRET_KEY:
-    if DEBUG:
-        SECRET_KEY = get_random_secret_key()
-    else:
-        raise ImproperlyConfigured(
-            "DJANGO_SECRET_KEY environment variable must be set when DJANGO_DEBUG is False."
-        )
-
-_raw_hosts = os.environ.get("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost")
-ALLOWED_HOSTS = [host.strip() for host in _raw_hosts.split(",") if host.strip()]
+if IS_VERCEL:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    USE_X_FORWARDED_HOST = True
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -43,6 +40,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -72,21 +70,7 @@ TEMPLATES = [
 WSGI_APPLICATION = "volunteerconnect.wsgi.application"
 ASGI_APPLICATION = "volunteerconnect.asgi.application"
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-        "OPTIONS": {
-            "timeout": 20,
-            "transaction_mode": "IMMEDIATE",
-            "init_command": (
-                "PRAGMA journal_mode=WAL;"
-                "PRAGMA synchronous=NORMAL;"
-                "PRAGMA busy_timeout=20000;"
-            ),
-        },
-    }
-}
+DATABASES = build_databases_config(BASE_DIR, is_vercel=IS_VERCEL)
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
@@ -104,6 +88,16 @@ STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
+    },
+}
+WHITENOISE_USE_FINDERS = True
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 LOGIN_URL = "login"
@@ -119,8 +113,8 @@ X_FRAME_OPTIONS = "DENY"
 SECURE_CONTENT_TYPE_NOSNIFF = True
 
 if not DEBUG:
-    SESSION_COOKIE_SECURE = _env_bool("DJANGO_COOKIE_SECURE", default=True)
-    CSRF_COOKIE_SECURE = _env_bool("DJANGO_COOKIE_SECURE", default=True)
+    SESSION_COOKIE_SECURE = env_bool("DJANGO_COOKIE_SECURE", default=True)
+    CSRF_COOKIE_SECURE = env_bool("DJANGO_COOKIE_SECURE", default=True)
 
 LOGGING = {
     "version": 1,

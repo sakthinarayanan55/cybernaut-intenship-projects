@@ -72,4 +72,14 @@ python manage.py runserver
 python manage.py test -v 2
 ```
 
-All 23 automated checks cover database constraints, predictable IDs, multi-threaded simultaneous last-seat races, time overlaps, custom role approval, mid-session capacity updates, optimistic version locks, idempotency replay/conflict, role-separated workspace access control, Admin account/password creation, CSRF protection, CSV formula sanitization, and live state sync.
+All automated checks cover database constraints, predictable IDs, multi-threaded simultaneous last-seat races, time overlaps, custom role approval, mid-session capacity updates, optimistic version locks, idempotency replay/conflict, role-separated workspace access control, Admin account/password creation, CSRF protection, CSV formula sanitization, live state sync, and Vercel runtime configuration.
+
+---
+
+## Deploying to Vercel
+
+VolunteerConnect supports Vercel's zero-configuration Django runtime out of the box:
+
+- Set the Vercel Project **Root Directory** to `cybernaut-intenship-projects/Month 3/Mini project 1/VolunteerConnect`.
+- `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, proxy SSL headers (`X-Forwarded-Proto`), WhiteNoise static serving, and writable `/tmp/db.sqlite3` initialization are handled automatically when running on Vercel.
+- For persistent production storage across serverless instances, configure `DATABASE_URL` (PostgreSQL, e.g. Neon or Supabase) and `DJANGO_SECRET_KEY` in **Vercel Project Settings -> Environment Variables**, then run `python manage.py migrate` against your production database. Without `DATABASE_URL`, Vercel falls back to an ephemeral `/tmp/db.sqlite3` copy per serverless instance.

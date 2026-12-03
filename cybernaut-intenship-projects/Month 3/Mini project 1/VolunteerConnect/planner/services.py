@@ -1668,7 +1668,6 @@ def delete_announcement(
             )
         ann = (
             Announcement.objects.select_for_update()
-            .select_related("zone", "shift__zone", "event")
             .filter(code=announcement_code)
             .first()
         )
