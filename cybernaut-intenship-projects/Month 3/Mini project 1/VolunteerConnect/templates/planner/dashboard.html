@@ -1,0 +1,269 @@
+{% extends "base.html" %}
+{% block title %}{% if portal_perms.is_coordinator %}Live Shift Board{% else %}Volunteer Portal{% endif %} | {{ APP_TITLE }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <div class="page-eyebrow">
+      {% if portal_perms.is_coordinator %}Cross-Zone Roster{% else %}Volunteer Workspace{% endif %}
+    </div>
+    <h1 class="page-title">
+      {% if portal_perms.is_coordinator %}Live Shift Board{% else %}Volunteer Shift Portal{% endif %}
+    </h1>
+    <p class="page-subtitle">
+      {% if not portal_perms.is_coordinator %}
+        Approved Roles:
+        {% for r in approved_role_labels %}
+          <span class="badge badge-info">{{ r }}</span>
+        {% empty %}
+          <span class="badge badge-warning">Pending Role Approval</span>
+        {% endfor %}
+      {% else %}
+        Real-time vacancies, conflict checks, and live event coordination across all zones.
+      {% endif %}
+    </p>
+  </div>
+  <div class="page-actions">
+    {% if not portal_perms.is_coordinator %}
+      <a class="btn btn-primary btn-sm" href="{% url 'my_schedule' %}">My Schedule ({{ my_active_signups|length }})</a>
+    {% else %}
+      <a class="btn btn-primary btn-sm" href="{% url portal_home_route %}">Open {{ portal_profile.get_role_display }} Portal</a>
+    {% endif %}
+  </div>
+</section>
+
+<section class="kpi-grid" aria-label="Live summary metrics">
+  <div class="kpi-card">
+    <div class="kpi-label">Published Shifts</div>
+    <div id="kpi-published" class="kpi-value">{{ dashboard_data.kpis.published_shifts }}</div>
+  </div>
+  <div class="kpi-card kpi-highlight">
+    <div class="kpi-label">Open Shifts</div>
+    <div id="kpi-open" class="kpi-value kpi-accent">{{ dashboard_data.kpis.open_shifts }}</div>
+  </div>
+  <div class="kpi-card kpi-highlight">
+    <div class="kpi-label">Live Vacancies</div>
+    <div id="kpi-vacancies" class="kpi-value kpi-accent">{{ dashboard_data.kpis.total_vacancies }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Confirmed Seats</div>
+    <div id="kpi-confirmed" class="kpi-value">{{ dashboard_data.kpis.confirmed_signups }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Pending Approvals</div>
+    <div id="kpi-pending" class="kpi-value">{{ dashboard_data.kpis.pending_approvals }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">My Assignments</div>
+    <div id="kpi-mine" class="kpi-value">{{ dashboard_data.kpis.my_assignments }}</div>
+  </div>
+</section>
+
+<section class="card" style="margin-bottom:1.25rem;">
+  <form method="get" action="{{ request.path }}" class="filter-bar">
+    <div class="field">
+      <label for="filter-q">Search Shifts</label>
+      <input
+        id="filter-q"
+        type="text"
+        name="q"
+        value="{{ dashboard_data.filters.q }}"
+        placeholder="Code, title, role, zone, or event..."
+      >
+    </div>
+
+    <div class="field">
+      <label for="filter-zone">Zone</label>
+      <select id="filter-zone" name="zone">
+        <option value="">All Zones</option>
+        {% for z in zones %}
+          <option value="{{ z.code }}" {% if dashboard_data.filters.zone == z.code %}selected{% endif %}>
+            {{ z.code }} · {{ z.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="filter-role">Required Role</label>
+      <select id="filter-role" name="role">
+        <option value="">All Roles</option>
+        {% for val, label in role_choices %}
+          <option value="{{ val }}" {% if dashboard_data.filters.role == val %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="filter-availability">Availability</label>
+      <select id="filter-availability" name="availability">
+        <option value="" {% if not dashboard_data.filters.availability %}selected{% endif %}>All Matching</option>
+        <option value="open" {% if dashboard_data.filters.availability == 'open' %}selected{% endif %}>Open Seats Only</option>
+        <option value="mine" {% if dashboard_data.filters.availability == 'mine' %}selected{% endif %}>My Shifts</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="filter-status">Shift Status</label>
+      <select id="filter-status" name="status">
+        <option value="">All Statuses</option>
+        {% for val, label in status_choices %}
+          {% if val != 'draft' or portal_perms.is_coordinator %}
+            <option value="{{ val }}" {% if dashboard_data.filters.status == val %}selected{% endif %}>{{ label }}</option>
+          {% endif %}
+        {% endfor %}
+      </select>
+    </div>
+
+    <div style="display:flex;gap:0.45rem;">
+      <button type="submit" class="btn btn-primary">Filter</button>
+      <a href="{{ request.path }}" class="btn btn-secondary">Clear</a>
+    </div>
+  </form>
+</section>
+
+<div class="dashboard-layout">
+  <section>
+    <div id="shift-list" class="shift-list">
+      {% for s in dashboard_data.shifts %}
+        <article class="shift-card" data-shift-code="{{ s.code }}">
+          <div class="shift-card-top">
+            <div>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+                <span class="shift-code">{{ s.code }}</span>
+                <span class="badge badge-neutral">{{ s.zone_code }} · {{ s.zone_name }}</span>
+                <span class="badge badge-info">{{ s.required_role_label }}</span>
+              </div>
+              <h3 class="shift-title">
+                <a href="{% url 'shift_detail' s.code %}">{{ s.title }}</a>
+              </h3>
+              <div class="shift-meta">
+                <span>{{ s.event_code }} · {{ s.event_title }}</span>
+                <span class="mono">{{ s.date_display }} | {{ s.time_display }}</span>
+              </div>
+            </div>
+
+            {% if s.status == 'cancelled' %}
+              <span class="badge badge-danger">Cancelled</span>
+            {% elif s.status == 'draft' %}
+              <span class="badge badge-neutral">Draft</span>
+            {% elif s.vacancies == 0 %}
+              <span class="badge badge-danger">Full</span>
+            {% else %}
+              <span class="badge badge-success">{{ s.vacancies }} Open</span>
+            {% endif %}
+          </div>
+
+          <div class="shift-capacity-row">
+            <div class="progress-wrap">
+              <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-secondary);">
+                <span>
+                  Assigned: <strong class="mono">{{ s.confirmed_count }} / {{ s.capacity }}</strong>
+                  {% if s.pending_count > 0 %}
+                    · <span class="mono">{{ s.pending_count }} pending</span>
+                  {% endif %}
+                </span>
+                <span class="mono">{{ s.vacancies }} left</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill {% if s.vacancies == 0 %}full{% endif %}" style="width:{{ s.fill_pct }}%"></div>
+              </div>
+            </div>
+
+            <div class="shift-actions">
+              {% if s.my_signup_status == 'confirmed' %}
+                <span class="badge badge-success">Confirmed ({{ s.my_signup_code }})</span>
+                <button type="button" class="btn btn-danger btn-sm js-withdraw-btn" data-signup-code="{{ s.my_signup_code }}">Withdraw</button>
+              {% elif s.my_signup_status == 'pending' %}
+                <span class="badge badge-warning">Pending Approval</span>
+                <button type="button" class="btn btn-danger btn-sm js-withdraw-btn" data-signup-code="{{ s.my_signup_code }}">Withdraw</button>
+              {% elif s.status != 'published' %}
+                <span class="badge badge-neutral">{{ s.status_label }}</span>
+              {% elif s.clashing_shift_code %}
+                <span class="badge badge-warning">Overlaps {{ s.clashing_shift_code }}</span>
+                <button type="button" class="btn btn-secondary btn-sm js-signup-btn" data-shift-code="{{ s.code }}">Sign Up</button>
+              {% elif not s.role_eligible %}
+                <span class="badge badge-warning">Role Approval Needed</span>
+                <button type="button" class="btn btn-secondary btn-sm js-signup-btn" data-shift-code="{{ s.code }}">Sign Up</button>
+              {% elif s.vacancies == 0 %}
+                <button type="button" class="btn btn-secondary btn-sm" disabled>No Seats</button>
+              {% else %}
+                <button type="button" class="btn btn-primary btn-sm js-signup-btn" data-shift-code="{{ s.code }}">
+                  {% if s.requires_signup_approval %}Request Seat{% else %}Sign Up{% endif %}
+                </button>
+              {% endif %}
+              <a class="btn btn-secondary btn-sm" href="{% url 'shift_detail' s.code %}">Details</a>
+            </div>
+          </div>
+        </article>
+      {% empty %}
+        <div class="empty-state">
+          <strong>No shifts match the current filters.</strong>
+          <p style="margin:0.4rem 0 0.85rem;font-size:0.85rem;">Try clearing your search or status filter.</p>
+          <a class="btn btn-secondary btn-sm" href="{{ request.path }}">Reset Filters</a>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <aside class="sidebar-stack">
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Schedule Notices</h2>
+        <span class="badge badge-info">Live</span>
+      </div>
+      <div id="announcements-feed">
+        {% for a in dashboard_data.announcements %}
+          <div class="feed-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+              <span class="badge {% if a.severity == 'urgent' %}badge-danger{% elif a.severity == 'warning' %}badge-warning{% else %}badge-info{% endif %}">
+                {{ a.severity_label }}
+              </span>
+              <div style="display:flex;align-items:center;gap:0.35rem;">
+                <span class="feed-time">{{ a.created_display }}</span>
+                {% if a.can_delete %}
+                  <button
+                    type="button"
+                    class="btn btn-danger btn-xs js-delete-announcement-btn"
+                    data-ann-code="{{ a.code }}"
+                    data-ann-title="{{ a.title }}"
+                  >
+                    Delete
+                  </button>
+                {% endif %}
+              </div>
+            </div>
+            <div class="feed-title">{{ a.title }}</div>
+            <div class="feed-body">{{ a.message }}</div>
+          </div>
+        {% empty %}
+          <p class="feed-body">No active schedule announcements.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Recent Audit Feed</h2>
+        <a href="{% url 'audit_log' %}" style="font-size:0.78rem;font-weight:600;">Full Ledger</a>
+      </div>
+      <div id="recent-audit-feed">
+        {% for log in dashboard_data.recent_audit %}
+          <div class="feed-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
+              <span class="badge {% if log.result == 'accepted' %}badge-success{% else %}badge-danger{% endif %}">
+                {{ log.result|upper }}
+              </span>
+              <span class="feed-time">{{ log.created_display }}</span>
+            </div>
+            <div class="feed-title mono" style="font-size:0.78rem;">{{ log.action }} · {{ log.target_id }}</div>
+            <div class="feed-body">{{ log.actor_username }} ({{ log.actor_role }}) — {{ log.reason }}</div>
+          </div>
+        {% empty %}
+          <p class="feed-body">No recorded audit events yet.</p>
+        {% endfor %}
+      </div>
+    </section>
+  </aside>
+</div>
+{% endblock %}

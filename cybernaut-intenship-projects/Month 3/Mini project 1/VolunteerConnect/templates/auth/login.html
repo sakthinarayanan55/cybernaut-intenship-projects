@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}Portal Sign In | {{ APP_TITLE }}{% endblock %}
+{% block main_class %}auth-shell{% endblock %}
+
+{% block auth_content %}
+<div class="auth-grid">
+  <section class="auth-hero">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+        <div class="brand" style="padding:0;">
+          <div class="brand-mark">VC</div>
+          <div>
+            <div class="brand-title">VolunteerConnect</div>
+            <div class="brand-sub">Live Shift Planner</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:0.35rem;align-items:center;">
+          <button type="button" class="theme-btn" data-set-theme="light">Light</button>
+          <button type="button" class="theme-btn" data-set-theme="dark">Dark</button>
+        </div>
+      </div>
+
+      <h1 class="auth-heading">Role-Based Portal Entry</h1>
+      <p class="auth-lead">
+        Select your operational portal below or use Auto Route to sign straight into your assigned role workspace.
+      </p>
+
+      <button
+        type="button"
+        class="portal-auto-btn active"
+        data-portal-choice="auto"
+        data-portal-badge="Auto Route"
+      >
+        <div>
+          <div style="font-weight:700;font-size:0.88rem;">All Roles · Auto Route</div>
+          <div style="font-size:0.75rem;color:var(--text-secondary);">Detects your account role and opens the right portal automatically</div>
+        </div>
+        <span class="role-tag">Default</span>
+      </button>
+
+      <div class="portal-selector-grid" role="group" aria-label="Role portal selection">
+        {% for item in role_portals %}
+        <button
+          type="button"
+          class="portal-choice-btn"
+          data-portal-choice="{{ item.key }}"
+          data-portal-badge="{{ item.badge }}"
+        >
+          <div class="portal-choice-title">
+            <span>{{ item.label }}</span>
+            <span class="role-tag">{{ item.badge }}</span>
+          </div>
+          <p class="portal-choice-desc">{{ item.desc }}</p>
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
+      <span style="font-size:0.76rem;font-weight:600;color:var(--text-muted);">Colour Theme</span>
+      <div class="swatch-row">
+        <button type="button" class="swatch-btn swatch-teal" data-set-accent="teal" title="Teal"></button>
+        <button type="button" class="swatch-btn swatch-blue" data-set-accent="blue" title="Cobalt Blue"></button>
+        <button type="button" class="swatch-btn swatch-violet" data-set-accent="violet" title="Royal Violet"></button>
+        <button type="button" class="swatch-btn swatch-emerald" data-set-accent="emerald" title="Emerald"></button>
+        <button type="button" class="swatch-btn swatch-rose" data-set-accent="rose" title="Coral Rose"></button>
+        <button type="button" class="swatch-btn swatch-amber" data-set-accent="amber" title="Amber"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="auth-card">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+        <h2 class="card-title" style="font-size:1.35rem;font-weight:800;letter-spacing:-0.02em;">Account Sign In</h2>
+        <span id="selected-portal-badge" class="badge badge-info">Auto Route</span>
+      </div>
+      <p class="page-subtitle" style="margin-bottom:1.25rem;">
+        Enter your username and password or click a demo account below to auto-fill and sign in.
+      </p>
+
+      <form id="login-form" method="post" action="{% url 'login' %}" style="display:grid;gap:0.95rem;">
+        {% csrf_token %}
+        {{ form.portal_choice }}
+        <div class="field">
+          <label for="id_username">Username</label>
+          {{ form.username }}
+          {% if form.username.errors %}
+            <span style="color:var(--danger);font-size:0.78rem;">{{ form.username.errors.0 }}</span>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="id_password">Password</label>
+          <div class="password-wrap">
+            {{ form.password }}
+            <button type="button" class="password-toggle-btn js-toggle-password">Show</button>
+          </div>
+          {% if form.password.errors %}
+            <span style="color:var(--danger);font-size:0.78rem;">{{ form.password.errors.0 }}</span>
+          {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:0.7rem 1rem;">
+          Sign In to Portal
+        </button>
+      </form>
+
+      {% if demo_accounts %}
+      <div class="demo-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+          <span style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-muted);">
+            Demo Accounts · Click to Auto-Fill &amp; Login
+          </span>
+        </div>
+        <div class="demo-grid">
+          {% for acc in demo_accounts %}
+          <button
+            type="button"
+            class="demo-login-btn js-demo-login"
+            data-username="{{ acc.username }}"
+            data-password="{{ acc.password }}"
+            data-role="{{ acc.role }}"
+            data-role-label="{{ acc.role_label }}"
+          >
+            <div>
+              <div class="demo-role">{{ acc.display_name }}</div>
+              <div class="demo-user">@{{ acc.username }}</div>
+            </div>
+            <span class="role-tag">{{ acc.role_label|truncatewords:2 }}</span>
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <div style="padding-top:1rem;border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+      <span style="font-size:0.84rem;color:var(--text-secondary);">Need a new portal account?</span>
+      <a class="btn btn-secondary btn-sm" href="{% url 'register' %}">Create Account</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

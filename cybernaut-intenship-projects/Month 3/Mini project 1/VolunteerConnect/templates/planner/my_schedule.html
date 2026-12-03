@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}My Schedule | {{ APP_TITLE }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <div class="page-eyebrow">Personal Schedule</div>
+    <h1 class="page-title">My Schedule &amp; Role Eligibility</h1>
+    <p class="page-subtitle">
+      Participant <span class="mono">{{ portal_profile.volunteer_code }}</span> · {{ portal_profile.display_name }}
+    </p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-primary btn-sm" href="{% url 'volunteer_portal' %}">Browse Open Shifts</a>
+  </div>
+</section>
+
+<section class="card" style="margin-bottom:1.25rem;">
+  <div class="card-header">
+    <h2 class="card-title">Approved Shift Roles</h2>
+    {% if portal_profile.is_role_approved %}
+      <span class="badge badge-success">Approved Member</span>
+    {% else %}
+      <span class="badge badge-warning">Pending Role Approval</span>
+    {% endif %}
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+    {% for label in approved_role_labels %}
+      <span class="badge badge-info">{{ label }}</span>
+    {% empty %}
+      <span class="feed-body">No specialized shift roles approved yet. Contact an Organizer to enable roles.</span>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="card" style="margin-bottom:1.25rem;">
+  <div class="card-header">
+    <h2 class="card-title">Active Commitments &amp; Requests</h2>
+    <span class="badge badge-neutral">{{ active_signups|length }}</span>
+  </div>
+
+  {% if active_signups %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Signup ID</th>
+            <th>Shift</th>
+            <th>Zone</th>
+            <th>Window</th>
+            <th>Status</th>
+            <th>Attendance</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in active_signups %}
+          <tr>
+            <td class="mono">{{ s.code }}</td>
+            <td>
+              <a href="{% url 'shift_detail' s.shift.code %}">
+                <strong class="mono">{{ s.shift.code }}</strong> · {{ s.shift.title }}
+              </a>
+            </td>
+            <td>{{ s.shift.zone.code }} · {{ s.shift.zone.name }}</td>
+            <td class="mono">{{ s.shift.start_time|date:"d M Y H:i" }} – {{ s.shift.end_time|date:"H:i" }}</td>
+            <td>
+              <span class="badge {% if s.status == 'confirmed' %}badge-success{% else %}badge-warning{% endif %}">
+                {{ s.get_status_display }}
+              </span>
+            </td>
+            <td>
+              {% if s.attendance %}
+                <span class="badge badge-neutral">{{ s.attendance.get_status_display }}</span>
+              {% else %}
+                <span class="feed-body">-</span>
+              {% endif %}
+            </td>
+            <td>
+              <button type="button" class="btn btn-danger btn-sm js-withdraw-btn" data-signup-code="{{ s.code }}">
+                Withdraw
+              </button>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <strong>No active shift commitments.</strong>
+      <p style="margin:0.4rem 0 0;">Visit the Live Shift Board to sign up for available shifts.</p>
+    </div>
+  {% endif %}
+</section>
+
+{% if history_signups %}
+<section class="card">
+  <div class="card-header">
+    <h2 class="card-title">Withdrawn &amp; Declined History</h2>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Signup ID</th>
+          <th>Shift</th>
+          <th>Status</th>
+          <th>Note</th>
+          <th>Updated</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in history_signups %}
+        <tr>
+          <td class="mono">{{ s.code }}</td>
+          <td class="mono">{{ s.shift.code }} · {{ s.shift.title }}</td>
+          <td><span class="badge badge-neutral">{{ s.get_status_display }}</span></td>
+          <td>{{ s.decision_note|default:"-" }}</td>
+          <td class="mono">{{ s.updated_at|date:"d M Y H:i" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+

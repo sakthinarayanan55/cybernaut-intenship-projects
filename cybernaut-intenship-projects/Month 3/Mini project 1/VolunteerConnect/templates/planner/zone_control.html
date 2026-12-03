@@ -1,0 +1,424 @@
+{% extends "base.html" %}
+{% block title %}Team Leader Portal | {{ APP_TITLE }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <div class="page-eyebrow">Team Leader · Zone Control</div>
+    <h1 class="page-title">Team Leader Operations Portal</h1>
+    <p class="page-subtitle">
+      Control volunteers, approve zone shifts, and run events inside:
+      {% for z in manageable_zones %}
+        <span class="badge badge-neutral">{{ z.code }} · {{ z.name }}</span>
+      {% empty %}
+        <span class="badge badge-warning">No zones assigned</span>
+      {% endfor %}
+    </p>
+  </div>
+
+  <div class="page-actions">
+    <form method="get" action="{% url 'zone_control' %}" style="margin:0;">
+      <select name="zone" style="width:auto;min-width:170px;" onchange="this.form.submit()">
+        <option value="">All Assigned Zones</option>
+        {% for z in manageable_zones %}
+          <option value="{{ z.code }}" {% if selected_zone_code == z.code %}selected{% endif %}>{{ z.code }} · {{ z.name }}</option>
+        {% endfor %}
+      </select>
+    </form>
+    <button type="button" class="btn btn-primary btn-sm" data-open-modal="modal-zc-shift">+ Publish Zone Shift</button>
+    <button type="button" class="btn btn-secondary btn-sm" data-open-modal="modal-zc-assign">Assign Volunteer</button>
+    <button type="button" class="btn btn-secondary btn-sm" data-open-modal="modal-zc-notice">Post Notice</button>
+    <a class="btn btn-secondary btn-sm" href="{% url 'export_roster_csv' %}">Export CSV</a>
+  </div>
+</section>
+
+<section class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Zone Shifts</div>
+    <div class="kpi-value">{{ zone_shifts|length }}</div>
+  </div>
+  <div class="kpi-card kpi-highlight">
+    <div class="kpi-label">Live Zone Vacancies</div>
+    <div class="kpi-value kpi-accent">{{ total_zone_vacancies }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Pending Approvals</div>
+    <div class="kpi-value">{{ pending_signups|length }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Confirmed Roster</div>
+    <div class="kpi-value">{{ confirmed_signups|length }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Active Volunteers</div>
+    <div class="kpi-value">{{ managed_volunteers|length }}</div>
+  </div>
+</section>
+
+<div data-tabs-root>
+  <div class="tabs-bar" role="tablist">
+    <button type="button" class="tab-btn js-tab-btn" data-tab="zc_shifts">
+      Zone Shifts &amp; Approvals <span class="tab-count">{{ zone_shifts|length }}</span>
+    </button>
+    <button type="button" class="tab-btn js-tab-btn" data-tab="zc_volunteers">
+      Manage Volunteers <span class="tab-count">{{ managed_volunteers|length }}</span>
+    </button>
+    <button type="button" class="tab-btn js-tab-btn" data-tab="zc_attendance">
+      Live Attendance Desk <span class="tab-count">{{ confirmed_signups|length }}</span>
+    </button>
+    <button type="button" class="tab-btn js-tab-btn" data-tab="zc_notices">
+      Zone Notices <span class="tab-count">{{ zone_notices|length }}</span>
+    </button>
+  </div>
+
+  <!-- Tab 1: Zone Shifts & Pending Approvals -->
+  <div class="tab-panel" data-tab-panel="zc_shifts">
+    {% if pending_signups %}
+    <section class="card" style="margin-bottom:1.25rem;">
+      <div class="card-header">
+        <h2 class="card-title">Pending Volunteer Requests</h2>
+        <span class="badge badge-warning">{{ pending_signups|length }} waiting</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Signup</th><th>Shift</th><th>Zone</th><th>Volunteer</th><th>Seats Left</th><th class="th-right">Action</th></tr>
+          </thead>
+          <tbody>
+            {% for s in pending_signups %}
+            <tr>
+              <td class="mono">{{ s.code }}</td>
+              <td><a href="{% url 'shift_detail' s.shift.code %}"><strong class="mono">{{ s.shift.code }}</strong> · {{ s.shift.title }}</a></td>
+              <td>{{ s.shift.zone.code }}</td>
+              <td>{{ s.volunteer.volunteer_code }} · {{ s.volunteer.display_name }}</td>
+              <td class="mono">{{ s.shift.vacancies }} / {{ s.shift.capacity }}</td>
+              <td>
+                <div class="td-actions">
+                  <button type="button" class="btn btn-primary btn-xs js-review-btn" data-signup-code="{{ s.code }}" data-decision="approve" data-version="{{ s.version }}">Approve</button>
+                  <button type="button" class="btn btn-danger btn-xs js-review-btn" data-signup-code="{{ s.code }}" data-decision="reject" data-version="{{ s.version }}">Reject</button>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Zone Shift Roster &amp; Capacity</h2>
+        <span class="badge badge-neutral">Version Locked</span>
+      </div>
+      {% if zone_shifts %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Code</th><th>Shift &amp; Role</th><th>Zone</th><th>Window</th><th>Assigned / Cap</th><th>Status</th><th class="th-right">Actions</th></tr>
+            </thead>
+            <tbody>
+              {% for s in zone_shifts %}
+              <tr>
+                <td class="mono"><a href="{% url 'shift_detail' s.code %}">{{ s.code }}</a></td>
+                <td>
+                  <strong>{{ s.title }}</strong>
+                  <div class="feed-time">{{ s.get_required_role_display }}</div>
+                </td>
+                <td>{{ s.zone.code }}</td>
+                <td class="mono">{{ s.start_time|date:"d M H:i" }}–{{ s.end_time|date:"H:i" }}</td>
+                <td class="mono">{{ s.confirmed_cnt }} / {{ s.capacity }}</td>
+                <td><span class="badge badge-neutral">{{ s.get_status_display }}</span></td>
+                <td>
+                  <div class="td-actions">
+                    <button type="button" class="btn btn-secondary btn-xs" data-open-modal="modal-zc-edit-{{ s.code }}">Edit / Capacity</button>
+                    <a class="btn btn-secondary btn-xs" href="{% url 'shift_detail' s.code %}">Roster</a>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="feed-body" style="margin:0;">No shifts published in your assigned zones yet.</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <!-- Tab 2: Control Volunteers & Skill Approvals -->
+  <div class="tab-panel" data-tab-panel="zc_volunteers" hidden>
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Volunteer Control &amp; Role Eligibility</h2>
+        <button type="button" class="btn btn-primary btn-sm" data-open-modal="modal-zc-assign">Assign Volunteer to Shift</button>
+      </div>
+      {% if managed_volunteers %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Volunteer</th><th>Eligibility</th><th>Approved Shift Roles</th><th class="th-right">Actions</th></tr>
+            </thead>
+            <tbody>
+              {% for v in managed_volunteers %}
+              <tr>
+                <td class="mono">{{ v.volunteer_code }}</td>
+                <td><strong>{{ v.display_name }}</strong> <span class="feed-time">@{{ v.user.username }}</span></td>
+                <td>
+                  <span class="badge {% if v.is_role_approved %}badge-success{% else %}badge-warning{% endif %}">
+                    {% if v.is_role_approved %}Approved{% else %}Pending{% endif %}
+                  </span>
+                </td>
+                <td>
+                  <div style="display:flex;flex-wrap:wrap;gap:0.28rem;">
+                    {% for r in v.approved_roles_display %}
+                      <span class="badge badge-info">{{ r }}</span>
+                    {% empty %}
+                      <span class="feed-body">None</span>
+                    {% endfor %}
+                  </div>
+                </td>
+                <td>
+                  <div class="td-actions">
+                    <button type="button" class="btn btn-secondary btn-xs" data-open-modal="modal-zc-vol-roles-{{ v.volunteer_code }}">Approve Roles</button>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="feed-body" style="margin:0;">No active volunteer accounts found.</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <!-- Tab 3: Live Attendance Desk -->
+  <div class="tab-panel" data-tab-panel="zc_attendance" hidden>
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Live Zone Attendance Check-In / Out</h2>
+      </div>
+      {% if confirmed_signups %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Shift</th><th>Zone</th><th>Volunteer</th><th>Current Status</th><th class="th-right">Quick Mark</th></tr>
+            </thead>
+            <tbody>
+              {% for s in confirmed_signups %}
+              {% with cur=s.attendance.status|default:"scheduled" %}
+              <tr>
+                <td class="mono">{{ s.shift.code }} · {{ s.shift.title }}</td>
+                <td>{{ s.shift.zone.code }}</td>
+                <td><strong>{{ s.volunteer.volunteer_code }}</strong> · {{ s.volunteer.display_name }}</td>
+                <td>
+                  <span class="badge {% if cur == 'checked_in' %}badge-success{% elif cur == 'checked_out' %}badge-info{% elif cur == 'no_show' %}badge-danger{% else %}badge-neutral{% endif %}">
+                    {% if s.attendance %}{{ s.attendance.get_status_display }}{% else %}Scheduled{% endif %}
+                  </span>
+                </td>
+                <td>
+                  <div class="td-actions">
+                    <button type="button" class="btn btn-xs {% if cur == 'checked_in' %}btn-active-pill{% else %}btn-secondary{% endif %} js-att-btn" data-signup-code="{{ s.code }}" data-status="checked_in">Check In</button>
+                    <button type="button" class="btn btn-xs {% if cur == 'checked_out' %}btn-active-pill{% else %}btn-secondary{% endif %} js-att-btn" data-signup-code="{{ s.code }}" data-status="checked_out">Check Out</button>
+                    <button type="button" class="btn btn-xs {% if cur == 'no_show' %}btn-danger{% else %}btn-secondary{% endif %} js-att-btn" data-signup-code="{{ s.code }}" data-status="no_show">No Show</button>
+                  </div>
+                </td>
+              </tr>
+              {% endwith %}
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="feed-body" style="margin:0;">No confirmed assignments in your zones yet.</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <!-- Tab 4: Zone Notices -->
+  <div class="tab-panel" data-tab-panel="zc_notices" hidden>
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Recent Zone Schedule Notices</h2>
+        <button type="button" class="btn btn-primary btn-sm" data-open-modal="modal-zc-notice">+ Post Notice</button>
+      </div>
+      {% if zone_notices %}
+        {% for a in zone_notices %}
+        <div class="feed-item">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+            <span class="badge {% if a.severity == 'urgent' %}badge-danger{% elif a.severity == 'warning' %}badge-warning{% else %}badge-info{% endif %}">
+              {{ a.get_severity_display }}{% if a.zone %} · {{ a.zone.code }}{% else %} · All Zones{% endif %}
+            </span>
+            <div style="display:flex;align-items:center;gap:0.45rem;">
+              <span class="mono" style="font-size:0.72rem;color:var(--text-muted);">{{ a.code }}</span>
+              <span class="feed-time">{{ a.created_at|date:"d M H:i:s" }}</span>
+              {% if a.can_delete %}
+                <button
+                  type="button"
+                  class="btn btn-danger btn-xs js-delete-announcement-btn"
+                  data-ann-code="{{ a.code }}"
+                  data-ann-title="{{ a.title }}"
+                >
+                  Delete
+                </button>
+              {% endif %}
+            </div>
+          </div>
+          <div class="feed-title">{{ a.title }}</div>
+          <div class="feed-body">{{ a.message }}</div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p class="feed-body" style="margin:0;">No active notices for your zones.</p>
+      {% endif %}
+    </section>
+  </div>
+</div>
+
+<!-- Modals for Team Leader -->
+<datalist id="zc-role-list">{% for val, label in role_choices %}<option value="{{ label }}">{% endfor %}</datalist>
+
+<dialog id="modal-zc-shift" class="vc-modal">
+  <div class="modal-head">
+    <h3 class="modal-title">Publish Zone Shift</h3>
+    <button type="button" class="modal-close" data-close-modal>&times;</button>
+  </div>
+  <form class="js-api-form" action="{% url 'api_create_shift' %}" data-success-msg="Zone shift published.">
+    <div class="modal-body form-grid">
+      <div class="field">
+        <label>Event</label>
+        <select name="event_id" required>{% for ev in events %}<option value="{{ ev.id }}">{{ ev.code }} · {{ ev.title }}</option>{% endfor %}</select>
+      </div>
+      <div class="field">
+        <label>Zone</label>
+        <select name="zone_id" required>{% for z in manageable_zones %}<option value="{{ z.id }}">{{ z.code }} · {{ z.name }}</option>{% endfor %}</select>
+      </div>
+      <div class="field full-span"><label>Shift Title</label><input type="text" name="title" placeholder="Shift title" required></div>
+      <div class="field"><label>Required Role (Type or Pick)</label><input type="text" name="required_role" list="zc-role-list" value="General Support" required></div>
+      <div class="field"><label>Capacity</label><input type="number" name="capacity" min="1" value="3" required></div>
+      <div class="field"><label>Start Time</label><input type="datetime-local" name="start_time" required></div>
+      <div class="field"><label>End Time</label><input type="datetime-local" name="end_time" required></div>
+      <div class="field full-span">
+        <label class="checkbox-row"><input type="checkbox" name="requires_role_approval" data-bool="true" checked> Require approved volunteer role</label>
+        <label class="checkbox-row"><input type="checkbox" name="requires_signup_approval" data-bool="true"> Require coordinator approval for signups</label>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+      <button type="submit" class="btn btn-primary">Publish Shift</button>
+    </div>
+  </form>
+</dialog>
+
+{% for s in zone_shifts %}
+<dialog id="modal-zc-edit-{{ s.code }}" class="vc-modal">
+  <div class="modal-head">
+    <h3 class="modal-title">Edit Shift {{ s.code }} (v{{ s.version }})</h3>
+    <button type="button" class="modal-close" data-close-modal>&times;</button>
+  </div>
+  <form class="js-api-form" action="{% url 'api_update_shift' s.code %}" data-success-msg="Shift {{ s.code }} updated.">
+    <input type="hidden" name="expected_version" value="{{ s.version }}">
+    <div class="modal-body form-grid">
+      <div class="field full-span"><label>Shift Title</label><input type="text" name="title" value="{{ s.title }}" required></div>
+      <div class="field full-span"><label>Required Role</label><input type="text" name="required_role" list="zc-role-list" value="{{ s.get_required_role_display }}" required></div>
+      <div class="field"><label>Capacity (min {{ s.confirmed_cnt }})</label><input type="number" name="capacity" min="1" value="{{ s.capacity }}" required></div>
+      <div class="field">
+        <label>Status</label>
+        <select name="status">{% for val, label in shift_status_choices %}<option value="{{ val }}" {% if s.status == val %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+      <button type="submit" class="btn btn-primary">Save Changes</button>
+    </div>
+  </form>
+</dialog>
+{% endfor %}
+
+{% for v in managed_volunteers %}
+<dialog id="modal-zc-vol-roles-{{ v.volunteer_code }}" class="vc-modal">
+  <div class="modal-head">
+    <h3 class="modal-title">Volunteer Roles · {{ v.volunteer_code }} ({{ v.display_name }})</h3>
+    <button type="button" class="modal-close" data-close-modal>&times;</button>
+  </div>
+  <form class="js-api-form" action="{% url 'api_update_volunteer_roles' v.volunteer_code %}" data-success-msg="Volunteer roles updated.">
+    <div class="modal-body" style="display:grid;gap:0.9rem;">
+      <label class="checkbox-row">
+        <input type="checkbox" name="is_role_approved" data-bool="true" {% if v.is_role_approved %}checked{% endif %}>
+        Approved for shift assignments
+      </label>
+      <div>
+        <div class="theme-pop-label">Approved Shift Roles</div>
+        <div class="role-pills" data-array-group="approved_roles">
+          {% for val, label in role_choices %}
+            <label class="role-pill-label">
+              <input type="checkbox" value="{{ val }}" {% if label in v.approved_roles_display %}checked{% endif %}>
+              {{ label }}
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="field">
+        <label>Add Custom Role(s) Manually (comma-separated)</label>
+        <input type="text" name="custom_roles" placeholder="e.g. Gate Scanning, Hydration Desk">
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+      <button type="submit" class="btn btn-primary">Save Volunteer Roles</button>
+    </div>
+  </form>
+</dialog>
+{% endfor %}
+
+<dialog id="modal-zc-assign" class="vc-modal">
+  <div class="modal-head">
+    <h3 class="modal-title">Assign Volunteer to Zone Shift</h3>
+    <button type="button" class="modal-close" data-close-modal>&times;</button>
+  </div>
+  <form class="js-api-form" action="{% url 'api_create_signup' %}" data-success-msg="Volunteer assigned cleanly.">
+    <div class="modal-body form-grid">
+      <div class="field full-span">
+        <label>Zone Shift</label>
+        <select name="shift_code" required>{% for s in zone_shifts %}<option value="{{ s.code }}">{{ s.code }} · {{ s.title }} ({{ s.zone.code }}, {{ s.vacancies }}/{{ s.capacity }} open)</option>{% endfor %}</select>
+      </div>
+      <div class="field full-span">
+        <label>Participant</label>
+        <select name="volunteer_code" required>{% for v in volunteers %}<option value="{{ v.volunteer_code }}">{{ v.volunteer_code }} · {{ v.display_name }}</option>{% endfor %}</select>
+      </div>
+      <div class="field full-span"><label>Note</label><input type="text" name="note" placeholder="Assigned by Team Leader"></div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+      <button type="submit" class="btn btn-primary">Assign Volunteer</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="modal-zc-notice" class="vc-modal">
+  <div class="modal-head">
+    <h3 class="modal-title">Broadcast Zone Notice</h3>
+    <button type="button" class="modal-close" data-close-modal>&times;</button>
+  </div>
+  <form class="js-api-form" action="{% url 'api_create_announcement' %}" data-success-msg="Zone notice published.">
+    <div class="modal-body form-grid">
+      <div class="field full-span"><label>Notice Title</label><input type="text" name="title" required></div>
+      <div class="field">
+        <label>Severity</label>
+        <select name="severity">{% for val, label in severity_choices %}<option value="{{ val }}">{{ label }}</option>{% endfor %}</select>
+      </div>
+      <div class="field">
+        <label>Zone</label>
+        <select name="zone_id" required>{% for z in manageable_zones %}<option value="{{ z.id }}">{{ z.code }} · {{ z.name }}</option>{% endfor %}</select>
+      </div>
+      <div class="field full-span"><label>Message</label><textarea name="message" rows="3" required></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+      <button type="submit" class="btn btn-primary">Broadcast Notice</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}

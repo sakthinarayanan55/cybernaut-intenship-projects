@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Access Denied (403) | VolunteerConnect - Live Shift Planner{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:560px;margin:3rem auto;text-align:center;padding:2rem;">
+  <span class="badge badge-danger" style="margin-bottom:0.75rem;">HTTP 403 · Permission Denied</span>
+  <h1 class="page-title">Action Not Authorized</h1>
+  <p class="page-subtitle" style="margin:0.65rem 0 1.25rem;">
+    Your current role does not have permission to access this resource or perform this operation. This attempt has been recorded in the audit ledger.
+  </p>
+  <a class="btn btn-primary" href="/">Return to My Portal</a>
+</div>
+{% endblock %}
+
+{% block unauth_content %}
+<div class="card" style="max-width:560px;width:100%;text-align:center;padding:2rem;">
+  <span class="badge badge-danger" style="margin-bottom:0.75rem;">HTTP 403 · Permission Denied</span>
+  <h1 class="page-title">Action Not Authorized</h1>
+  <p class="page-subtitle" style="margin:0.65rem 0 1.25rem;">
+    You do not have permission to access this resource.
+  </p>
+  <a class="btn btn-primary" href="{% url 'login' %}">Go to Sign In</a>
+</div>
+{% endblock %}
+

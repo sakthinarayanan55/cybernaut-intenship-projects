@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Server Error (500) | VolunteerConnect - Live Shift Planner{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:560px;margin:3rem auto;text-align:center;padding:2rem;">
+  <span class="badge badge-danger" style="margin-bottom:0.75rem;">HTTP 500 · Unexpected Error</span>
+  <h1 class="page-title">Unable to Complete Request</h1>
+  <p class="page-subtitle" style="margin:0.65rem 0 1.25rem;">
+    An unexpected condition occurred. No partial data changes were saved. Please return to the Live Shift Board and retry.
+  </p>
+  <a class="btn btn-primary" href="/">Return to Live Shift Board</a>
+</div>
+{% endblock %}
+
+{% block unauth_content %}
+<div class="card" style="max-width:560px;width:100%;text-align:center;padding:2rem;">
+  <span class="badge badge-danger" style="margin-bottom:0.75rem;">HTTP 500 · Unexpected Error</span>
+  <h1 class="page-title">Unable to Complete Request</h1>
+  <p class="page-subtitle" style="margin:0.65rem 0 1.25rem;">
+    An unexpected condition occurred. No partial data changes were saved.
+  </p>
+  <a class="btn btn-primary" href="/login/">Go to Sign In</a>
+</div>
+{% endblock %}
+

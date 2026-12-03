@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Create Account | {{ APP_TITLE }}{% endblock %}
+{% block main_class %}auth-shell{% endblock %}
+
+{% block auth_content %}
+<div class="auth-card" style="width:100%;max-width:660px;">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.1rem;">
+      <div class="brand" style="padding:0;">
+        <div class="brand-mark">VC</div>
+        <div>
+          <div class="brand-title">VolunteerConnect</div>
+          <div class="brand-sub">Create Account · Role &amp; Zone Setup</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">
+        <button type="button" class="theme-btn" data-set-theme="light">Light</button>
+        <button type="button" class="theme-btn" data-set-theme="dark">Dark</button>
+        <a class="btn btn-secondary btn-sm" href="{% url 'login' %}">Sign In</a>
+      </div>
+    </div>
+
+    <p class="page-subtitle" style="margin-bottom:1.25rem;">
+      Select your portal role, operational zone(s), and shift skill roles to create your account.
+    </p>
+
+    <form method="post" action="{% url 'register' %}" class="form-grid">
+      {% csrf_token %}
+
+      <div class="field">
+        <label for="id_username">Username</label>
+        {{ form.username }}
+        {% if form.username.errors %}
+          <span style="color:var(--danger);font-size:0.78rem;">{{ form.username.errors.0 }}</span>
+        {% endif %}
+      </div>
+
+      <div class="field">
+        <label for="id_display_name">Display Name</label>
+        {{ form.display_name }}
+        {% if form.display_name.errors %}
+          <span style="color:var(--danger);font-size:0.78rem;">{{ form.display_name.errors.0 }}</span>
+        {% endif %}
+      </div>
+
+      <div class="field">
+        <label for="id_password">Password</label>
+        <div class="password-wrap">
+          {{ form.password }}
+          <button type="button" class="password-toggle-btn js-toggle-password">Show</button>
+        </div>
+        {% if form.password.errors %}
+          <span style="color:var(--danger);font-size:0.78rem;">{{ form.password.errors.0 }}</span>
+        {% endif %}
+      </div>
+
+      <div class="field">
+        <label for="id_confirm_password">Confirm Password</label>
+        <div class="password-wrap">
+          {{ form.confirm_password }}
+          <button type="button" class="password-toggle-btn js-toggle-password">Show</button>
+        </div>
+        {% if form.confirm_password.errors %}
+          <span style="color:var(--danger);font-size:0.78rem;">{{ form.confirm_password.errors.0 }}</span>
+        {% endif %}
+      </div>
+
+      {% if debug_mode %}
+      <div class="field full-span">
+        <label for="id_portal_role">Select Account Role</label>
+        {{ form.portal_role }}
+        {% if form.portal_role.errors %}
+          <span style="color:var(--danger);font-size:0.78rem;">{{ form.portal_role.errors.0 }}</span>
+        {% endif %}
+      </div>
+      {% else %}
+        <input type="hidden" name="portal_role" value="volunteer">
+      {% endif %}
+
+      <div class="field full-span">
+        <label>Select Operational Zone(s)</label>
+        <div class="role-pills">
+          {% for z in zones %}
+            <label class="role-pill-label">
+              <input type="checkbox" name="zones" value="{{ z.id }}" {% if z.id|stringformat:"s" in form.zones.value %}checked{% endif %}>
+              {{ z.code }} · {{ z.name }}
+            </label>
+          {% empty %}
+            <span class="feed-body">No zones configured yet. Type a new zone below.</span>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="field full-span">
+        <label for="id_custom_zone_name">Or Type New Zone Name (Optional)</label>
+        {{ form.custom_zone_name }}
+      </div>
+
+      <div class="field full-span">
+        <label>Shift Skill Roles</label>
+        <div class="role-pills">
+          {% for val, label in role_choices %}
+            <label class="role-pill-label">
+              <input type="checkbox" name="approved_roles" value="{{ label }}" {% if label == 'General Support' %}checked{% endif %}>
+              {{ label }}
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="field full-span">
+        <label for="id_custom_roles">Manual Custom Role(s) (Optional, comma-separated)</label>
+        {{ form.custom_roles }}
+      </div>
+
+      <div class="full-span" style="margin-top:0.35rem;">
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:0.7rem 1rem;">
+          Create Account &amp; Enter Portal
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
