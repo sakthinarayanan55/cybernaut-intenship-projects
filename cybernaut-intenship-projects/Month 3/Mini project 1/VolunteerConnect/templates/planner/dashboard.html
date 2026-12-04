@@ -3,7 +3,7 @@
 
 {% block content %}
 <section class="page-header">
-  <div>
+  <div class="page-header-copy">
     <div class="page-eyebrow">
       {% if portal_perms.is_coordinator %}Cross-Zone Roster{% else %}Volunteer Workspace{% endif %}
     </div>
@@ -23,12 +23,52 @@
       {% endif %}
     </p>
   </div>
-  <div class="page-actions">
-    {% if not portal_perms.is_coordinator %}
-      <a class="btn btn-primary btn-sm" href="{% url 'my_schedule' %}">My Schedule ({{ my_active_signups|length }})</a>
-    {% else %}
-      <a class="btn btn-primary btn-sm" href="{% url portal_home_route %}">Open {{ portal_profile.get_role_display }} Portal</a>
-    {% endif %}
+  <div class="action-dock action-dock-compact">
+    <div class="action-dock-head">
+      <span class="action-dock-title"><span class="action-dock-dot" aria-hidden="true"></span>Portal Actions</span>
+      <span class="action-dock-meta">2 shortcuts</span>
+    </div>
+    <div class="action-dock-grid">
+      {% if not portal_perms.is_coordinator %}
+        <a class="action-tile action-tile-primary" href="{% url 'my_schedule' %}">
+          <span class="action-tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/></svg>
+          </span>
+          <span class="action-tile-text">
+            <span class="action-tile-label">My Schedule ({{ my_active_signups|length }})</span>
+            <span class="action-tile-sub">Active shifts &amp; check-in</span>
+          </span>
+        </a>
+        <a class="action-tile" href="{% url 'audit_log' %}">
+          <span class="action-tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          </span>
+          <span class="action-tile-text">
+            <span class="action-tile-label">Audit Trail</span>
+            <span class="action-tile-sub">Activity history</span>
+          </span>
+        </a>
+      {% else %}
+        <a class="action-tile action-tile-primary" href="{% url portal_home_route %}">
+          <span class="action-tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <span class="action-tile-text">
+            <span class="action-tile-label">Open {{ portal_profile.get_role_display }}</span>
+            <span class="action-tile-sub">Management workspace</span>
+          </span>
+        </a>
+        <a class="action-tile" href="{% url 'export_roster_csv' %}">
+          <span class="action-tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </span>
+          <span class="action-tile-text">
+            <span class="action-tile-label">Export CSV</span>
+            <span class="action-tile-sub">Download roster</span>
+          </span>
+        </a>
+      {% endif %}
+    </div>
   </div>
 </section>
 

@@ -3,18 +3,56 @@
 
 {% block content %}
 <section class="page-header">
-  <div>
+  <div class="page-header-copy">
     <div class="page-eyebrow">Administrator · Full Access</div>
     <h1 class="page-title">Administrator Governance Portal</h1>
     <p class="page-subtitle">
       Full control over Organizers, Team Leaders, Volunteers, credentials, zones, events, and security audits.
     </p>
   </div>
-  <div class="page-actions">
-    <button type="button" class="btn btn-primary btn-sm" data-open-modal="modal-adm-announce">+ Announce to All</button>
-    <button type="button" class="btn btn-secondary btn-sm" data-open-modal="modal-adm-create-user">+ Create User Account</button>
-    <button type="button" class="btn btn-secondary btn-sm" data-open-modal="modal-adm-create-zone">+ Create Zone</button>
-    <button type="button" class="btn btn-secondary btn-sm" data-open-modal="modal-adm-create-event">+ Create Event</button>
+  <div class="action-dock">
+    <div class="action-dock-head">
+      <span class="action-dock-title"><span class="action-dock-dot" aria-hidden="true"></span>Governance Commands</span>
+      <span class="action-dock-meta">4 actions</span>
+    </div>
+    <div class="action-dock-grid">
+      <button type="button" class="action-tile action-tile-primary" data-open-modal="modal-adm-announce">
+        <span class="action-tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l14-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+        </span>
+        <span class="action-tile-text">
+          <span class="action-tile-label">+ Announce to All</span>
+          <span class="action-tile-sub">Broadcast portal alert</span>
+        </span>
+      </button>
+      <button type="button" class="action-tile" data-open-modal="modal-adm-create-user">
+        <span class="action-tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M20 8v6M17 11h6"/></svg>
+        </span>
+        <span class="action-tile-text">
+          <span class="action-tile-label">+ Create User Account</span>
+          <span class="action-tile-sub">Roles &amp; credentials</span>
+        </span>
+      </button>
+      <button type="button" class="action-tile" data-open-modal="modal-adm-create-zone">
+        <span class="action-tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </span>
+        <span class="action-tile-text">
+          <span class="action-tile-label">+ Create Zone</span>
+          <span class="action-tile-sub">Venue sector setup</span>
+        </span>
+      </button>
+      <button type="button" class="action-tile" data-open-modal="modal-adm-create-event">
+        <span class="action-tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg>
+        </span>
+        <span class="action-tile-text">
+          <span class="action-tile-label">+ Create Event</span>
+          <span class="action-tile-sub">Launch new drive</span>
+        </span>
+      </button>
+    </div>
   </div>
 </section>
 

@@ -45,6 +45,109 @@
     return meta ? meta.getAttribute("content") : "";
   }
 
+  function applyCsrfToken(token) {
+    if (!token) return;
+    const meta = document.querySelector('meta[name="csrf-token"]');
+    if (meta) meta.setAttribute("content", token);
+    document.querySelectorAll('input[name="csrfmiddlewaretoken"]').forEach(function (input) {
+      input.value = token;
+    });
+  }
+
+  let csrfRefreshPromise = null;
+  async function refreshCsrfTokens() {
+    if (csrfRefreshPromise) return csrfRefreshPromise;
+    csrfRefreshPromise = (async function () {
+      try {
+        const resp = await fetch("/api/csrf-token/", {
+          method: "GET",
+          credentials: "same-origin",
+          headers: { Accept: "application/json" },
+          cache: "no-store",
+        });
+        if (!resp.ok) return "";
+        const data = await resp.json();
+        if (data && data.csrfToken) {
+          applyCsrfToken(data.csrfToken);
+          return data.csrfToken;
+        }
+      } catch (_) {
+      } finally {
+        csrfRefreshPromise = null;
+      }
+      return "";
+    })();
+    return csrfRefreshPromise;
+  }
+
+  let authBc = null;
+  try {
+    if ("BroadcastChannel" in window) {
+      authBc = new BroadcastChannel("volunteerconnect_auth_sync");
+      authBc.onmessage = function () {
+        refreshCsrfTokens();
+      };
+    }
+  } catch (_) {
+    authBc = null;
+  }
+
+  function notifyAuthChanged() {
+    if (authBc) {
+      try {
+        authBc.postMessage({ ts: Date.now() });
+      } catch (_) {}
+    }
+    try {
+      localStorage.setItem("vc_auth_sync_ts", String(Date.now()));
+    } catch (_) {}
+  }
+
+  function initCsrfResilience() {
+    window.addEventListener("pageshow", function (event) {
+      if (event.persisted) {
+        if (document.getElementById("login-form") || document.getElementById("register-form")) {
+          window.location.reload();
+        } else {
+          refreshCsrfTokens();
+        }
+      }
+    });
+
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) {
+        refreshCsrfTokens();
+      }
+    });
+
+    window.addEventListener("storage", function (event) {
+      if (event.key === "vc_auth_sync_ts") {
+        refreshCsrfTokens();
+      }
+    });
+
+    document.querySelectorAll('form[method="post"], form[method="POST"]').forEach(function (form) {
+      const action = form.getAttribute("action") || "";
+      const isAuthOrLogout =
+        form.id === "login-form" ||
+        form.id === "register-form" ||
+        action.indexOf("/logout") !== -1;
+      if (!isAuthOrLogout) return;
+
+      form.addEventListener("submit", async function (event) {
+        if (form.dataset.csrfSynced === "1") {
+          delete form.dataset.csrfSynced;
+          return;
+        }
+        event.preventDefault();
+        await refreshCsrfTokens();
+        notifyAuthChanged();
+        form.dataset.csrfSynced = "1";
+        HTMLFormElement.prototype.submit.call(form);
+      });
+    });
+  }
+
   /* ---------------- Light / Dark Theme & Color Palette ---------------- */
   function normalizeTheme(mode) {
     return mode === "dark" ? "dark" : "light";
@@ -156,7 +259,7 @@
     const demoBtns = document.querySelectorAll(".js-demo-login");
     if (demoBtns.length) {
       demoBtns.forEach(function (btn) {
-        btn.addEventListener("click", function () {
+        btn.addEventListener("click", async function () {
           const u = btn.getAttribute("data-username") || "";
           const p = btn.getAttribute("data-password") || "";
           const role = btn.getAttribute("data-role") || "auto";
@@ -177,9 +280,11 @@
           }
 
           if (loginForm) {
-            setTimeout(function () {
-              loginForm.submit();
-            }, 140);
+            btn.disabled = true;
+            await refreshCsrfTokens();
+            notifyAuthChanged();
+            loginForm.dataset.csrfSynced = "1";
+            HTMLFormElement.prototype.submit.call(loginForm);
           }
         });
       });
@@ -305,6 +410,9 @@
       }
 
       if (!response.ok || !data.ok) {
+        if (response.status === 403 && data && data.error === "CSRF_FAILED") {
+          await refreshCsrfTokens();
+        }
         showToast(data.message || "Action rejected (" + response.status + ").", "error");
         fetchLiveState(true);
         return { ok: false, status: response.status, data: data };
@@ -898,6 +1006,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     initTheme();
+    initCsrfResilience();
     initPortalChoiceAndDemoLogin();
     initTabs();
     initModals();

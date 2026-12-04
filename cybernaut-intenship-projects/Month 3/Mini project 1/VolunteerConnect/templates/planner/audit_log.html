@@ -3,12 +3,50 @@
 
 {% block content %}
 <section class="page-header">
-  <div>
+  <div class="page-header-copy">
     <div class="page-eyebrow">Governance &amp; Traceability</div>
     <h1 class="page-title">Immutable Audit Ledger</h1>
     <p class="page-subtitle">
       Timestamped accepted and rejected actions, actors, state snapshots, and conflict reasons.
     </p>
+  </div>
+  <div class="action-dock action-dock-compact">
+    <div class="action-dock-head">
+      <span class="action-dock-title"><span class="action-dock-dot" aria-hidden="true"></span>Ledger Actions</span>
+      <span class="action-dock-meta">{{ logs|length }} entries</span>
+    </div>
+    <div class="action-dock-grid">
+      <a class="action-tile action-tile-primary" href="{% url portal_home_route %}">
+        <span class="action-tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><polyline points="12 19 5 12 12 5"/></svg>
+        </span>
+        <span class="action-tile-text">
+          <span class="action-tile-label">Back to Portal</span>
+          <span class="action-tile-sub">Role workspace</span>
+        </span>
+      </a>
+      {% if portal_perms.can_export_roster %}
+        <a class="action-tile" href="{% url 'export_roster_csv' %}">
+          <span class="action-tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </span>
+          <span class="action-tile-text">
+            <span class="action-tile-label">Export CSV</span>
+            <span class="action-tile-sub">Download roster</span>
+          </span>
+        </a>
+      {% else %}
+        <a class="action-tile" href="{% url 'volunteer_portal' %}">
+          <span class="action-tile-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </span>
+          <span class="action-tile-text">
+            <span class="action-tile-label">Live Shift Board</span>
+            <span class="action-tile-sub">Browse open shifts</span>
+          </span>
+        </a>
+      {% endif %}
+    </div>
   </div>
 </section>
 

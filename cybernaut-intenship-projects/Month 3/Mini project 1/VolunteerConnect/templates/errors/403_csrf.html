@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Session Security Refresh (403) | {{ APP_TITLE }}{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:560px;margin:3rem auto;text-align:center;padding:2rem;">
+  <span class="badge badge-warning" style="margin-bottom:0.75rem;">HTTP 403 · Security Token Refreshed</span>
+  <h1 class="page-title">Session Token Out of Date</h1>
+  <p class="page-subtitle" style="margin:0.65rem 0 1.25rem;">
+    This page had an older security token (usually after signing in or out in another tab or using the browser Back button). Reload once to continue safely.
+  </p>
+  <div style="display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;">
+    <a class="btn btn-primary" href="{% url portal_home_route %}">Reload My Portal</a>
+    <a class="btn btn-secondary" href="{% url 'login' %}">Go to Sign In</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block unauth_content %}
+<div class="card" style="max-width:560px;width:100%;text-align:center;padding:2rem;">
+  <span class="badge badge-warning" style="margin-bottom:0.75rem;">HTTP 403 · Security Token Refreshed</span>
+  <h1 class="page-title">Session Token Out of Date</h1>
+  <p class="page-subtitle" style="margin:0.65rem 0 1.25rem;">
+    Your browser submitted an older sign-in token (for example from another open tab or cached page). Click below to load a fresh token and sign in.
+  </p>
+  <a class="btn btn-primary" href="{% url 'login' %}">Refresh &amp; Sign In</a>
+</div>
+{% endblock %}

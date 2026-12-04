@@ -24,7 +24,7 @@
       Select your portal role, operational zone(s), and shift skill roles to create your account.
     </p>
 
-    <form method="post" action="{% url 'register' %}" class="form-grid">
+    <form id="register-form" method="post" action="{% url 'register' %}" class="form-grid">
       {% csrf_token %}
 
       <div class="field">

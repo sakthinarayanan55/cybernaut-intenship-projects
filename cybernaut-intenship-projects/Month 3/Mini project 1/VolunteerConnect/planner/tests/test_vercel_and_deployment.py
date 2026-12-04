@@ -167,3 +167,78 @@ class VercelHttpRoutingTests(TestCase):
             self.assertEqual(post_reg.status_code, 302)
             created_user = get_user_model().objects.get(username="vercel_demo_lead")
             self.assertEqual(created_user.profile.role, PortalRole.ZONE_LEAD)
+
+    @override_settings(
+        ALLOWED_HOSTS=["127.0.0.1", "localhost", "testserver", ".vercel.app"],
+        CSRF_TRUSTED_ORIGINS=["https://*.vercel.app"],
+        SECURE_PROXY_SSL_HEADER=("HTTP_X_FORWARDED_PROTO", "https"),
+        USE_X_FORWARDED_HOST=True,
+    )
+    def test_csrf_resilience_headers_token_endpoint_and_action_dock_portals(self):
+        call_command("seed_demo", "--reset", "--password", "Volunteer@2026", stdout=io.StringIO())
+        csrf_client = Client(enforce_csrf_checks=True)
+        vercel_headers = {
+            "HTTP_HOST": "volunteerconnect-theta.vercel.app",
+            "HTTP_X_FORWARDED_PROTO": "https",
+            "HTTP_ORIGIN": "https://volunteerconnect-theta.vercel.app",
+            "HTTP_REFERER": "https://volunteerconnect-theta.vercel.app/login/",
+        }
+
+        login_get = csrf_client.get(reverse("login"), **vercel_headers, secure=True)
+        self.assertEqual(login_get.status_code, 200)
+        self.assertIn("no-store", login_get.headers.get("Cache-Control", ""))
+        self.assertIn("csrftoken", login_get.cookies)
+
+        # Fresh CSRF token endpoint returns non-cached token usable for POST login
+        tok_resp = csrf_client.get(reverse("api_csrf_token"), **vercel_headers, secure=True)
+        self.assertEqual(tok_resp.status_code, 200)
+        self.assertIn("no-store", tok_resp.headers.get("Cache-Control", ""))
+        fresh_token = tok_resp.json()["csrfToken"]
+        self.assertTrue(fresh_token)
+
+        # Stale CSRF POST renders clean themed recovery page with 403 (not raw yellow debug banner)
+        stale_post = csrf_client.post(
+            reverse("login"),
+            data={"username": "admin_vc", "password": "Volunteer@2026", "csrfmiddlewaretoken": "invalid-stale-token"},
+            **vercel_headers,
+            secure=True,
+        )
+        self.assertEqual(stale_post.status_code, 403)
+        self.assertContains(stale_post, "Session Token Out of Date", status_code=403)
+
+        # API stale CSRF returns structured JSON 403
+        stale_api = csrf_client.post(
+            reverse("api_create_event"),
+            data="{}",
+            content_type="application/json",
+            HTTP_ACCEPT="application/json",
+            **vercel_headers,
+            secure=True,
+        )
+        self.assertEqual(stale_api.status_code, 403)
+        self.assertEqual(stale_api.json()["error"], "CSRF_FAILED")
+
+        # Valid login using refreshed CSRF token succeeds and all portals render unified action-dock
+        ok_login = csrf_client.post(
+            reverse("login"),
+            data={
+                "username": "admin_vc",
+                "password": "Volunteer@2026",
+                "portal_choice": "auto",
+                "csrfmiddlewaretoken": fresh_token,
+            },
+            **vercel_headers,
+            secure=True,
+        )
+        self.assertEqual(ok_login.status_code, 302)
+
+        for route_name in ("admin_console", "organizer_console", "zone_control", "volunteer_portal", "my_schedule", "audit_log"):
+            page = csrf_client.get(reverse(route_name), **vercel_headers, secure=True)
+            self.assertEqual(page.status_code, 200, f"Failed rendering {route_name}")
+            self.assertContains(page, "action-dock")
+            self.assertContains(page, "action-tile")
+
+        shift_page = csrf_client.get(reverse("shift_detail", args=["SHF-001"]), **vercel_headers, secure=True)
+        self.assertEqual(shift_page.status_code, 200)
+        self.assertContains(shift_page, "action-dock")
+        self.assertContains(shift_page, "action-tile")

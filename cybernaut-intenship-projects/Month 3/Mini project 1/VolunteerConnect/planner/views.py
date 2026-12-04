@@ -12,9 +12,12 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.db.models import Count, Q
 from django.http import HttpResponse, JsonResponse
+from django.middleware.csrf import get_token
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.dateparse import parse_date, parse_datetime
+from django.views.decorators.cache import never_cache
+from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_POST
 
 from .forms import PortalLoginForm, SyntheticVolunteerRegistrationForm
@@ -405,6 +408,8 @@ def _build_filtered_dashboard_data(request, profile: Volunteer) -> dict:
     }
 
 
+@never_cache
+@ensure_csrf_cookie
 def login_view(request):
     """Role-based portal entry screen redirecting each user directly to their role page."""
     if request.user.is_authenticated:
@@ -515,6 +520,8 @@ def login_view(request):
     )
 
 
+@never_cache
+@ensure_csrf_cookie
 def register_view(request):
     """Create a portal account with role and zone selection."""
     if request.user.is_authenticated and hasattr(request.user, "profile"):
@@ -1455,6 +1462,33 @@ def export_roster_csv(request):
             ]
         )
     return response
+
+
+@never_cache
+@require_GET
+def api_csrf_token(request):
+    """Return a fresh masked CSRF token synced with the active session cookie."""
+    return JsonResponse({"ok": True, "csrfToken": get_token(request)})
+
+
+def csrf_failure_view(request, reason=""):
+    """Serve clean JSON or themed HTML when a stale tab submits an outdated CSRF token."""
+    accept = request.headers.get("Accept", "")
+    if request.path.startswith("/api/") or "application/json" in accept:
+        return JsonResponse(
+            {
+                "ok": False,
+                "error": "CSRF_FAILED",
+                "message": "Security token refreshed or expired. Please try again.",
+            },
+            status=403,
+        )
+    return render(
+        request,
+        "errors/403_csrf.html",
+        {"reason": reason},
+        status=403,
+    )
 
 
 def error_403(request, exception=None):

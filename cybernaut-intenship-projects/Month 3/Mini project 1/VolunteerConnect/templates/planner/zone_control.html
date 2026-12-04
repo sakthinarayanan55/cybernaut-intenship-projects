@@ -3,7 +3,7 @@
 
 {% block content %}
 <section class="page-header">
-  <div>
+  <div class="page-header-copy">
     <div class="page-eyebrow">Team Leader · Zone Control</div>
     <h1 class="page-title">Team Leader Operations Portal</h1>
     <p class="page-subtitle">
@@ -16,19 +16,56 @@
     </p>
   </div>
 
-  <div class="page-actions">
-    <form method="get" action="{% url 'zone_control' %}" style="margin:0;">
-      <select name="zone" style="width:auto;min-width:170px;" onchange="this.form.submit()">
-        <option value="">All Assigned Zones</option>
-        {% for z in manageable_zones %}
-          <option value="{{ z.code }}" {% if selected_zone_code == z.code %}selected{% endif %}>{{ z.code }} · {{ z.name }}</option>
-        {% endfor %}
-      </select>
-    </form>
-    <button type="button" class="btn btn-primary btn-sm" data-open-modal="modal-zc-shift">+ Publish Zone Shift</button>
-    <button type="button" class="btn btn-secondary btn-sm" data-open-modal="modal-zc-assign">Assign Volunteer</button>
-    <button type="button" class="btn btn-secondary btn-sm" data-open-modal="modal-zc-notice">Post Notice</button>
-    <a class="btn btn-secondary btn-sm" href="{% url 'export_roster_csv' %}">Export CSV</a>
+  <div class="action-dock">
+    <div class="action-dock-head">
+      <span class="action-dock-title"><span class="action-dock-dot" aria-hidden="true"></span>Zone Commands</span>
+      <form method="get" action="{% url 'zone_control' %}" class="action-dock-filter" style="margin:0;">
+        <select name="zone" aria-label="Filter by zone" onchange="this.form.submit()">
+          <option value="">All Assigned Zones</option>
+          {% for z in manageable_zones %}
+            <option value="{{ z.code }}" {% if selected_zone_code == z.code %}selected{% endif %}>{{ z.code }} · {{ z.name }}</option>
+          {% endfor %}
+        </select>
+      </form>
+    </div>
+    <div class="action-dock-grid">
+      <button type="button" class="action-tile action-tile-primary" data-open-modal="modal-zc-shift">
+        <span class="action-tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        </span>
+        <span class="action-tile-text">
+          <span class="action-tile-label">+ Publish Zone Shift</span>
+          <span class="action-tile-sub">Add zone time slot</span>
+        </span>
+      </button>
+      <button type="button" class="action-tile" data-open-modal="modal-zc-assign">
+        <span class="action-tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11l2 2 4-4"/></svg>
+        </span>
+        <span class="action-tile-text">
+          <span class="action-tile-label">Assign Volunteer</span>
+          <span class="action-tile-sub">Place into shift</span>
+        </span>
+      </button>
+      <button type="button" class="action-tile" data-open-modal="modal-zc-notice">
+        <span class="action-tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l14-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+        </span>
+        <span class="action-tile-text">
+          <span class="action-tile-label">Post Notice</span>
+          <span class="action-tile-sub">Zone announcement</span>
+        </span>
+      </button>
+      <a class="action-tile" href="{% url 'export_roster_csv' %}">
+        <span class="action-tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </span>
+        <span class="action-tile-text">
+          <span class="action-tile-label">Export CSV</span>
+          <span class="action-tile-sub">Zone shift roster</span>
+        </span>
+      </a>
+    </div>
   </div>
 </section>
 

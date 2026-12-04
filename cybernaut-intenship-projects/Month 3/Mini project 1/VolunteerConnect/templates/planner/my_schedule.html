@@ -3,15 +3,38 @@
 
 {% block content %}
 <section class="page-header">
-  <div>
+  <div class="page-header-copy">
     <div class="page-eyebrow">Personal Schedule</div>
     <h1 class="page-title">My Schedule &amp; Role Eligibility</h1>
     <p class="page-subtitle">
       Participant <span class="mono">{{ portal_profile.volunteer_code }}</span> · {{ portal_profile.display_name }}
     </p>
   </div>
-  <div class="page-actions">
-    <a class="btn btn-primary btn-sm" href="{% url 'volunteer_portal' %}">Browse Open Shifts</a>
+  <div class="action-dock action-dock-compact">
+    <div class="action-dock-head">
+      <span class="action-dock-title"><span class="action-dock-dot" aria-hidden="true"></span>Schedule Actions</span>
+      <span class="action-dock-meta">{{ active_signups|length }} active</span>
+    </div>
+    <div class="action-dock-grid">
+      <a class="action-tile action-tile-primary" href="{% url 'volunteer_portal' %}">
+        <span class="action-tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </span>
+        <span class="action-tile-text">
+          <span class="action-tile-label">Browse Open Shifts</span>
+          <span class="action-tile-sub">Find &amp; sign up</span>
+        </span>
+      </a>
+      <a class="action-tile" href="{% url 'audit_log' %}">
+        <span class="action-tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+        </span>
+        <span class="action-tile-text">
+          <span class="action-tile-label">Audit Trail</span>
+          <span class="action-tile-sub">Commitments log</span>
+        </span>
+      </a>
+    </div>
   </div>
 </section>
 

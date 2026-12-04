@@ -22,6 +22,7 @@ urlpatterns = [
     path("shifts/<str:code>/", views.shift_detail_view, name="shift_detail"),
     path("audit/", views.audit_log_view, name="audit_log"),
     # Live polling & JSON mutation endpoints
+    path("api/csrf-token/", views.api_csrf_token, name="api_csrf_token"),
     path("api/live-state/", views.api_live_state, name="api_live_state"),
     path("api/zones/create/", views.api_create_zone, name="api_create_zone"),
     path("api/zones/<str:code>/update/", views.api_update_zone, name="api_update_zone"),

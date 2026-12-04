@@ -3,20 +3,74 @@
 
 {% block content %}
 <section class="page-header">
-  <div>
+  <div class="page-header-copy">
     <div class="page-eyebrow">Organizer Command Hub</div>
     <h1 class="page-title">Organizer Coordination Portal</h1>
     <p class="page-subtitle">
       Manage Team Leaders and zone assignments, configure events, zones, custom shift roles, and live capacities.
     </p>
   </div>
-  <div class="page-actions">
-    <button type="button" class="btn btn-primary btn-sm" data-open-modal="modal-org-shift">+ Publish Shift</button>
-    <button type="button" class="btn btn-secondary btn-sm" data-open-modal="modal-org-notice">+ Announce to All</button>
-    <button type="button" class="btn btn-secondary btn-sm" data-open-modal="modal-org-event">+ Create Event</button>
-    <button type="button" class="btn btn-secondary btn-sm" data-open-modal="modal-org-zone">+ Create Zone</button>
-    <button type="button" class="btn btn-secondary btn-sm" data-open-modal="modal-org-assign">Assign Volunteer</button>
-    <a class="btn btn-secondary btn-sm" href="{% url 'export_roster_csv' %}">Export CSV</a>
+  <div class="action-dock action-dock-wide">
+    <div class="action-dock-head">
+      <span class="action-dock-title"><span class="action-dock-dot" aria-hidden="true"></span>Organizer Commands</span>
+      <span class="action-dock-meta">6 actions</span>
+    </div>
+    <div class="action-dock-grid cols-3">
+      <button type="button" class="action-tile action-tile-primary" data-open-modal="modal-org-shift">
+        <span class="action-tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        </span>
+        <span class="action-tile-text">
+          <span class="action-tile-label">+ Publish Shift</span>
+          <span class="action-tile-sub">Open new time slot</span>
+        </span>
+      </button>
+      <button type="button" class="action-tile" data-open-modal="modal-org-notice">
+        <span class="action-tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l14-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+        </span>
+        <span class="action-tile-text">
+          <span class="action-tile-label">+ Announce to All</span>
+          <span class="action-tile-sub">Broadcast update</span>
+        </span>
+      </button>
+      <button type="button" class="action-tile" data-open-modal="modal-org-event">
+        <span class="action-tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg>
+        </span>
+        <span class="action-tile-text">
+          <span class="action-tile-label">+ Create Event</span>
+          <span class="action-tile-sub">New coordination drive</span>
+        </span>
+      </button>
+      <button type="button" class="action-tile" data-open-modal="modal-org-zone">
+        <span class="action-tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </span>
+        <span class="action-tile-text">
+          <span class="action-tile-label">+ Create Zone</span>
+          <span class="action-tile-sub">Add venue sector</span>
+        </span>
+      </button>
+      <button type="button" class="action-tile" data-open-modal="modal-org-assign">
+        <span class="action-tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11l2 2 4-4"/></svg>
+        </span>
+        <span class="action-tile-text">
+          <span class="action-tile-label">Assign Volunteer</span>
+          <span class="action-tile-sub">Direct shift placement</span>
+        </span>
+      </button>
+      <a class="action-tile" href="{% url 'export_roster_csv' %}">
+        <span class="action-tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </span>
+        <span class="action-tile-text">
+          <span class="action-tile-label">Export CSV</span>
+          <span class="action-tile-sub">Download roster</span>
+        </span>
+      </a>
+    </div>
   </div>
 </section>
 
