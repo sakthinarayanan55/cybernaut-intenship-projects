@@ -49,10 +49,13 @@ def _open_connection(db_path: str | Path) -> sqlite3.Connection:
 
 
 def init_database(db_path: str | Path) -> list[str]:
-    """Initialize WAL mode and run pending SQL migrations."""
+    """Initialize WAL mode (with safe fallback) and run pending SQL migrations."""
     conn = _open_connection(db_path)
     try:
-        conn.execute("PRAGMA journal_mode = WAL")
+        try:
+            conn.execute("PRAGMA journal_mode = WAL")
+        except sqlite3.OperationalError:
+            conn.execute("PRAGMA journal_mode = DELETE")
         conn.execute("PRAGMA synchronous = NORMAL")
         return run_migrations(conn)
     finally:

@@ -143,3 +143,28 @@ def test_seed_database_reconciles_counts_cleanly(tmp_path):
     assert len(rows) == 3
     for r in rows:
         assert r["checked_in_count"] == r["actual_count"]
+
+
+def test_vercel_entrypoint_and_serverless_bootstrap(monkeypatch, tmp_path):
+    import tempfile
+    import api.index as vercel_entry
+    from eventsync import create_app
+
+    assert vercel_entry.app is not None
+
+    monkeypatch.setenv("VERCEL", "1")
+    monkeypatch.delenv("SECRET_KEY", raising=False)
+    monkeypatch.delenv("DATABASE_PATH", raising=False)
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
+
+    v_app = create_app()
+    assert v_app.config["DATABASE_PATH"] == str(tmp_path / "eventsync.db")
+    client = v_app.test_client()
+    assert client.get("/login").status_code == 200
+    assert client.get("/api/health").status_code == 200
+    assert client.get("/static/css/app.css").status_code == 200
+    assert client.get("/static/js/app.js").status_code == 200
+    assert (tmp_path / "eventsync.db").exists()
+    login_html = client.get("/login").get_data(as_text=True)
+    assert "open session(s)" in login_html
+    assert ">2</strong>" in login_html

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import queue
 
 from flask import Blueprint, Response, current_app, g, jsonify, request, stream_with_context
@@ -66,6 +67,7 @@ def stream():
     broker = current_app.extensions["sse_broker"]
     db_path = current_app.config["DATABASE_PATH"]
     single_shot = request.args.get("once") == "1" or current_app.config.get("SSE_SINGLE_SHOT", False)
+    is_vercel = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
 
     def event_generator():
         sub_queue = broker.subscribe()
@@ -73,6 +75,8 @@ def stream():
             with read_connection(db_path) as conn:
                 meta = get_meta_state(conn)
             last_seen_version = int(meta["state_version"])
+            if is_vercel:
+                yield "retry: 3500\n"
             yield format_sse_message(
                 "connected",
                 {
@@ -84,7 +88,11 @@ def stream():
             if single_shot:
                 return
 
-            while True:
+            # On Vercel serverless, close cleanly after ~8s so EventSource reconnects without hitting function timeouts.
+            max_cycles = 4 if is_vercel else None
+            cycles = 0
+            while max_cycles is None or cycles < max_cycles:
+                cycles += 1
                 try:
                     msg = sub_queue.get(timeout=2.0)
                     payload = dict(msg["data"])

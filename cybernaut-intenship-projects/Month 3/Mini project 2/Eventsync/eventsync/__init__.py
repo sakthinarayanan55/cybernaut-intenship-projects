@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import gzip
+import hashlib
 import json
 import logging
 import os
 import secrets
+import tempfile
 from datetime import timedelta
 from pathlib import Path
 
@@ -43,12 +45,39 @@ def _fmt_state_pairs(raw_json: str | None) -> list[tuple[str, str]]:
     return [("value", str(raw_json))]
 
 
+def _is_vercel_env() -> bool:
+    return bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
+
+
 def _resolve_secret_key(testing: bool) -> str:
     configured = os.environ.get("SECRET_KEY", "").strip()
     if configured and configured != "change-this-to-a-random-secret-key":
         return configured
     if testing:
         return secrets.token_hex(32)
+
+    if _is_vercel_env():
+        # Vercel /var/task is read-only; persist ephemeral secret in /tmp or derive stably per deployment.
+        tmp_key = Path(tempfile.gettempdir()) / ".eventsync_secret_key"
+        try:
+            if tmp_key.exists():
+                stored = tmp_key.read_text(encoding="utf-8").strip()
+                if stored:
+                    return stored
+        except OSError:
+            pass
+        seed_material = (
+            os.environ.get("VERCEL_PROJECT_ID")
+            or os.environ.get("VERCEL_GIT_COMMIT_SHA")
+            or os.environ.get("VERCEL_URL")
+            or secrets.token_hex(32)
+        )
+        derived = hashlib.sha256(f"eventsync::{seed_material}".encode("utf-8")).hexdigest()
+        try:
+            tmp_key.write_text(derived, encoding="utf-8")
+        except OSError:
+            pass
+        return derived
 
     key_file = BASE_DIR / "instance" / ".secret_key"
     key_file.parent.mkdir(parents=True, exist_ok=True)
@@ -71,10 +100,15 @@ def create_app(test_config: dict | None = None) -> Flask:
         static_folder=str(BASE_DIR / "static"),
     )
 
-    raw_db_path = os.environ.get("DATABASE_PATH", "instance/eventsync.db")
-    db_path = Path(raw_db_path)
-    if not db_path.is_absolute():
-        db_path = BASE_DIR / db_path
+    raw_db_path = os.environ.get("DATABASE_PATH", "").strip()
+    if raw_db_path:
+        db_path = Path(raw_db_path)
+        if not db_path.is_absolute():
+            db_path = BASE_DIR / db_path
+    elif _is_vercel_env():
+        db_path = Path(tempfile.gettempdir()) / "eventsync.db"
+    else:
+        db_path = BASE_DIR / "instance" / "eventsync.db"
 
     app.config.update(
         SECRET_KEY=_resolve_secret_key(testing),
@@ -83,7 +117,9 @@ def create_app(test_config: dict | None = None) -> Flask:
         ALLOW_ROLE_REGISTRATION=os.environ.get("ALLOW_ROLE_REGISTRATION", "true").lower() in ("1", "true", "yes"),
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Lax",
-        SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE", "false").lower() == "true",
+        SESSION_COOKIE_SECURE=(
+            os.environ.get("SESSION_COOKIE_SECURE", "true" if _is_vercel_env() else "false").lower() == "true"
+        ),
         PERMANENT_SESSION_LIFETIME=timedelta(hours=8),
         SEND_FILE_MAX_AGE_DEFAULT=3600 if not testing else 0,
         SSE_SINGLE_SHOT=False,
@@ -98,6 +134,13 @@ def create_app(test_config: dict | None = None) -> Flask:
     )
 
     init_database(app.config["DATABASE_PATH"])
+    if _is_vercel_env() and not testing:
+        from eventsync.services import count_users, list_events
+        from seed import seed_database
+
+        if count_users(app.config["DATABASE_PATH"]) == 0 and not list_events(app.config["DATABASE_PATH"]):
+            seed_database(app.config["DATABASE_PATH"], write_local_summary=False)
+
     app.extensions["sse_broker"] = SSEBroker()
 
     @app.route("/favicon.ico")

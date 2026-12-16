@@ -44,3 +44,11 @@ A real-time Flask workshop registration, short-lived check-in token, and live at
 ```powershell
 py -m pytest -v
 ```
+
+## Deploying on Vercel
+
+1. Push the updated `Eventsync/` folder (including [vercel.json](vercel.json) and [api/index.py](api/index.py)) to your GitHub repository.
+2. In the Vercel dashboard (**Project Settings → General → Root Directory**), set the Root Directory to:
+   `cybernaut-intenship-projects/Month 3/Mini project 2/Eventsync`
+3. In **Environment Variables**, set `SECRET_KEY` to a strong random value.
+4. Redeploy. On Vercel serverless cold starts, SQLite automatically initializes in writable `/tmp/eventsync.db` with sample events/sessions, and `/api/stream` cycles safely within serverless timeouts. For permanent multi-instance persistence in production, configure an external database.
