@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Audit Log — EventSync{% endblock %}
+{% block topbar_title %}Audit History{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Audit History</h1>
+    <p class="page-subtitle">Timestamped record of accepted transitions, rejected validations, conflicts, and denied actions.</p>
+  </div>
+</div>
+
+<form class="filter-bar" method="get" action="{{ url_for('views.audit') }}">
+  <select class="input" name="result">
+    <option value="">All Outcomes</option>
+    {% for r in ('ACCEPTED', 'REJECTED', 'CONFLICT', 'DENIED') %}
+      <option value="{{ r }}" {{ 'selected' if filters.result == r else '' }}>{{ r }}</option>
+    {% endfor %}
+  </select>
+
+  <select class="input" name="action">
+    <option value="">All Actions</option>
+    {% for a in ('CHECKIN_SUBMIT', 'TOKEN_ISSUE', 'TOKEN_BATCH_ISSUE', 'TOKEN_REISSUE', 'TOKEN_REVOKE', 'PASS_CANCEL', 'SESSION_CREATE', 'SESSION_UPDATE', 'SESSION_DELETE', 'EVENT_CREATE', 'EVENT_UPDATE', 'EVENT_DELETE', 'USER_LOGIN', 'USER_REGISTER', 'UNAUTHORIZED_ACCESS', 'CSRF_VALIDATION', 'EXPORT_ATTENDANCE') %}
+      <option value="{{ a }}" {{ 'selected' if filters.action == a else '' }}>{{ a }}</option>
+    {% endfor %}
+  </select>
+
+  <input class="input filter-search" type="search" name="q" value="{{ filters.q }}" placeholder="Search actor, entity ID, or reason...">
+  <button type="submit" class="btn btn-primary">Filter</button>
+  {% if filters.result or filters.action or filters.q %}
+    <a href="{{ url_for('views.audit') }}" class="btn btn-secondary">Clear</a>
+  {% endif %}
+</form>
+
+<section class="card card-flush">
+  {% if entries %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID &amp; Time (UTC)</th>
+          <th>Result</th>
+          <th>Action</th>
+          <th>Actor</th>
+          <th>Entity</th>
+          <th>State Change</th>
+          <th>Reason</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in entries %}
+        <tr>
+          <td style="white-space:nowrap;">
+            <div class="mono text-sm"><strong>{{ a.id }}</strong></div>
+            <div class="mono text-sm muted">{{ a.created_at|fmt_utc }}</div>
+          </td>
+          <td><span class="badge badge-{{ a.result|lower }}">{{ a.result }}</span></td>
+          <td class="mono text-sm">{{ a.action }}</td>
+          <td>
+            <div>{{ a.actor_username }}</div>
+            <div class="text-sm muted">{{ a.actor_role }}</div>
+          </td>
+          <td class="mono text-sm">{{ a.entity_type }}:{{ a.entity_id }}</td>
+          <td style="max-width:220px;">
+            {% set old_pairs = a.old_state|state_pairs %}
+            {% set new_pairs = a.new_state|state_pairs %}
+            {% if old_pairs %}
+              <div class="state-kv-list" style="margin-bottom:0.25rem;">
+                {% for k, v in old_pairs %}
+                  <span class="state-kv" style="max-width:205px; overflow:hidden; text-overflow:ellipsis;">{{ k }}: {{ v }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+            {% if new_pairs %}
+              <div class="state-kv-list">
+                {% for k, v in new_pairs %}
+                  <span class="state-kv" style="border-color:var(--accent-border); max-width:205px; overflow:hidden; text-overflow:ellipsis;">{{ k }}: {{ v }}</span>
+                {% endfor %}
+              </div>
+            {% else %}
+              <span class="muted text-sm">—</span>
+            {% endif %}
+          </td>
+          <td class="text-sm">{{ a.reason }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state" style="border:none;">
+    <h3>No audit entries match these filters</h3>
+    <p>Try clearing the outcome or search filters.</p>
+    <a class="btn btn-secondary btn-sm" href="{{ url_for('views.audit') }}">Reset Filters</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

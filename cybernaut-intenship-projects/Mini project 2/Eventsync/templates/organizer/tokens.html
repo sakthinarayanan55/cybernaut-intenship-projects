@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% block title %}Tokens &amp; Roster — EventSync{% endblock %}
+{% block topbar_title %}Tokens &amp; Roster{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Participant Codes &amp; Short-Lived Tokens</h1>
+    <p class="page-subtitle">Issue time-bounded check-in codes, monitor countdowns, and revoke or reissue passes.</p>
+  </div>
+  <div class="flex-gap">
+    <a class="btn btn-secondary" href="{{ url_for('views.export_checkins_csv', session_id=filters.session_id) }}">Export CSV</a>
+    <button type="button" class="btn btn-secondary" data-toggle-target="batch-token-panel" data-toggle-group="tok-forms" {% if not sessions %}disabled{% endif %}>Batch Issue</button>
+    <button type="button" class="btn btn-primary" data-toggle-target="issue-token-panel" data-toggle-group="tok-forms" {% if not sessions %}disabled{% endif %}>+ Issue Token</button>
+  </div>
+</div>
+
+<!-- Collapsible Inline Issue Token -->
+<section id="issue-token-panel" data-panel-group="tok-forms" class="card hidden">
+  <div class="card-header">
+    <h2 class="card-title">Issue Short-Lived Token</h2>
+    <button type="button" class="btn btn-ghost btn-sm" data-toggle-target="issue-token-panel">Close</button>
+  </div>
+  <form method="post" action="{{ url_for('views.tokens_issue_post') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-row">
+      <div class="form-group">
+        <label class="field-label" for="it-session">Session</label>
+        <select class="input" id="it-session" name="session_id" required>
+          {% for s in sessions %}
+            <option value="{{ s.id }}" {{ 'selected' if filters.session_id == s.id else '' }}>{{ s.id }} — {{ s.title }} ({{ s.status }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="field-label" for="it-ttl">Token Lifetime</label>
+        <select class="input" id="it-ttl" name="ttl_seconds">
+          <option value="20">20 seconds (quick expiry test)</option>
+          <option value="60">60 seconds</option>
+          <option value="300">5 minutes</option>
+          <option value="600" selected>10 minutes (standard)</option>
+          <option value="1800">30 minutes</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row-3">
+      <div class="form-group">
+        <label class="field-label" for="it-ref">Synthetic Participant Ref</label>
+        <input class="input mono" id="it-ref" name="participant_ref" required placeholder="STU-1025" pattern="[A-Za-z0-9_-]{3,24}">
+      </div>
+      <div class="form-group">
+        <label class="field-label" for="it-label">Display Alias</label>
+        <input class="input" id="it-label" name="participant_label" required placeholder="Riya K." minlength="2" maxlength="60">
+      </div>
+      <div class="form-group" style="display:flex; align-items:flex-end;">
+        <button type="submit" class="btn btn-primary" {% if not sessions %}disabled{% endif %}>Issue Token</button>
+      </div>
+    </div>
+  </form>
+</section>
+
+<!-- Collapsible Inline Batch Token Issue -->
+<section id="batch-token-panel" data-panel-group="tok-forms" class="card hidden">
+  <div class="card-header">
+    <h2 class="card-title">Batch Issue Walk-In Tokens</h2>
+    <button type="button" class="btn btn-ghost btn-sm" data-toggle-target="batch-token-panel">Close</button>
+  </div>
+  <form method="post" action="{{ url_for('views.tokens_batch_post') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-row-3">
+      <div class="form-group">
+        <label class="field-label" for="bt-session">Session</label>
+        <select class="input" id="bt-session" name="session_id" required>
+          {% for s in sessions %}
+            <option value="{{ s.id }}">{{ s.id }} — {{ s.title }} ({{ s.status }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="field-label" for="bt-prefix">Ref Prefix</label>
+        <input class="input mono" id="bt-prefix" name="ref_prefix" value="STU-" required maxlength="10">
+      </div>
+      <div class="form-group">
+        <label class="field-label" for="bt-start">Start Number</label>
+        <input class="input mono" id="bt-start" name="start_number" type="number" min="1" max="999999" value="2001" required>
+      </div>
+    </div>
+    <div class="form-row-3">
+      <div class="form-group">
+        <label class="field-label" for="bt-count">Count (1–20)</label>
+        <input class="input" id="bt-count" name="count" type="number" min="1" max="20" value="5" required>
+      </div>
+      <div class="form-group">
+        <label class="field-label" for="bt-ttl">Token Lifetime</label>
+        <select class="input" id="bt-ttl" name="ttl_seconds">
+          <option value="300">5 minutes</option>
+          <option value="600" selected>10 minutes</option>
+          <option value="1800">30 minutes</option>
+        </select>
+      </div>
+      <div class="form-group" style="display:flex; align-items:flex-end;">
+        <button type="submit" class="btn btn-primary" {% if not sessions %}disabled{% endif %}>Generate Batch</button>
+      </div>
+    </div>
+  </form>
+</section>
+
+<form class="filter-bar" method="get" action="{{ url_for('views.tokens') }}">
+  <select class="input" name="session_id">
+    <option value="">All Sessions</option>
+    {% for s in sessions %}
+      <option value="{{ s.id }}" {{ 'selected' if filters.session_id == s.id else '' }}>{{ s.id }} — {{ s.title }}</option>
+    {% endfor %}
+  </select>
+  <select class="input" name="status">
+    <option value="">All Token States</option>
+    {% for st in ('active', 'expired', 'checked_in', 'revoked') %}
+      <option value="{{ st }}" {{ 'selected' if filters.status == st else '' }}>{{ st.replace('_', ' ')|title }}</option>
+    {% endfor %}
+  </select>
+  <input class="input filter-search" type="search" name="q" value="{{ filters.q }}" placeholder="Search token, participant ref, or alias...">
+  <button type="submit" class="btn btn-primary">Filter</button>
+  {% if filters.session_id or filters.status or filters.q %}
+    <a href="{{ url_for('views.tokens') }}" class="btn btn-secondary">Clear</a>
+  {% endif %}
+</form>
+
+<section class="card card-flush">
+  {% if codes %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Participant</th>
+          <th>Session</th>
+          <th>Token</th>
+          <th>Status &amp; Countdown</th>
+          <th style="text-align:right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in codes %}
+        <tr data-code-container>
+          <td>
+            <strong>{{ c.participant_label }}</strong>
+            <div class="mono text-sm muted">{{ c.id }} · {{ c.participant_ref }}</div>
+          </td>
+          <td>
+            <div class="mono text-sm">{{ c.session_id }}</div>
+            <div class="text-sm muted">{{ c.session_title }}</div>
+          </td>
+          <td>
+            <div class="flex-gap">
+              <span class="token-chip">{{ c.token_code }}</span>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-text="{{ c.token_code }}">Copy</button>
+            </div>
+          </td>
+          <td>
+            <span class="badge badge-{{ c.effective_status }}" data-code-status-badge>{{ c.effective_status.replace('_', ' ') }}</span>
+            <div class="countdown-text" style="margin-top:0.25rem;"
+                 data-expires-at="{{ c.expires_at }}"
+                 data-token-status="{{ c.effective_status }}">
+              {% if c.effective_status == 'checked_in' %}
+                Checked in {{ c.checked_in_at|fmt_utc }}
+              {% elif c.effective_status == 'revoked' %}
+                Revoked
+              {% elif c.effective_status == 'expired' %}
+                Expired {{ c.expired_seconds_ago }}s ago
+              {% else %}
+                {{ c.remaining_seconds }}s left
+              {% endif %}
+            </div>
+          </td>
+          <td style="text-align:right;">
+            {% if c.effective_status != 'checked_in' %}
+            <div class="flex-gap" style="justify-content:flex-end;">
+              <form method="post" action="{{ url_for('views.tokens_reissue_post', code_id=c.id) }}" style="margin:0;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="ttl_seconds" value="{{ default_ttl }}">
+                <button type="submit" class="btn btn-secondary btn-sm">Reissue</button>
+              </form>
+              {% if c.effective_status != 'revoked' %}
+              <form method="post" action="{{ url_for('views.tokens_revoke_post', code_id=c.id) }}" style="margin:0;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-danger btn-sm">Revoke</button>
+              </form>
+              {% endif %}
+              <form method="post" action="{{ url_for('views.passes_cancel_post', code_id=c.id) }}" style="margin:0;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="return_to" value="tokens">
+                <button type="submit" class="btn btn-ghost btn-sm">Remove</button>
+              </form>
+            </div>
+            {% else %}
+              <span class="muted text-sm">Locked</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state" style="border:none;">
+    <h3>No participant codes found</h3>
+    <p>Issue a new check-in token or clear active filters.</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

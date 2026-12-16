@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+{% block title %}Sign In — EventSync{% endblock %}
+
+{% block shell %}
+<div class="auth-page">
+  <!-- Content-Related Workshop & Check-In SVG Backdrop -->
+  <svg class="auth-bg-illustration" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="bgWaveA" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#4338ca" stop-opacity="0.14"/>
+        <stop offset="100%" stop-color="#059669" stop-opacity="0.10"/>
+      </linearGradient>
+      <linearGradient id="bgWaveB" x1="1" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0284c7" stop-opacity="0.12"/>
+        <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.08"/>
+      </linearGradient>
+    </defs>
+    <!-- Subtle Event Auditorium Arcs & Check-In Signal Rings -->
+    <circle cx="180" cy="180" r="240" fill="none" stroke="url(#bgWaveA)" stroke-width="2" stroke-dasharray="10 10"/>
+    <circle cx="180" cy="180" r="165" fill="none" stroke="url(#bgWaveA)" stroke-width="1.5"/>
+    <circle cx="1260" cy="720" r="260" fill="none" stroke="url(#bgWaveB)" stroke-width="2" stroke-dasharray="8 12"/>
+    <circle cx="1260" cy="720" r="180" fill="none" stroke="url(#bgWaveB)" stroke-width="1.5"/>
+    <!-- Workshop Seating / Check-In Matrix Grid -->
+    <g fill="none" stroke="#4338ca" stroke-opacity="0.08" stroke-width="1.5">
+      <rect x="70" y="610" width="220" height="140" rx="16"/>
+      <line x1="70" y1="650" x2="290" y2="650"/>
+      <rect x="1120" y="95" width="230" height="150" rx="16"/>
+      <line x1="1120" y1="140" x2="1350" y2="140"/>
+    </g>
+    <path d="M0 780 Q 360 700 720 770 T 1440 730 L 1440 900 L 0 900 Z" fill="url(#bgWaveA)"/>
+  </svg>
+
+  <!-- Floating / Levitating Workshop Check-In Symbols -->
+  <div class="auth-float-layer" aria-hidden="true">
+    <div class="float-badge float-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Check-In</span>
+    </div>
+    <div class="float-badge float-2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Pass Token</span>
+    </div>
+    <div class="float-badge float-3">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>Live TTL</span>
+    </div>
+    <div class="float-badge float-4">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Workshop</span>
+    </div>
+    <div class="float-badge float-5">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      <span>Seats</span>
+    </div>
+    <div class="float-badge float-6">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Verified</span>
+    </div>
+  </div>
+
+  <div class="auth-topbar-actions">
+    <button id="theme-toggle-btn" type="button" class="btn btn-secondary btn-sm">Dark Mode</button>
+  </div>
+
+  <div class="auth-split">
+    <section class="auth-hero">
+      <div class="auth-brand-row">
+        <span class="brand-mark">ES</span>
+        <div>
+          <span class="auth-brand-name">EventSync</span>
+          <span class="auth-brand-sub">Live Workshop Check-In Platform</span>
+        </div>
+      </div>
+
+      <div class="auth-headline-box">
+        <span class="auth-pill">LIVE CHECK-IN SYSTEM</span>
+        <h1 class="auth-headline">
+          Fast, <span class="auth-hl-accent">duplicate-safe</span> workshop attendance.
+        </h1>
+        <p class="auth-lead">
+          Coordinate check-ins across desks in real time with short-lived tokens and strict seat capacity limits.
+        </p>
+      </div>
+
+      <div class="auth-role-grid">
+        <div class="auth-role-box role-org">
+          <strong class="role-title-sky">Event Organizer</strong>
+          <span>Manage events, sessions, seat caps, tokens &amp; audit logs.</span>
+        </div>
+        <div class="auth-role-box role-chk">
+          <strong class="role-title-amber">Volunteer Checker</strong>
+          <span>Verify check-in codes at the desk with instant conflict alerts.</span>
+        </div>
+        <div class="auth-role-box role-prt">
+          <strong class="role-title-emerald">Participant</strong>
+          <span>Register for workshops &amp; track live check-in status.</span>
+        </div>
+      </div>
+
+      <div class="auth-live-box">
+        <span class="auth-live-dot"></span>
+        <span>
+          <strong class="tabular">{{ login_stats.open_sessions }}</strong> open session(s) ·
+          <strong class="tabular">{{ login_stats.total_checked_in }}</strong> checked in today
+        </span>
+      </div>
+    </section>
+
+    <section class="auth-form-pane">
+      <div class="auth-form-header">
+        <h2 class="auth-form-title">Welcome Back</h2>
+        <p class="auth-form-sub">Sign in to your workspace or create a new account</p>
+      </div>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+          <div class="alert alert-{{ category if category in ('success', 'error', 'warning', 'info') else 'info' }}"
+               {% if category in ('success', 'info') %}data-auto-dismiss="1"{% endif %}>
+            <span>{{ message }}</span>
+            <button type="button" class="alert-dismiss" aria-label="Dismiss">&times;</button>
+          </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button"
+                class="auth-tab-btn {{ 'active' if active_tab == 'signin' else '' }}"
+                data-auth-tab="signin">Sign In</button>
+        <button type="button"
+                class="auth-tab-btn {{ 'active' if active_tab == 'register' else '' }}"
+                data-auth-tab="register">Create Account</button>
+      </div>
+
+      <div data-auth-panel="signin" class="{{ 'hidden' if active_tab != 'signin' else '' }}">
+        <form method="post" action="{{ url_for('auth.entry') }}" class="auth-box-fieldset">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="next" value="{{ next_url or '' }}">
+
+          <div class="form-group">
+            <label class="field-label auth-label-indigo" for="login-username">Username</label>
+            <input class="input auth-input" id="login-username" name="username" type="text" required autofocus
+                   autocomplete="username" value="{{ prefill_username or '' }}" placeholder="Enter your username">
+          </div>
+
+          <div class="form-group">
+            <label class="field-label auth-label-teal" for="login-password">Password</label>
+            <div class="pw-wrap">
+              <input class="input auth-input" id="login-password" name="password" type="password" required
+                     autocomplete="current-password" placeholder="Enter password">
+              <button type="button" class="pw-toggle" data-toggle-password="login-password">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block auth-submit-btn">Sign In</button>
+        </form>
+      </div>
+
+      <div data-auth-panel="register" class="{{ 'hidden' if active_tab != 'register' else '' }}">
+        <form method="post" action="{{ url_for('auth.register') }}" class="auth-box-fieldset">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+          <div class="form-group">
+            <label class="field-label auth-label-indigo" for="reg-display">Display Name</label>
+            <input class="input auth-input" id="reg-display" name="display_name" type="text" required minlength="2" maxlength="60"
+                   value="{{ prefill_display or '' }}" placeholder="e.g. Ananya R.">
+          </div>
+
+          <div class="form-group">
+            <label class="field-label auth-label-sky" for="reg-username">Username</label>
+            <input class="input auth-input" id="reg-username" name="username" type="text" required minlength="3" maxlength="32"
+                   value="{{ prefill_username or '' }}" placeholder="e.g. ananya_r">
+          </div>
+
+          <div class="form-group">
+            <label class="field-label auth-label-amber" for="reg-role">Workspace Role</label>
+            {% if allow_roles or not has_users %}
+            <select class="input auth-input" id="reg-role" name="role">
+              <option value="participant" {{ 'selected' if (prefill_role or 'participant') == 'participant' else '' }}>Participant</option>
+              <option value="checker" {{ 'selected' if prefill_role == 'checker' else '' }}>Volunteer Checker</option>
+              <option value="organizer" {{ 'selected' if prefill_role == 'organizer' else '' }}>Event Organizer</option>
+            </select>
+            {% else %}
+            <input class="input auth-input" value="Participant" disabled>
+            <input type="hidden" name="role" value="participant">
+            {% endif %}
+          </div>
+
+          <div class="form-group">
+            <label class="field-label auth-label-teal" for="reg-password">Password</label>
+            <div class="pw-wrap">
+              <input class="input auth-input" id="reg-password" name="password" type="password" required
+                     autocomplete="new-password" placeholder="Enter password">
+              <button type="button" class="pw-toggle" data-toggle-password="reg-password">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block auth-submit-btn">Create Account &amp; Enter</button>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

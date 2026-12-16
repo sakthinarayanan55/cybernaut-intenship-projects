@@ -1,0 +1,377 @@
+{% extends "base.html" %}
+{% block title %}Events &amp; Sessions — EventSync{% endblock %}
+{% block topbar_title %}Events &amp; Sessions{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Events &amp; Sessions</h1>
+    <p class="page-subtitle">Create, edit, toggle gate status, or remove events and workshop sessions.</p>
+  </div>
+  <div class="flex-gap">
+    <button type="button" class="btn btn-secondary" data-toggle-target="create-event-panel" data-toggle-group="top-forms">+ New Event</button>
+    <button type="button" class="btn btn-primary" data-toggle-target="create-session-panel" data-toggle-group="top-forms" {% if not events %}disabled{% endif %}>+ New Session</button>
+  </div>
+</div>
+
+<!-- Collapsible Inline Create Event Panel -->
+<section id="create-event-panel" data-panel-group="top-forms" class="card hidden">
+  <div class="card-header">
+    <h2 class="card-title">Create Event</h2>
+    <button type="button" class="btn btn-ghost btn-sm" data-toggle-target="create-event-panel">Close</button>
+  </div>
+  <form method="post" action="{{ url_for('views.events_create_post') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-row-3">
+      <div class="form-group">
+        <label class="field-label" for="ce-title">Event Title</label>
+        <input class="input" id="ce-title" name="title" required placeholder="e.g. Winter Tech Summit">
+      </div>
+      <div class="form-group">
+        <label class="field-label" for="ce-venue">Venue</label>
+        <input class="input" id="ce-venue" name="venue" required placeholder="Main Auditorium">
+      </div>
+      <div class="form-group">
+        <label class="field-label" for="ce-date">Date</label>
+        <input class="input" id="ce-date" name="event_date" type="date" required value="2026-12-16">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="field-label" for="ce-desc">Description</label>
+        <input class="input" id="ce-desc" name="description" maxlength="200" placeholder="Short workshop series summary">
+      </div>
+      <div class="form-group" style="display:flex; align-items:flex-end;">
+        <button type="submit" class="btn btn-primary">Create Event</button>
+      </div>
+    </div>
+  </form>
+</section>
+
+<!-- Collapsible Inline Create Session Panel -->
+<section id="create-session-panel" data-panel-group="top-forms" class="card hidden">
+  <div class="card-header">
+    <h2 class="card-title">Create Workshop Session</h2>
+    <button type="button" class="btn btn-ghost btn-sm" data-toggle-target="create-session-panel">Close</button>
+  </div>
+  <form method="post" action="{{ url_for('views.sessions_create_post') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-row-3">
+      <div class="form-group">
+        <label class="field-label" for="cs-event">Event</label>
+        <select class="input" id="cs-event" name="event_id" required>
+          {% for evt in events %}
+            <option value="{{ evt.id }}">{{ evt.id }} — {{ evt.title }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="field-label" for="cs-title">Session Title</label>
+        <input class="input" id="cs-title" name="title" required placeholder="e.g. Secure API Lab">
+      </div>
+      <div class="form-group">
+        <label class="field-label" for="cs-room">Room / Hall</label>
+        <input class="input" id="cs-room" name="room" required placeholder="Lab 202">
+      </div>
+    </div>
+    <div class="form-row-3">
+      <div class="form-group">
+        <label class="field-label" for="cs-track">Track</label>
+        <input class="input" id="cs-track" name="track" value="Workshop" required>
+      </div>
+      <div class="form-group">
+        <label class="field-label" for="cs-start">Starts At</label>
+        <input class="input" id="cs-start" name="starts_at" required value="2026-12-16 10:00">
+      </div>
+      <div class="form-group">
+        <label class="field-label" for="cs-end">Ends At</label>
+        <input class="input" id="cs-end" name="ends_at" required value="2026-12-16 12:00">
+      </div>
+    </div>
+    <div class="form-row-3">
+      <div class="form-group">
+        <label class="field-label" for="cs-seats">Max Seats</label>
+        <input class="input" id="cs-seats" name="max_seats" type="number" min="1" max="5000" value="30" required>
+      </div>
+      <div class="form-group">
+        <label class="field-label" for="cs-status">Initial Status</label>
+        <select class="input" id="cs-status" name="status">
+          <option value="open">Open</option>
+          <option value="draft">Draft</option>
+          <option value="paused">Paused</option>
+        </select>
+      </div>
+      <div class="form-group" style="display:flex; align-items:flex-end;">
+        <button type="submit" class="btn btn-primary" {% if not events %}disabled{% endif %}>Create Session</button>
+      </div>
+    </div>
+  </form>
+</section>
+
+<!-- Events Full-Width Table -->
+<section class="card card-flush">
+  <div class="card-header">
+    <h2 class="card-title">Events ({{ events|length }})</h2>
+  </div>
+  {% if events %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Event</th>
+          <th>Venue &amp; Date</th>
+          <th>Sessions</th>
+          <th>Attendance</th>
+          <th>Status</th>
+          <th style="text-align:right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for evt in events %}
+        <tr>
+          <td>
+            <strong>{{ evt.title }}</strong>
+            <div class="mono text-sm muted">{{ evt.id }}</div>
+          </td>
+          <td>
+            <div>{{ evt.venue }}</div>
+            <div class="text-sm muted">{{ evt.event_date }}</div>
+          </td>
+          <td class="tabular">{{ evt.session_count }}</td>
+          <td class="tabular">{{ evt.total_checked_in }} / {{ evt.total_capacity }}</td>
+          <td><span class="badge badge-{{ evt.status }}">{{ evt.status }}</span></td>
+          <td style="text-align:right;">
+            <div class="flex-gap" style="justify-content:flex-end;">
+              <button type="button" class="btn btn-secondary btn-sm" data-toggle-target="edit-evt-{{ evt.id }}">Edit</button>
+              <button type="button" class="btn btn-danger btn-sm" data-toggle-target="del-evt-{{ evt.id }}">Delete</button>
+            </div>
+          </td>
+        </tr>
+        <tr id="edit-evt-{{ evt.id }}" class="hidden">
+          <td colspan="6" class="inline-panel">
+            <form method="post" action="{{ url_for('views.events_update_post', event_id=evt.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label class="field-label">Title</label>
+                  <input class="input" name="title" value="{{ evt.title }}" required>
+                </div>
+                <div class="form-group">
+                  <label class="field-label">Venue</label>
+                  <input class="input" name="venue" value="{{ evt.venue }}" required>
+                </div>
+                <div class="form-group">
+                  <label class="field-label">Date</label>
+                  <input class="input" name="event_date" type="date" value="{{ evt.event_date }}" required>
+                </div>
+              </div>
+              <div class="flex-between" style="flex-wrap:wrap;">
+                <div class="flex-gap">
+                  <select class="input" name="status" style="width:auto;">
+                    {% for st in ('live', 'upcoming', 'completed', 'archived') %}
+                      <option value="{{ st }}" {{ 'selected' if evt.status == st else '' }}>{{ st|title }}</option>
+                    {% endfor %}
+                  </select>
+                  <input class="input" name="description" value="{{ evt.description }}" placeholder="Description" style="min-width:250px;">
+                </div>
+                <div class="flex-gap">
+                  <button type="button" class="btn btn-secondary btn-sm" data-toggle-target="edit-evt-{{ evt.id }}">Cancel</button>
+                  <button type="submit" class="btn btn-primary btn-sm">Save Event</button>
+                </div>
+              </div>
+            </form>
+          </td>
+        </tr>
+        <tr id="del-evt-{{ evt.id }}" class="hidden">
+          <td colspan="6" class="inline-panel">
+            <form method="post" action="{{ url_for('views.events_delete_post', event_id=evt.id) }}" class="flex-between" style="flex-wrap:wrap;">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <div class="text-sm">
+                <strong>Delete event {{ evt.id }} ({{ evt.title }})?</strong>
+                Removes {{ evt.session_count }} linked session(s).
+                {% if evt.total_checked_in > 0 %}
+                <label style="margin-left:0.6rem; font-weight:600; color:var(--rose);">
+                  <input type="checkbox" name="force" value="1"> Force delete ({{ evt.total_checked_in }} recorded check-in(s))
+                </label>
+                {% endif %}
+              </div>
+              <div class="flex-gap">
+                <button type="button" class="btn btn-secondary btn-sm" data-toggle-target="del-evt-{{ evt.id }}">Cancel</button>
+                <button type="submit" class="btn btn-danger-solid btn-sm">Confirm Delete</button>
+              </div>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state" style="border:none;">
+    <h3>No events created yet</h3>
+    <p>Click '+ New Event' above to get started.</p>
+  </div>
+  {% endif %}
+</section>
+
+<!-- Sessions Filter & Full-Width Table -->
+<form class="filter-bar" method="get" action="{{ url_for('views.sessions_manage') }}">
+  <select class="input" name="event_id">
+    <option value="">All Events</option>
+    {% for evt in events %}
+      <option value="{{ evt.id }}" {{ 'selected' if filters.event_id == evt.id else '' }}>{{ evt.id }} — {{ evt.title }}</option>
+    {% endfor %}
+  </select>
+  <select class="input" name="status">
+    <option value="">All Statuses</option>
+    {% for st in ('open', 'paused', 'draft', 'closed') %}
+      <option value="{{ st }}" {{ 'selected' if filters.status == st else '' }}>{{ st|title }}</option>
+    {% endfor %}
+  </select>
+  <input class="input filter-search" type="search" name="q" value="{{ filters.q }}" placeholder="Search sessions, rooms, or tracks...">
+  <button type="submit" class="btn btn-primary">Filter</button>
+  {% if filters.event_id or filters.status or filters.q %}
+    <a href="{{ url_for('views.sessions_manage') }}" class="btn btn-secondary">Clear</a>
+  {% endif %}
+</form>
+
+<section class="card card-flush">
+  <div class="card-header">
+    <h2 class="card-title">Workshop Sessions ({{ sessions|length }})</h2>
+  </div>
+  {% if sessions %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Session</th>
+          <th>Room &amp; Time</th>
+          <th>Occupancy</th>
+          <th>Status</th>
+          <th style="text-align:right;">Quick Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in sessions %}
+        <tr data-session-id="{{ s.id }}">
+          <td>
+            <strong>{{ s.title }}</strong>
+            <div class="mono text-sm muted">{{ s.id }} · {{ s.event_id }} · {{ s.track }}</div>
+          </td>
+          <td>
+            <div>{{ s.room }}</div>
+            <div class="text-sm muted">{{ s.starts_at }} – {{ s.ends_at }}</div>
+          </td>
+          <td style="min-width:170px;">
+            <div class="text-sm">
+              <strong class="tabular" data-session-checked-in>{{ s.checked_in_count }}</strong> /
+              <span class="tabular" data-session-max-seats>{{ s.max_seats }}</span>
+              <span class="muted">(<span data-session-remaining>{{ s.remaining_seats }}</span> left)</span>
+            </div>
+            <div class="progress-track" style="margin:0.35rem 0 0;">
+              <div class="progress-fill {{ 'is-full' if s.remaining_seats <= 0 else '' }}"
+                   data-session-progress style="width:{{ s.occupancy_pct }}%;"></div>
+            </div>
+          </td>
+          <td><span class="badge badge-{{ s.status }}" data-session-status>{{ s.status }}</span></td>
+          <td style="text-align:right;">
+            <div class="flex-gap" style="justify-content:flex-end;">
+              {% if s.status != 'open' %}
+              <form method="post" action="{{ url_for('views.sessions_update_post', session_id=s.id) }}" style="margin:0;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="version" value="{{ s.version }}">
+                <input type="hidden" name="status" value="open">
+                <button type="submit" class="btn btn-secondary btn-sm">Open</button>
+              </form>
+              {% endif %}
+              {% if s.status == 'open' %}
+              <form method="post" action="{{ url_for('views.sessions_update_post', session_id=s.id) }}" style="margin:0;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="version" value="{{ s.version }}">
+                <input type="hidden" name="status" value="paused">
+                <button type="submit" class="btn btn-secondary btn-sm">Pause</button>
+              </form>
+              {% endif %}
+              <button type="button" class="btn btn-secondary btn-sm" data-toggle-target="edit-ses-{{ s.id }}">Edit</button>
+              <button type="button" class="btn btn-danger btn-sm" data-toggle-target="del-ses-{{ s.id }}">Delete</button>
+            </div>
+          </td>
+        </tr>
+        <tr id="edit-ses-{{ s.id }}" class="hidden">
+          <td colspan="5" class="inline-panel">
+            <form method="post" action="{{ url_for('views.sessions_update_post', session_id=s.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="version" value="{{ s.version }}">
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label class="field-label">Title</label>
+                  <input class="input" name="title" value="{{ s.title }}" required>
+                </div>
+                <div class="form-group">
+                  <label class="field-label">Track</label>
+                  <input class="input" name="track" value="{{ s.track }}" required>
+                </div>
+                <div class="form-group">
+                  <label class="field-label">Room</label>
+                  <input class="input" name="room" value="{{ s.room }}" required>
+                </div>
+              </div>
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label class="field-label">Starts At</label>
+                  <input class="input" name="starts_at" value="{{ s.starts_at }}" required>
+                </div>
+                <div class="form-group">
+                  <label class="field-label">Ends At</label>
+                  <input class="input" name="ends_at" value="{{ s.ends_at }}" required>
+                </div>
+                <div class="form-group">
+                  <label class="field-label">Max Seats (min {{ [s.checked_in_count, 1]|max }})</label>
+                  <input class="input" name="max_seats" type="number" min="{{ [s.checked_in_count, 1]|max }}" max="5000" value="{{ s.max_seats }}" required>
+                </div>
+              </div>
+              <div class="flex-between" style="flex-wrap:wrap;">
+                <select class="input" name="status" style="width:auto;">
+                  {% for st in ('open', 'paused', 'draft', 'closed') %}
+                    <option value="{{ st }}" {{ 'selected' if s.status == st else '' }}>{{ st|title }}</option>
+                  {% endfor %}
+                </select>
+                <div class="flex-gap">
+                  <button type="button" class="btn btn-secondary btn-sm" data-toggle-target="edit-ses-{{ s.id }}">Cancel</button>
+                  <button type="submit" class="btn btn-primary btn-sm">Save Session</button>
+                </div>
+              </div>
+            </form>
+          </td>
+        </tr>
+        <tr id="del-ses-{{ s.id }}" class="hidden">
+          <td colspan="5" class="inline-panel">
+            <form method="post" action="{{ url_for('views.sessions_delete_post', session_id=s.id) }}" class="flex-between" style="flex-wrap:wrap;">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <div class="text-sm">
+                <strong>Delete session {{ s.id }} ({{ s.title }})?</strong>
+                {% if s.checked_in_count > 0 %}
+                <label style="margin-left:0.6rem; font-weight:600; color:var(--rose);">
+                  <input type="checkbox" name="force" value="1"> Force delete ({{ s.checked_in_count }} recorded check-in(s))
+                </label>
+                {% endif %}
+              </div>
+              <div class="flex-gap">
+                <button type="button" class="btn btn-secondary btn-sm" data-toggle-target="del-ses-{{ s.id }}">Cancel</button>
+                <button type="submit" class="btn btn-danger-solid btn-sm">Confirm Delete</button>
+              </div>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state" style="border:none;">
+    <h3>No matching sessions</h3>
+    <p>Create a session above or clear your active filters.</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

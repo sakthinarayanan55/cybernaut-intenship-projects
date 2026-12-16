@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Account Settings — EventSync{% endblock %}
+{% block topbar_title %}Account Settings{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Account &amp; Password</h1>
+    <p class="page-subtitle">Update your display name or change your password anytime.</p>
+  </div>
+</div>
+
+<div class="card" style="max-width:560px;">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">{{ current_user.display_name }}</h2>
+      <div class="mono text-sm muted">
+        {{ current_user.id }} · @{{ current_user.username }}
+        {% if current_user.participant_ref %} · {{ current_user.participant_ref }}{% endif %}
+      </div>
+    </div>
+    <span class="badge badge-{{ current_user.role }}">{{ current_user.role }}</span>
+  </div>
+
+  <form method="post" action="{{ url_for('auth.account') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="form-group">
+      <label class="field-label" for="acc-display">Display Name</label>
+      <input class="input" id="acc-display" name="display_name" required minlength="2" maxlength="60"
+             value="{{ current_user.display_name }}">
+    </div>
+
+    <div class="form-group">
+      <label class="field-label" for="acc-cur-pw">Current Password <span class="muted">(required only if changing password)</span></label>
+      <div class="pw-wrap">
+        <input class="input" id="acc-cur-pw" name="current_password" type="password" autocomplete="current-password" placeholder="Enter current password">
+        <button type="button" class="pw-toggle" data-toggle-password="acc-cur-pw">Show</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="field-label" for="acc-new-pw">New Password <span class="muted">(leave blank to keep current)</span></label>
+      <div class="pw-wrap">
+        <input class="input" id="acc-new-pw" name="new_password" type="password" autocomplete="new-password" placeholder="Enter new password">
+        <button type="button" class="pw-toggle" data-toggle-password="acc-new-pw">Show</button>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+{% block title %}Kiosk Check-In — EventSync{% endblock %}
+{% block topbar_title %}Kiosk Check-In{% endblock %}
+{% block live_attrs %}data-active-session="{{ selected_sid }}"{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Live Kiosk Check-In</h1>
+    <p class="page-subtitle">Validate short-lived participant tokens with duplicate and seat-capacity protection.</p>
+  </div>
+  <label class="flex-gap text-sm" style="cursor:pointer;">
+    <input id="kiosk-beep-toggle" type="checkbox" checked>
+    <span>Sound feedback</span>
+  </label>
+</div>
+
+{% if sessions %}
+<div class="kiosk-session-strip" aria-label="Live session selector">
+  {% for s in sessions %}
+  <a class="kiosk-session-tab {{ 'active' if s.id == selected_sid else '' }}"
+     href="{{ url_for('views.kiosk', session_id=s.id) }}"
+     data-session-id="{{ s.id }}">
+    <span class="mono">{{ s.id }}</span>
+    <span>{{ s.title }}</span>
+    <span class="badge badge-{{ s.status }}" data-session-status>{{ s.status }}</span>
+    <span class="mono text-sm">(<span data-session-checked-in>{{ s.checked_in_count }}</span>/<span data-session-max-seats>{{ s.max_seats }}</span>)</span>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="grid-kiosk">
+  <div>
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Check-In Terminal</h2>
+        <span class="badge badge-info">Retry-Safe</span>
+      </div>
+
+      <form id="kiosk-checkin-form" method="post" action="{{ url_for('views.kiosk_checkin_post') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" id="kiosk-idem-input" name="idempotency_key" value="{{ initial_idempotency_key }}">
+
+        <div class="form-group">
+          <label class="field-label" for="kiosk-session-select">Workshop Session</label>
+          <select class="input" id="kiosk-session-select" name="session_id" required>
+            {% for s in sessions %}
+              <option value="{{ s.id }}" {{ 'selected' if s.id == selected_sid else '' }}>
+                {{ s.id }} — {{ s.title }} ({{ s.status|upper }})
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="kiosk-label-input">Kiosk Desk</label>
+          <input class="input" id="kiosk-label-input" name="kiosk_label" value="Kiosk-1" maxlength="40" required>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="kiosk-token-input">Short-Lived Check-In Token</label>
+          <input class="input input-lg mono" id="kiosk-token-input" name="token_code" required autofocus
+                 autocomplete="off" placeholder="EVS-XXXXXX" style="text-transform:uppercase;">
+        </div>
+
+        <button id="kiosk-submit-btn" type="submit" class="btn btn-primary btn-block" {% if not sessions %}disabled{% endif %}>
+          Verify &amp; Check In
+        </button>
+      </form>
+
+      <div id="kiosk-outcome-box" class="kiosk-outcome hidden" role="status" aria-live="polite"></div>
+    </section>
+
+    {% if selected_session %}
+    <section class="card" data-session-id="{{ selected_session.id }}">
+      <div class="flex-between">
+        <div>
+          <span class="mono text-sm muted">{{ selected_session.id }} · {{ selected_session.room }}</span>
+          <h3 class="card-title" style="margin-top:0.15rem;">{{ selected_session.title }}</h3>
+        </div>
+        <span class="badge badge-{{ selected_session.status }}" data-session-status>{{ selected_session.status }}</span>
+      </div>
+      <div class="flex-between text-sm" style="margin-top:0.75rem;">
+        <span>
+          <strong class="tabular" data-session-checked-in>{{ selected_session.checked_in_count }}</strong> /
+          <span class="tabular" data-session-max-seats>{{ selected_session.max_seats }}</span> checked in
+        </span>
+        <span><strong class="tabular" data-session-remaining>{{ selected_session.remaining_seats }}</strong> seats remaining</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill {{ 'is-full' if selected_session.remaining_seats <= 0 else ('is-high' if selected_session.occupancy_pct >= 80 else '') }}"
+             data-session-progress style="width: {{ selected_session.occupancy_pct }}%;"></div>
+      </div>
+      <div class="flex-between text-sm muted">
+        <span>Active tokens: <strong data-session-active-tokens>{{ selected_session.active_tokens_count }}</strong></span>
+        <span data-session-last-checkin>{{ selected_session.last_checkin_at|fmt_utc if selected_session.last_checkin_at else 'No check-ins yet' }}</span>
+      </div>
+    </section>
+    {% endif %}
+  </div>
+
+  <div>
+    <section class="card card-flush">
+      <div class="card-header">
+        <h2 class="card-title">Recent Session Check-Ins</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Participant</th>
+              <th>Session</th>
+              <th>Kiosk</th>
+              <th>Time (UTC)</th>
+            </tr>
+          </thead>
+          <tbody id="live-recent-checkins-body">
+            {% if recent_checkins %}
+              {% for c in recent_checkins[:10] %}
+              <tr>
+                <td class="mono">{{ c.id }}</td>
+                <td><strong>{{ c.participant_label }}</strong> <span class="muted mono text-sm">({{ c.participant_ref }})</span></td>
+                <td class="mono">{{ c.session_id }}</td>
+                <td><span class="badge badge-neutral">{{ c.kiosk_label }}</span></td>
+                <td class="mono text-sm">{{ c.checked_in_at|fmt_utc }}</td>
+              </tr>
+              {% endfor %}
+            {% else %}
+              <tr><td colspan="5" class="muted" style="text-align:center;">No check-ins recorded for this session yet.</td></tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card card-flush">
+      <div class="card-header">
+        <h2 class="card-title">Session Roster Lookup</h2>
+        <form class="flex-gap" method="get" action="{{ url_for('views.kiosk') }}" style="margin:0;">
+          <input type="hidden" name="session_id" value="{{ selected_sid }}">
+          <select class="input" name="code_status" style="width:auto; padding:0.35rem 0.65rem;">
+            <option value="">All States</option>
+            {% for st in ('active', 'expired', 'checked_in', 'revoked') %}
+              <option value="{{ st }}" {{ 'selected' if filters.code_status == st else '' }}>{{ st.replace('_', ' ')|title }}</option>
+            {% endfor %}
+          </select>
+          <input class="input" type="search" name="q" value="{{ filters.q }}" placeholder="Search ref, alias, token..." style="width:180px; padding:0.35rem 0.65rem;">
+          <button type="submit" class="btn btn-secondary btn-sm">Search</button>
+        </form>
+      </div>
+
+      {% if roster %}
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Participant</th>
+              <th>Token</th>
+              <th>Status</th>
+              <th>Expiry</th>
+              <th style="text-align:right;">Quick Fill</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in roster %}
+            <tr data-code-container>
+              <td>
+                <strong>{{ r.participant_label }}</strong>
+                <div class="mono text-sm muted">{{ r.participant_ref }}</div>
+              </td>
+              <td class="mono">{{ r.token_code }}</td>
+              <td><span class="badge badge-{{ r.effective_status }}" data-code-status-badge>{{ r.effective_status.replace('_', ' ') }}</span></td>
+              <td class="countdown-text" data-expires-at="{{ r.expires_at }}" data-token-status="{{ r.effective_status }}">
+                {% if r.effective_status == 'checked_in' %}Checked in
+                {% elif r.effective_status == 'revoked' %}Revoked
+                {% elif r.effective_status == 'expired' %}Expired {{ r.expired_seconds_ago }}s ago
+                {% else %}{{ r.remaining_seconds }}s left{% endif %}
+              </td>
+              <td style="text-align:right;">
+                {% if r.effective_status != 'checked_in' %}
+                  <button type="button" class="btn btn-secondary btn-sm" data-fill-token="{{ r.token_code }}">Use</button>
+                {% else %}
+                  <span class="muted text-sm">Done</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty-state" style="border:none;">
+        <h3>No matching registrations</h3>
+        <p>Clear your search query or switch sessions.</p>
+      </div>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found — EventSync{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:540px; margin:3rem auto; text-align:center;">
+  <span class="badge badge-neutral">404 • Not Found</span>
+  <h1 class="page-title" style="margin-top:0.75rem;">Resource Not Found</h1>
+  <p class="page-subtitle" style="margin:0.5rem 0 1.25rem;">
+    The requested page or session could not be located.
+  </p>
+  <a class="btn btn-primary" href="{{ url_for('views.overview') if current_user else url_for('auth.entry') }}">Go Back</a>
+</div>
+{% endblock %}
