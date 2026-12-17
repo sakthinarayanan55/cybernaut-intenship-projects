@@ -124,12 +124,6 @@
         {% endif %}
       {% endwith %}
 
-      {% if is_ephemeral_vercel_db %}
-      <div class="alert alert-warning">
-        <span><strong>Temporary Server Storage:</strong> Accounts created here stay on this server instance until you link a shared Postgres (<code>DATABASE_URL</code> / <code>POSTGRES_URL</code>) or Turso (<code>TURSO_DATABASE_URL</code>) database in Vercel Project Settings for cross-device sign-in.</span>
-      </div>
-      {% endif %}
-
       <div class="auth-tabs" role="tablist">
         <button type="button"
                 class="auth-tab-btn {{ 'active' if active_tab == 'signin' else '' }}"
