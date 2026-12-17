@@ -16,7 +16,9 @@ from dotenv import load_dotenv
 
 from eventsync.db import (
     bump_state_version,
+    get_database_backend,
     init_database,
+    resolve_database_target,
     utc_now,
     utc_now_iso,
     write_transaction,
@@ -245,14 +247,12 @@ def seed_database(
 def main() -> None:
     load_dotenv(BASE_DIR / ".env")
     parser = argparse.ArgumentParser(description="Seed EventSync database with synthetic workshop data.")
-    parser.add_argument("--db", default=os.environ.get("DATABASE_PATH", "instance/eventsync.db"))
+    parser.add_argument("--db", default="")
     args = parser.parse_args()
 
-    db_path = Path(args.db)
-    if not db_path.is_absolute():
-        db_path = BASE_DIR / db_path
-
-    result = seed_database(db_path)
+    db_target = resolve_database_target(BASE_DIR, args.db or None)
+    is_sqlite = get_database_backend(db_target) == "sqlite"
+    result = seed_database(db_target, write_local_summary=is_sqlite)
     if result.get("seeded"):
         print("EventSync database initialized and seeded cleanly.")
         print(f"Event: {result['event_id']}, Sessions: {', '.join(result['sessions'])}")
@@ -260,7 +260,8 @@ def main() -> None:
         if isinstance(creds, dict):
             for role, info in creds.items():
                 print(f"  [{role}] username={info['username']} password={info['password']}")
-        print(f"Saved local reference to {BASE_DIR / 'instance' / 'local_demo_accounts.txt'}")
+        if is_sqlite:
+            print(f"Saved local reference to {BASE_DIR / 'instance' / 'local_demo_accounts.txt'}")
     else:
         print(f"Seed skipped: {result.get('reason')}")
 

@@ -15,7 +15,14 @@ from pathlib import Path
 from dotenv import load_dotenv
 from flask import Flask, g, jsonify, render_template, request, session
 
-from eventsync.db import init_database
+from eventsync.db import (
+    get_database_backend,
+    get_or_create_app_setting,
+    init_database,
+    is_ephemeral_vercel_db,
+    is_vercel_env,
+    resolve_database_target,
+)
 from eventsync.realtime import SSEBroker
 from eventsync.routes_api import api_bp
 from eventsync.routes_auth import auth_bp
@@ -46,31 +53,28 @@ def _fmt_state_pairs(raw_json: str | None) -> list[tuple[str, str]]:
 
 
 def _is_vercel_env() -> bool:
-    return bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
+    return is_vercel_env()
 
 
-def _resolve_secret_key(testing: bool) -> str:
-    configured = os.environ.get("SECRET_KEY", "").strip()
+def _resolve_secret_key(testing: bool, db_target: str, db_backend: str, configured_override: str | None = None) -> str:
+    configured = (configured_override or os.environ.get("SECRET_KEY", "")).strip()
     if configured and configured != "change-this-to-a-random-secret-key":
         return configured
     if testing:
         return secrets.token_hex(32)
 
+    if db_backend in ("postgresql", "turso"):
+        return get_or_create_app_setting(db_target, "session_secret", secrets.token_hex(32))
+
     if _is_vercel_env():
-        # Vercel /var/task is read-only; persist ephemeral secret in /tmp or derive stably per deployment.
+        # Vercel /var/task is read-only; derive stably across instances so CSRF and session cookies stay valid.
         tmp_key = Path(tempfile.gettempdir()) / ".eventsync_secret_key"
-        try:
-            if tmp_key.exists():
-                stored = tmp_key.read_text(encoding="utf-8").strip()
-                if stored:
-                    return stored
-        except OSError:
-            pass
         seed_material = (
             os.environ.get("VERCEL_PROJECT_ID")
+            or os.environ.get("VERCEL_GIT_REPO_ID")
             or os.environ.get("VERCEL_GIT_COMMIT_SHA")
             or os.environ.get("VERCEL_URL")
-            or secrets.token_hex(32)
+            or f"eventsync-vercel-fallback::{BASE_DIR.name}"
         )
         derived = hashlib.sha256(f"eventsync::{seed_material}".encode("utf-8")).hexdigest()
         try:
@@ -100,19 +104,32 @@ def create_app(test_config: dict | None = None) -> Flask:
         static_folder=str(BASE_DIR / "static"),
     )
 
-    raw_db_path = os.environ.get("DATABASE_PATH", "").strip()
-    if raw_db_path:
-        db_path = Path(raw_db_path)
-        if not db_path.is_absolute():
-            db_path = BASE_DIR / db_path
-    elif _is_vercel_env():
-        db_path = Path(tempfile.gettempdir()) / "eventsync.db"
-    else:
-        db_path = BASE_DIR / "instance" / "eventsync.db"
+    override_db = str(test_config["DATABASE_PATH"]) if test_config and test_config.get("DATABASE_PATH") else None
+    db_target = resolve_database_target(BASE_DIR, override_db)
+    db_backend = get_database_backend(db_target)
+    ephemeral_vercel = False if testing else is_ephemeral_vercel_db(db_target)
+
+    logging.basicConfig(
+        level=logging.INFO if not testing else logging.WARNING,
+        format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+    )
+
+    init_database(db_target)
+    if (is_vercel_env() or db_backend in ("postgresql", "turso")) and not testing:
+        from eventsync.services import count_users, list_events
+        from seed import seed_database
+
+        if count_users(db_target) == 0 and not list_events(db_target):
+            seed_database(db_target, write_local_summary=False)
+
+    override_secret = str(test_config["SECRET_KEY"]) if test_config and test_config.get("SECRET_KEY") else None
+    resolved_secret = _resolve_secret_key(testing, db_target, db_backend, override_secret)
 
     app.config.update(
-        SECRET_KEY=_resolve_secret_key(testing),
-        DATABASE_PATH=str(db_path),
+        SECRET_KEY=resolved_secret,
+        DATABASE_PATH=db_target,
+        DATABASE_BACKEND=db_backend,
+        IS_EPHEMERAL_VERCEL_DB=ephemeral_vercel,
         DEFAULT_TOKEN_TTL_SECONDS=int(os.environ.get("DEFAULT_TOKEN_TTL_SECONDS", "600")),
         ALLOW_ROLE_REGISTRATION=os.environ.get("ALLOW_ROLE_REGISTRATION", "true").lower() in ("1", "true", "yes"),
         SESSION_COOKIE_HTTPONLY=True,
@@ -127,19 +144,9 @@ def create_app(test_config: dict | None = None) -> Flask:
 
     if test_config:
         app.config.update(test_config)
-
-    logging.basicConfig(
-        level=logging.INFO if not testing else logging.WARNING,
-        format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-    )
-
-    init_database(app.config["DATABASE_PATH"])
-    if _is_vercel_env() and not testing:
-        from eventsync.services import count_users, list_events
-        from seed import seed_database
-
-        if count_users(app.config["DATABASE_PATH"]) == 0 and not list_events(app.config["DATABASE_PATH"]):
-            seed_database(app.config["DATABASE_PATH"], write_local_summary=False)
+        app.config["DATABASE_BACKEND"] = get_database_backend(app.config["DATABASE_PATH"])
+        if not testing:
+            app.config["IS_EPHEMERAL_VERCEL_DB"] = is_ephemeral_vercel_db(app.config["DATABASE_PATH"])
 
     app.extensions["sse_broker"] = SSEBroker()
 
@@ -167,6 +174,8 @@ def create_app(test_config: dict | None = None) -> Flask:
             "csrf_token": get_csrf_token,
             "current_user": getattr(g, "current_user", None),
             "asset_version": ASSET_VERSION,
+            "is_ephemeral_vercel_db": bool(app.config.get("IS_EPHEMERAL_VERCEL_DB", False)),
+            "database_backend": app.config.get("DATABASE_BACKEND", "sqlite"),
         }
 
     app.jinja_env.filters["fmt_utc"] = _fmt_utc_short
@@ -177,6 +186,9 @@ def create_app(test_config: dict | None = None) -> Flask:
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
         response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        if request.endpoint != "static" and not request.path.startswith("/static/") and request.path != "/favicon.ico":
+            response.headers.setdefault("Cache-Control", "no-store, private, max-age=0")
+            response.headers.setdefault("Pragma", "no-cache")
 
         if (
             not response.direct_passthrough

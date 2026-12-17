@@ -213,7 +213,7 @@ def create_user(
     try:
         with write_transaction(db_path) as conn:
             existing = conn.execute(
-                "SELECT 1 FROM users WHERE username = ?",
+                "SELECT 1 FROM users WHERE LOWER(username) = LOWER(?)",
                 (cleaned_username,),
             ).fetchone()
             if existing:
@@ -262,7 +262,7 @@ def authenticate_user(db_path: str, username: str, password: str) -> tuple[bool,
         row = conn.execute(
             """
             SELECT id, username, display_name, role, participant_ref, password_hash, is_active, created_at
-            FROM users WHERE username = ?
+            FROM users WHERE LOWER(username) = LOWER(?)
             """,
             (cleaned_username,),
         ).fetchone()
@@ -611,7 +611,7 @@ def list_sessions_summary(
     if q.strip():
         like = f"%{q.strip()}%"
         where_clauses.append(
-            "(s.id LIKE ? OR s.title LIKE ? OR s.track LIKE ? OR s.room LIKE ? OR e.title LIKE ?)"
+            "(LOWER(s.id) LIKE LOWER(?) OR LOWER(s.title) LIKE LOWER(?) OR LOWER(s.track) LIKE LOWER(?) OR LOWER(s.room) LIKE LOWER(?) OR LOWER(e.title) LIKE LOWER(?))"
         )
         params.extend([like, like, like, like, like])
 
@@ -634,7 +634,7 @@ def list_sessions_summary(
         LEFT JOIN participant_codes pc ON pc.session_id = s.id
         LEFT JOIN checkins c ON c.session_id = s.id
         {where_sql}
-        GROUP BY s.id
+        GROUP BY s.id, e.id, sc.session_id
         ORDER BY
             CASE s.status WHEN 'open' THEN 1 WHEN 'paused' THEN 2 WHEN 'draft' THEN 3 ELSE 4 END,
             s.starts_at ASC,
@@ -1433,7 +1433,7 @@ def list_participant_codes(
     if q.strip():
         like = f"%{q.strip()}%"
         clauses.append(
-            "(pc.id LIKE ? OR pc.token_code LIKE ? OR pc.participant_ref LIKE ? OR pc.participant_label LIKE ? OR s.title LIKE ?)"
+            "(LOWER(pc.id) LIKE LOWER(?) OR LOWER(pc.token_code) LIKE LOWER(?) OR LOWER(pc.participant_ref) LIKE LOWER(?) OR LOWER(pc.participant_label) LIKE LOWER(?) OR LOWER(s.title) LIKE LOWER(?))"
         )
         params.extend([like, like, like, like, like])
 
@@ -1502,9 +1502,10 @@ def submit_checkin(
             return
         conn.execute(
             """
-            INSERT OR IGNORE INTO idempotency_records (
+            INSERT INTO idempotency_records (
                 idempotency_key, endpoint, actor_id, request_hash, status_code, response_json, created_at
             ) VALUES (?, 'CHECKIN_SUBMIT', ?, ?, ?, ?, ?)
+            ON CONFLICT (idempotency_key, endpoint, actor_id) DO NOTHING
             """,
             (clean_idem, actor["id"], req_hash, status_code, json.dumps(payload), now_iso),
         )
@@ -1804,7 +1805,9 @@ def list_recent_checkins(
 
     if q.strip():
         like = f"%{q.strip()}%"
-        clauses.append("(c.id LIKE ? OR c.participant_ref LIKE ? OR pc.participant_label LIKE ? OR c.token_code_used LIKE ? OR c.kiosk_label LIKE ?)")
+        clauses.append(
+            "(LOWER(c.id) LIKE LOWER(?) OR LOWER(c.participant_ref) LIKE LOWER(?) OR LOWER(pc.participant_label) LIKE LOWER(?) OR LOWER(c.token_code_used) LIKE LOWER(?) OR LOWER(c.kiosk_label) LIKE LOWER(?))"
+        )
         params.extend([like, like, like, like, like])
 
     where_sql = ("WHERE " + " AND ".join(clauses)) if clauses else ""
@@ -1851,7 +1854,9 @@ def list_audit_entries(
 
     if q.strip():
         like = f"%{q.strip()}%"
-        clauses.append("(id LIKE ? OR actor_username LIKE ? OR entity_id LIKE ? OR reason LIKE ? OR new_state LIKE ?)")
+        clauses.append(
+            "(LOWER(id) LIKE LOWER(?) OR LOWER(actor_username) LIKE LOWER(?) OR LOWER(entity_id) LIKE LOWER(?) OR LOWER(reason) LIKE LOWER(?) OR LOWER(new_state) LIKE LOWER(?))"
+        )
         params.extend([like, like, like, like, like])
 
     where_sql = ("WHERE " + " AND ".join(clauses)) if clauses else ""

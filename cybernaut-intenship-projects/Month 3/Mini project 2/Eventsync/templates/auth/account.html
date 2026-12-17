@@ -10,6 +10,12 @@
   </div>
 </div>
 
+{% if is_ephemeral_vercel_db %}
+<div class="alert alert-warning" style="max-width:560px;">
+  <span><strong>Single-Instance Mode:</strong> Connect Vercel Postgres / Neon (<code>DATABASE_URL</code> or <code>POSTGRES_URL</code>) or Turso (<code>TURSO_DATABASE_URL</code>) so account credentials and events sync across all devices.</span>
+</div>
+{% endif %}
+
 <div class="card" style="max-width:560px;">
   <div class="card-header">
     <div>

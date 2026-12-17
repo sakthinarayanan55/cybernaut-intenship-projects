@@ -45,10 +45,13 @@ A real-time Flask workshop registration, short-lived check-in token, and live at
 py -m pytest -v
 ```
 
-## Deploying on Vercel
+## Deploying on Vercel (Multi-Device Cloud Sync)
 
 1. Push the updated `Eventsync/` folder (including [vercel.json](vercel.json) and [api/index.py](api/index.py)) to your GitHub repository.
 2. In the Vercel dashboard (**Project Settings → General → Root Directory**), set the Root Directory to:
    `cybernaut-intenship-projects/Month 3/Mini project 2/Eventsync`
-3. In **Environment Variables**, set `SECRET_KEY` to a strong random value.
-4. Redeploy. On Vercel serverless cold starts, SQLite automatically initializes in writable `/tmp/eventsync.db` with sample events/sessions, and `/api/stream` cycles safely within serverless timeouts. For permanent multi-instance persistence in production, configure an external database.
+3. **Connect a shared database so accounts, events, and check-ins sync across all devices:**
+   - Option A (Easiest in Vercel): Open your Vercel project → **Storage → Create / Connect Database** → choose **Neon Serverless Postgres** (or **Supabase** / **Postgres**). Vercel automatically injects `DATABASE_URL` / `POSTGRES_URL` into Environment Variables.
+   - Option B (Turso / libSQL): Add `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` in **Project Settings → Environment Variables**.
+4. Optionally set `SECRET_KEY` in **Environment Variables** (when a shared Postgres or Turso database is connected, EventSync also automatically persists a shared signing secret in `app_settings` across all serverless instances).
+5. **Redeploy**. Without a cloud database URL, Vercel falls back cleanly to temporary per-instance `/tmp/eventsync.db` for single-session demos.
