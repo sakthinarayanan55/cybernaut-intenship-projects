@@ -39,6 +39,8 @@ def health():
         {
             "ok": True,
             "status": "healthy",
+            "database_backend": current_app.config.get("DATABASE_BACKEND", "sqlite"),
+            "persistent_database": not bool(current_app.config.get("IS_EPHEMERAL_VERCEL_DB", False)),
             "state_version": meta["state_version"],
             "last_updated_at": meta["last_updated_at"],
             "server_time": utc_now_iso(),

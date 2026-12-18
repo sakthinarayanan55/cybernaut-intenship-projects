@@ -8,7 +8,7 @@
   ],
   "functions": {
     "api/*.py": {
-      "includeFiles": "templates/**,static/**,migrations/**,eventsync/**"
+      "includeFiles": "templates/**,static/**,migrations/**,eventsync/**,app.py,seed.py"
     }
   }
 }

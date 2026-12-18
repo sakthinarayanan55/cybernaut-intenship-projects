@@ -12,12 +12,14 @@ from pathlib import Path
 from eventsync import create_app
 from eventsync.db import (
     CompatRow,
+    _parse_postgres_connect_kwargs,
     _TursoConnection,
     get_database_backend,
     get_or_create_app_setting,
     init_database,
     is_ephemeral_vercel_db,
     resolve_database_target,
+    resolve_turso_auth_token,
     sqlite_placeholders_to_pg,
 )
 from eventsync.services import authenticate_user, create_user, list_sessions_summary
@@ -67,6 +69,16 @@ def test_remote_database_target_resolution_priority(monkeypatch, tmp_path):
     assert resolved_turso == turso_url
     assert get_database_backend(resolved_turso) == "turso"
     assert is_ephemeral_vercel_db(resolved_turso) is False
+
+    # Prefixed Vercel Storage env vars (e.g. STORAGE_POSTGRES_URL) and Turso token fallback
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.delenv("POSTGRES_URL", raising=False)
+    prefixed_pg = "postgresql://user:pass@ep-storage.neon.tech/neondb?sslmode=disable"
+    monkeypatch.setenv("STORAGE_POSTGRES_URL", prefixed_pg)
+    monkeypatch.setenv("STORAGE_TURSO_AUTH_TOKEN", "prefixed-tok")
+    assert resolve_database_target(tmp_path) == prefixed_pg
+    assert _parse_postgres_connect_kwargs(prefixed_pg)["ssl_context"] is False
+    assert resolve_turso_auth_token() == "prefixed-tok"
 
 
 def test_pg_placeholder_and_ddl_translation():
@@ -229,6 +241,7 @@ def test_postgresql_adapter_executes_migrations_auth_and_transactions(monkeypatc
     fake_dbapi = types.SimpleNamespace(
         connect=fake_connect,
         IntegrityError=FakePGIntegrityError,
+        InterfaceError=FakePGError,
         Error=FakePGError,
     )
     fake_pg8000 = types.SimpleNamespace(dbapi=fake_dbapi)
@@ -297,8 +310,26 @@ def test_postgresql_adapter_executes_migrations_auth_and_transactions(monkeypatc
     assert r_reg_a.status_code == 200
     assert b"Device One User" in r_reg_a.data
 
-    # Sign in on Container B (Device 2 over HTTPS)
+    # Sign out on Device 1 and sign back in with the same created credentials, plus check /api/health
     c_dev2 = container_b.test_client()
+    r_health = c_dev2.get("/api/health", base_url="https://eventsync-test.vercel.app")
+    health_data = r_health.get_json()
+    assert health_data["database_backend"] == "postgresql"
+    assert health_data["persistent_database"] is True
+
+    csrf_logout = extract_csrf(r_reg_a.get_data(as_text=True))
+    c_dev1.post("/logout", base_url="https://eventsync-test.vercel.app", data={"csrf_token": csrf_logout})
+    csrf_relogin = extract_csrf(c_dev1.get("/login", base_url="https://eventsync-test.vercel.app").get_data(as_text=True))
+    r_relogin = c_dev1.post(
+        "/login",
+        base_url="https://eventsync-test.vercel.app",
+        data={"csrf_token": csrf_relogin, "username": "device_one_u", "password": "pw"},
+        follow_redirects=True,
+    )
+    assert r_relogin.status_code == 200
+    assert b"Device One User" in r_relogin.data
+
+    # Sign in on Container B (Device 2 over HTTPS)
     csrf_b = extract_csrf(c_dev2.get("/login", base_url="https://eventsync-test.vercel.app").get_data(as_text=True))
     r_login_b = c_dev2.post(
         "/login",

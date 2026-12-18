@@ -25,10 +25,27 @@ REMOTE_DB_ENV_KEYS = (
     "EVENTSYNC_DATABASE_URL",
     "DATABASE_URL",
     "POSTGRES_URL",
+    "POSTGRESQL_URL",
     "POSTGRES_PRISMA_URL",
     "POSTGRES_URL_NON_POOLING",
+    "POSTGRES_URL_NO_SSL",
     "NEON_DATABASE_URL",
     "TURSO_DATABASE_URL",
+    "TURSO_DB_URL",
+    "LIBSQL_URL",
+)
+
+REMOTE_DB_SUFFIXES = (
+    "_EVENTSYNC_DATABASE_URL",
+    "_POSTGRES_URL",
+    "_POSTGRES_PRISMA_URL",
+    "_POSTGRES_URL_NON_POOLING",
+    "_POSTGRES_URL_NO_SSL",
+    "_NEON_DATABASE_URL",
+    "_DATABASE_URL",
+    "_TURSO_DATABASE_URL",
+    "_TURSO_DB_URL",
+    "_LIBSQL_URL",
 )
 
 _PG_PRAGMA_RE = re.compile(r"^\s*PRAGMA\b", re.IGNORECASE)
@@ -90,6 +107,18 @@ def _normalize_sqlite_target(raw: str, base_dir: Path) -> str:
     return str(path)
 
 
+def _extract_remote_or_sqlite_uri(raw_val: str, base_dir: Path) -> str | None:
+    val = raw_val.strip()
+    if not val:
+        return None
+    lower = val.lower()
+    if lower.startswith(("postgres://", "postgresql://", "libsql://", "http://", "https://")) or lower.startswith("postgresql+"):
+        return val
+    if lower.startswith("sqlite:///"):
+        return _normalize_sqlite_target(val, base_dir)
+    return None
+
+
 def resolve_database_target(base_dir: Path, raw_override: str | None = None) -> str:
     """Resolve database connection URI or SQLite file path cleanly from configuration & environment."""
     if raw_override and str(raw_override).strip():
@@ -99,14 +128,16 @@ def resolve_database_target(base_dir: Path, raw_override: str | None = None) -> 
         return _normalize_sqlite_target(candidate, base_dir)
 
     for env_key in REMOTE_DB_ENV_KEYS:
-        val = os.environ.get(env_key, "").strip()
-        if not val:
-            continue
-        lower = val.lower()
-        if lower.startswith(("postgres://", "postgresql://", "libsql://", "http://", "https://")) or lower.startswith("postgresql+"):
-            return val
-        if lower.startswith("sqlite:///"):
-            return _normalize_sqlite_target(val, base_dir)
+        found = _extract_remote_or_sqlite_uri(os.environ.get(env_key, ""), base_dir)
+        if found:
+            return found
+
+    for env_key in sorted(os.environ.keys()):
+        upper_key = env_key.upper()
+        if any(upper_key.endswith(suffix) for suffix in REMOTE_DB_SUFFIXES):
+            found = _extract_remote_or_sqlite_uri(os.environ.get(env_key, ""), base_dir)
+            if found:
+                return found
 
     raw_db_path = os.environ.get("DATABASE_PATH", "").strip()
     if raw_db_path:
@@ -114,6 +145,21 @@ def resolve_database_target(base_dir: Path, raw_override: str | None = None) -> 
     if is_vercel_env():
         return str(Path(tempfile.gettempdir()) / "eventsync.db")
     return str(base_dir / "instance" / "eventsync.db")
+
+
+def resolve_turso_auth_token() -> str:
+    """Resolve Turso/libSQL auth token from default or custom-prefixed Vercel environment variables."""
+    for key in ("EVENTSYNC_TURSO_AUTH_TOKEN", "TURSO_AUTH_TOKEN", "LIBSQL_AUTH_TOKEN"):
+        val = os.environ.get(key, "").strip()
+        if val:
+            return val
+    for key in sorted(os.environ.keys()):
+        upper_key = key.upper()
+        if upper_key.endswith(("_TURSO_AUTH_TOKEN", "_LIBSQL_AUTH_TOKEN")):
+            val = os.environ.get(key, "").strip()
+            if val:
+                return val
+    return ""
 
 
 def _normalize_db_value(value: Any) -> Any:
@@ -284,7 +330,7 @@ def _parse_postgres_connect_kwargs(uri: str) -> dict[str, Any]:
     password = urllib.parse.unquote(parsed.password or "")
 
     if sslmode == "disable" or (not sslmode and host in ("localhost", "127.0.0.1", "::1")):
-        ssl_context = None
+        ssl_context: Any = False
     elif sslmode in ("allow", "prefer", "no-verify"):
         ssl_context = ssl.create_default_context()
         ssl_context.check_hostname = False
@@ -299,9 +345,8 @@ def _parse_postgres_connect_kwargs(uri: str) -> dict[str, Any]:
         "port": port,
         "database": database,
         "timeout": 15,
+        "ssl_context": ssl_context,
     }
-    if ssl_context is not None:
-        kwargs["ssl_context"] = ssl_context
     return kwargs
 
 
@@ -312,8 +357,20 @@ class _PostgresConnection:
         import pg8000.dbapi
 
         self._dbapi = pg8000.dbapi
-        self._conn = pg8000.dbapi.connect(**_parse_postgres_connect_kwargs(uri))
-        self._conn.autocommit = True
+        connect_kwargs = _parse_postgres_connect_kwargs(uri)
+        last_exc: BaseException | None = None
+        for attempt in range(2):
+            try:
+                self._conn = pg8000.dbapi.connect(**connect_kwargs)
+                self._conn.autocommit = True
+                return
+            except (OSError, pg8000.dbapi.InterfaceError) as exc:
+                last_exc = exc
+                if attempt == 0:
+                    time.sleep(0.5)
+                    continue
+        if last_exc is not None:
+            raise sqlite3.OperationalError(f"PostgreSQL connection error: {last_exc}") from last_exc
 
     def execute(self, sql: str, params: Sequence[Any] = ()) -> _CompatCursor:
         cleaned = sql.strip()
@@ -401,7 +458,7 @@ class _TursoConnection:
 
     def __init__(self, uri: str, auth_token: str | None = None, opener: Any = None) -> None:
         self._pipeline_url = _build_turso_pipeline_url(uri)
-        self._auth_token = (auth_token if auth_token is not None else os.environ.get("TURSO_AUTH_TOKEN", "")).strip()
+        self._auth_token = (auth_token if auth_token is not None else resolve_turso_auth_token()).strip()
         self._baton: str | None = None
         self._in_tx = False
         self._opener = opener or urllib.request.urlopen
