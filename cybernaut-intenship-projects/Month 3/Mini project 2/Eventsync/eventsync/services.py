@@ -37,19 +37,19 @@ VALID_ROLES = ("organizer", "checker", "participant")
 BUILTIN_STAFF_ACCOUNTS: tuple[dict[str, str], ...] = (
     {
         "role": "organizer",
-        "username": "organizer_lead",
-        "display_name": "Maya Nair",
+        "username": "sakthiorg",
+        "display_name": "Sakthi Organizer",
         "env_user": "BUILTIN_ORGANIZER_USERNAME",
         "env_pass": "SEED_ORGANIZER_PASSWORD",
-        "default_password": "Organizer@2026",
+        "default_password": "23456",
     },
     {
         "role": "checker",
-        "username": "kiosk_checker",
-        "display_name": "Rohan Verma",
+        "username": "sakthichecker",
+        "display_name": "Sakthi Checker",
         "env_user": "BUILTIN_CHECKER_USERNAME",
         "env_pass": "SEED_CHECKER_PASSWORD",
-        "default_password": "Checker@2026",
+        "default_password": "23456",
     },
 )
 VALID_SESSION_STATUSES = ("draft", "open", "paused", "closed")

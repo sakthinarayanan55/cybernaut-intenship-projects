@@ -240,22 +240,22 @@ def test_builtin_organizer_and_checker_accounts_always_work(monkeypatch, tmp_pat
     csrf_org = extract_csrf(c_org.get("/login").get_data(as_text=True))
     r_org = c_org.post(
         "/login",
-        data={"csrf_token": csrf_org, "username": "organizer_lead", "password": "Organizer@2026"},
+        data={"csrf_token": csrf_org, "username": "sakthiorg", "password": "23456"},
         follow_redirects=True,
     )
     assert r_org.status_code == 200
-    assert b"Maya Nair" in r_org.data
+    assert b"Sakthi Organizer" in r_org.data
 
     # Built-in Checker logs in cleanly
     c_chk = live_app.test_client()
     csrf_chk = extract_csrf(c_chk.get("/login").get_data(as_text=True))
     r_chk = c_chk.post(
         "/login",
-        data={"csrf_token": csrf_chk, "username": "kiosk_checker", "password": "Checker@2026"},
+        data={"csrf_token": csrf_chk, "username": "sakthichecker", "password": "23456"},
         follow_redirects=True,
     )
     assert r_chk.status_code == 200
-    assert b"Rohan Verma" in r_chk.data
+    assert b"Sakthi Checker" in r_chk.data
 
     # Custom password change via /account is preserved across subsequent app restarts
     new_org_csrf = extract_csrf(r_org.get_data(as_text=True))
@@ -263,8 +263,8 @@ def test_builtin_organizer_and_checker_accounts_always_work(monkeypatch, tmp_pat
         "/account",
         data={
             "csrf_token": new_org_csrf,
-            "display_name": "Maya Nair",
-            "current_password": "Organizer@2026",
+            "display_name": "Sakthi Organizer",
+            "current_password": "23456",
             "new_password": "CustomOrgPass!9",
         },
         follow_redirects=True,
@@ -276,8 +276,8 @@ def test_builtin_organizer_and_checker_accounts_always_work(monkeypatch, tmp_pat
     csrf_org2 = extract_csrf(c_org2.get("/login").get_data(as_text=True))
     r_custom = c_org2.post(
         "/login",
-        data={"csrf_token": csrf_org2, "username": "organizer_lead", "password": "CustomOrgPass!9"},
+        data={"csrf_token": csrf_org2, "username": "sakthiorg", "password": "CustomOrgPass!9"},
         follow_redirects=True,
     )
     assert r_custom.status_code == 200
-    assert b"Maya Nair" in r_custom.data
+    assert b"Sakthi Organizer" in r_custom.data

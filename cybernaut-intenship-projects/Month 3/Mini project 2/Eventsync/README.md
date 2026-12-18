@@ -31,7 +31,7 @@ A real-time Flask workshop registration, short-lived check-in token, and live at
    ```powershell
    py seed.py
    ```
-   Public signup on `/login` creates **Participant** accounts only. Built-in staff accounts (**Organizer**: `organizer_lead` / `Organizer@2026`, **Checker**: `kiosk_checker` / `Checker@2026`, overridable via `SEED_ORGANIZER_PASSWORD` and `SEED_CHECKER_PASSWORD`) are created automatically on startup and seeded by `seed.py`.
+   Public signup on `/login` creates **Participant** accounts only. Built-in staff accounts (**Organizer**: `sakthiorg` / `23456`, **Checker**: `sakthichecker` / `23456`, overridable via `SEED_ORGANIZER_PASSWORD` and `SEED_CHECKER_PASSWORD`) are created automatically on startup and seeded by `seed.py`.
 
 4. Start the application:
    ```powershell
