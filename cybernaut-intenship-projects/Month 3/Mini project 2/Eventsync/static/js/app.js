@@ -764,12 +764,32 @@
     const panels = document.querySelectorAll("[data-auth-panel]");
     if (!tabBtns.length) return;
 
+    function activateTab(target) {
+      tabBtns.forEach((b) => b.classList.toggle("active", b.getAttribute("data-auth-tab") === target));
+      panels.forEach((p) => p.classList.toggle("hidden", p.getAttribute("data-auth-panel") !== target));
+    }
+
     tabBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-auth-tab");
-        tabBtns.forEach((b) => b.classList.toggle("active", b === btn));
-        panels.forEach((p) => p.classList.toggle("hidden", p.getAttribute("data-auth-panel") !== target));
+        activateTab(btn.getAttribute("data-auth-tab"));
       });
+    });
+
+    document.addEventListener("click", (e) => {
+      const fillBtn = e.target.closest("[data-autofill-user]");
+      if (!fillBtn) return;
+      const userInp = document.getElementById("login-username");
+      const passInp = document.getElementById("login-password");
+      if (!userInp || !passInp) return;
+
+      activateTab("signin");
+      userInp.value = fillBtn.getAttribute("data-autofill-user") || "";
+      passInp.value = fillBtn.getAttribute("data-autofill-pass") || "";
+      const origText = fillBtn.textContent;
+      fillBtn.textContent = "Filled";
+      setTimeout(() => { fillBtn.textContent = origText; }, 1200);
+      const submitBtn = userInp.closest("form")?.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.focus();
     });
   }
 

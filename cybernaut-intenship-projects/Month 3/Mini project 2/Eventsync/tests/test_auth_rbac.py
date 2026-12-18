@@ -204,6 +204,9 @@ def test_public_registration_is_participant_only_and_blocks_escalation(app):
     assert '<option value="organizer">' not in html
     assert '<option value="checker">' not in html
     assert "Public registration creates Participant accounts only." in html
+    assert 'data-autofill-user="sakthiorg"' in html
+    assert 'data-autofill-pass="23456"' in html
+    assert 'data-autofill-user="sakthichecker"' in html
 
     csrf = extract_csrf(html)
     for blocked_role in ("organizer", "checker"):

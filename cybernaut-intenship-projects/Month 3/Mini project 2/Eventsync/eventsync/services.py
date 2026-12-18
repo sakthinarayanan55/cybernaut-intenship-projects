@@ -376,22 +376,38 @@ def update_user_account(
     return True, ("Password and profile updated." if wants_pw_change else "Profile updated.")
 
 
+def get_builtin_staff_credentials(passwords: dict[str, str] | None = None) -> dict[str, dict[str, str]]:
+    """Return effective built-in Organizer and Checker credentials."""
+    pw_map = dict(passwords or {})
+    resolved: dict[str, dict[str, str]] = {}
+    for spec in BUILTIN_STAFF_ACCOUNTS:
+        role = spec["role"]
+        uname = (os.environ.get(spec["env_user"], "") or spec["username"]).strip()
+        pw = (pw_map.get(role) or os.environ.get(spec["env_pass"], "").strip() or spec["default_password"])
+        resolved[role] = {
+            "role": role,
+            "username": uname,
+            "display_name": spec["display_name"],
+            "password": pw,
+        }
+    return resolved
+
+
 def ensure_builtin_staff_accounts(
     db_path: str,
     *,
     passwords: dict[str, str] | None = None,
 ) -> dict[str, dict[str, str]]:
     """Ensure built-in Organizer and Checker accounts always exist with hashed credentials."""
-    pw_map = dict(passwords or {})
+    specs = get_builtin_staff_credentials(passwords)
     now_iso = utc_now_iso()
     ensured: dict[str, dict[str, str]] = {}
 
     with write_transaction(db_path) as conn:
-        for spec in BUILTIN_STAFF_ACCOUNTS:
-            role = spec["role"]
-            uname = (os.environ.get(spec["env_user"], "") or spec["username"]).strip()
-            dname = spec["display_name"]
-            pw = (pw_map.get(role) or os.environ.get(spec["env_pass"], "").strip() or spec["default_password"])
+        for role, info in specs.items():
+            uname = info["username"]
+            dname = info["display_name"]
+            pw = info["password"]
 
             existing = conn.execute(
                 """

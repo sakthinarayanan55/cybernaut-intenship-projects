@@ -19,6 +19,7 @@ from eventsync.services import (
     authenticate_user,
     count_users,
     create_user,
+    get_builtin_staff_credentials,
     get_login_stats,
     record_security_denial,
     update_user_account,
@@ -72,6 +73,7 @@ def entry():
                     login_stats=login_stats,
                     next_url=next_target,
                     prefill_username=username,
+                    builtin_staff=get_builtin_staff_credentials(),
                 ),
                 401,
             )
@@ -90,6 +92,7 @@ def entry():
         login_stats=login_stats,
         next_url=next_url,
         prefill_username="",
+        builtin_staff=get_builtin_staff_credentials(),
     )
 
 
@@ -133,6 +136,7 @@ def register():
                 prefill_username=username,
                 prefill_display=display_name,
                 prefill_role="participant",
+                builtin_staff=get_builtin_staff_credentials(),
             ),
             403,
         )
@@ -159,6 +163,7 @@ def register():
                 prefill_username=username,
                 prefill_display=display_name,
                 prefill_role=role,
+                builtin_staff=get_builtin_staff_credentials(),
             ),
             400,
         )

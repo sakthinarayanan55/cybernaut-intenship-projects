@@ -31,7 +31,7 @@ from eventsync.security import get_csrf_token
 from eventsync.services import get_user_by_id
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-ASSET_VERSION = "8.0"
+ASSET_VERSION = "9.0"
 
 
 def _fmt_utc_short(value: str | None) -> str:

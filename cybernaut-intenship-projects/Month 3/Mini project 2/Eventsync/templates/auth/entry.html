@@ -198,5 +198,43 @@
       </div>
     </section>
   </div>
+
+  {% if builtin_staff %}
+  <section class="auth-autofill-bar" aria-label="Built-in Staff Quick Auto-Fill">
+    <div class="auth-autofill-head">
+      <span class="auth-autofill-title">Built-In Staff Credentials</span>
+      <span class="text-sm muted">Click Auto-Fill to enter credentials automatically</span>
+    </div>
+    <div class="auth-autofill-grid">
+      <div class="auth-autofill-card role-org-card">
+        <div class="auth-autofill-meta">
+          <span class="badge badge-organizer">Organizer</span>
+          <div class="auth-cred-line">
+            <span>Username: <code class="mono">{{ builtin_staff.organizer.username }}</code></span>
+            <span>Password: <code class="mono">{{ builtin_staff.organizer.password }}</code></span>
+          </div>
+        </div>
+        <button type="button"
+                class="btn btn-secondary btn-sm"
+                data-autofill-user="{{ builtin_staff.organizer.username }}"
+                data-autofill-pass="{{ builtin_staff.organizer.password }}">Auto-Fill</button>
+      </div>
+
+      <div class="auth-autofill-card role-chk-card">
+        <div class="auth-autofill-meta">
+          <span class="badge badge-checker">Checker</span>
+          <div class="auth-cred-line">
+            <span>Username: <code class="mono">{{ builtin_staff.checker.username }}</code></span>
+            <span>Password: <code class="mono">{{ builtin_staff.checker.password }}</code></span>
+          </div>
+        </div>
+        <button type="button"
+                class="btn btn-secondary btn-sm"
+                data-autofill-user="{{ builtin_staff.checker.username }}"
+                data-autofill-pass="{{ builtin_staff.checker.password }}">Auto-Fill</button>
+      </div>
+    </div>
+  </section>
+  {% endif %}
 </div>
 {% endblock %}
