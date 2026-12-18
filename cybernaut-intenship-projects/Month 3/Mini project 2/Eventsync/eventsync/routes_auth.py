@@ -20,6 +20,7 @@ from eventsync.services import (
     count_users,
     create_user,
     get_login_stats,
+    record_security_denial,
     update_user_account,
 )
 
@@ -48,7 +49,7 @@ def entry():
         return redirect(_home_for_role(g.current_user["role"]))
 
     db_path = current_app.config["DATABASE_PATH"]
-    allow_roles = bool(current_app.config.get("ALLOW_ROLE_REGISTRATION", True))
+    allow_roles = False
     has_users = count_users(db_path) > 0
     login_stats = get_login_stats(db_path)
     active_tab = request.args.get("tab", "signin")
@@ -99,7 +100,7 @@ def register():
         return redirect(_home_for_role(g.current_user["role"]))
 
     db_path = current_app.config["DATABASE_PATH"]
-    allow_roles = bool(current_app.config.get("ALLOW_ROLE_REGISTRATION", True))
+    allow_roles = False
     has_users = count_users(db_path) > 0
     login_stats = get_login_stats(db_path)
 
@@ -108,12 +109,35 @@ def register():
     password = request.form.get("password", "")
     requested_role = request.form.get("role", "participant").strip().lower()
 
-    if not allow_roles and has_users:
-        role = "participant"
-    elif not has_users and requested_role in ("organizer", "checker", "participant"):
-        role = requested_role
-    else:
-        role = requested_role if allow_roles else "participant"
+    if requested_role not in ("", "participant"):
+        record_security_denial(
+            db_path=db_path,
+            actor=None,
+            action="ROLE_ESCALATION_BLOCKED",
+            entity_type="auth",
+            entity_id=username.strip() or "register",
+            reason=f"Public registration blocked attempted role '{requested_role}'.",
+        )
+        flash(
+            "Public registration creates Participant accounts only. Sign in with a built-in Organizer or Checker account.",
+            "error",
+        )
+        return (
+            render_template(
+                "auth/entry.html",
+                active_tab="register",
+                allow_roles=allow_roles,
+                has_users=has_users,
+                login_stats=login_stats,
+                next_url="",
+                prefill_username=username,
+                prefill_display=display_name,
+                prefill_role="participant",
+            ),
+            403,
+        )
+
+    role = "participant"
 
     ok, msg, user = create_user(
         db_path,

@@ -31,7 +31,7 @@ from eventsync.security import get_csrf_token
 from eventsync.services import get_user_by_id
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-ASSET_VERSION = "7.0"
+ASSET_VERSION = "8.0"
 
 
 def _fmt_utc_short(value: str | None) -> str:
@@ -115,12 +115,14 @@ def create_app(test_config: dict | None = None) -> Flask:
     )
 
     init_database(db_target)
-    if (is_vercel_env() or db_backend in ("postgresql", "turso")) and not testing:
-        from eventsync.services import count_users, list_events
+    if not testing:
+        from eventsync.services import count_users, ensure_builtin_staff_accounts, list_events
         from seed import seed_database
 
-        if count_users(db_target) == 0 and not list_events(db_target):
+        if (is_vercel_env() or db_backend in ("postgresql", "turso")) and count_users(db_target) == 0 and not list_events(db_target):
             seed_database(db_target, write_local_summary=False)
+        else:
+            ensure_builtin_staff_accounts(db_target)
 
     override_secret = str(test_config["SECRET_KEY"]) if test_config and test_config.get("SECRET_KEY") else None
     resolved_secret = _resolve_secret_key(testing, db_target, db_backend, override_secret)
@@ -131,7 +133,7 @@ def create_app(test_config: dict | None = None) -> Flask:
         DATABASE_BACKEND=db_backend,
         IS_EPHEMERAL_VERCEL_DB=ephemeral_vercel,
         DEFAULT_TOKEN_TTL_SECONDS=int(os.environ.get("DEFAULT_TOKEN_TTL_SECONDS", "600")),
-        ALLOW_ROLE_REGISTRATION=os.environ.get("ALLOW_ROLE_REGISTRATION", "true").lower() in ("1", "true", "yes"),
+        ALLOW_ROLE_REGISTRATION=False,
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Lax",
         SESSION_COOKIE_SECURE=(

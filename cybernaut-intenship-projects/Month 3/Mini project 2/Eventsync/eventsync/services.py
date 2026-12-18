@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import secrets
 import sqlite3
 from datetime import timedelta
@@ -33,6 +34,24 @@ from eventsync.security import (
 TOKEN_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"
 
 VALID_ROLES = ("organizer", "checker", "participant")
+BUILTIN_STAFF_ACCOUNTS: tuple[dict[str, str], ...] = (
+    {
+        "role": "organizer",
+        "username": "organizer_lead",
+        "display_name": "Maya Nair",
+        "env_user": "BUILTIN_ORGANIZER_USERNAME",
+        "env_pass": "SEED_ORGANIZER_PASSWORD",
+        "default_password": "Organizer@2026",
+    },
+    {
+        "role": "checker",
+        "username": "kiosk_checker",
+        "display_name": "Rohan Verma",
+        "env_user": "BUILTIN_CHECKER_USERNAME",
+        "env_pass": "SEED_CHECKER_PASSWORD",
+        "default_password": "Checker@2026",
+    },
+)
 VALID_SESSION_STATUSES = ("draft", "open", "paused", "closed")
 VALID_EVENT_STATUSES = ("upcoming", "live", "completed", "archived")
 
@@ -355,6 +374,84 @@ def update_user_account(
             created_at=now_iso,
         )
     return True, ("Password and profile updated." if wants_pw_change else "Profile updated.")
+
+
+def ensure_builtin_staff_accounts(
+    db_path: str,
+    *,
+    passwords: dict[str, str] | None = None,
+) -> dict[str, dict[str, str]]:
+    """Ensure built-in Organizer and Checker accounts always exist with hashed credentials."""
+    pw_map = dict(passwords or {})
+    now_iso = utc_now_iso()
+    ensured: dict[str, dict[str, str]] = {}
+
+    with write_transaction(db_path) as conn:
+        for spec in BUILTIN_STAFF_ACCOUNTS:
+            role = spec["role"]
+            uname = (os.environ.get(spec["env_user"], "") or spec["username"]).strip()
+            dname = spec["display_name"]
+            pw = (pw_map.get(role) or os.environ.get(spec["env_pass"], "").strip() or spec["default_password"])
+
+            existing = conn.execute(
+                """
+                SELECT id, username, display_name, role, password_hash, is_active
+                FROM users WHERE LOWER(username) = LOWER(?)
+                """,
+                (uname,),
+            ).fetchone()
+
+            if existing is None:
+                user_id = next_predictable_id(conn, "USR", width=4)
+                conn.execute(
+                    """
+                    INSERT INTO users (id, username, display_name, role, participant_ref, password_hash, is_active, created_at)
+                    VALUES (?, ?, ?, ?, NULL, ?, 1, ?)
+                    """,
+                    (user_id, uname, dname, role, hash_password(pw), now_iso),
+                )
+                actor_obj = {
+                    "id": user_id,
+                    "username": uname,
+                    "display_name": dname,
+                    "role": role,
+                    "participant_ref": None,
+                }
+                _append_audit(
+                    conn,
+                    action="USER_REGISTER",
+                    actor=actor_obj,
+                    entity_type="user",
+                    entity_id=user_id,
+                    old_state={},
+                    new_state={"username": uname, "role": role, "builtin": True},
+                    result="ACCEPTED",
+                    reason="Built-in staff account initialized.",
+                    created_at=now_iso,
+                )
+                ensured[role] = {"id": user_id, "username": uname, "display_name": dname, "role": role}
+            else:
+                changed_pw = conn.execute(
+                    """
+                    SELECT 1 FROM audit_entries
+                    WHERE entity_id = ? AND action = 'PASSWORD_CHANGE' AND result = 'ACCEPTED'
+                    LIMIT 1
+                    """,
+                    (existing["id"],),
+                ).fetchone()
+                if (not changed_pw and not verify_password(existing["password_hash"], pw)) or not int(existing["is_active"]) or existing["role"] != role:
+                    next_hash = existing["password_hash"] if changed_pw else hash_password(pw)
+                    conn.execute(
+                        "UPDATE users SET role = ?, password_hash = ?, is_active = 1 WHERE id = ?",
+                        (role, next_hash, existing["id"]),
+                    )
+                ensured[role] = {
+                    "id": existing["id"],
+                    "username": existing["username"],
+                    "display_name": existing["display_name"],
+                    "role": role,
+                }
+    return ensured
 
 
 def get_login_stats(db_path: str) -> dict[str, int]:

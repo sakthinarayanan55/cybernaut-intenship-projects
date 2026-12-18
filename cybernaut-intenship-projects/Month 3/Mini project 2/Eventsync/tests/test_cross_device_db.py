@@ -134,7 +134,7 @@ def test_cross_device_case_insensitive_login_and_shared_app_secret(tmp_path):
             "csrf_token": csrf_1,
             "display_name": "Sakthi Narayanan",
             "username": "Sakthi_Dev",
-            "role": "organizer",
+            "role": "participant",
             "password": "my-pass",
         },
         follow_redirects=True,

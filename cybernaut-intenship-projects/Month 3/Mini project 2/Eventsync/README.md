@@ -31,7 +31,7 @@ A real-time Flask workshop registration, short-lived check-in token, and live at
    ```powershell
    py seed.py
    ```
-   `seed.py` creates sample events, sessions, active/expired/revoked tokens, and local role accounts (printing the generated local passwords and writing them to the gitignored `instance/local_demo_accounts.txt` file).
+   Public signup on `/login` creates **Participant** accounts only. Built-in staff accounts (**Organizer**: `organizer_lead` / `Organizer@2026`, **Checker**: `kiosk_checker` / `Checker@2026`, overridable via `SEED_ORGANIZER_PASSWORD` and `SEED_CHECKER_PASSWORD`) are created automatically on startup and seeded by `seed.py`.
 
 4. Start the application:
    ```powershell

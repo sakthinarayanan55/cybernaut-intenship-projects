@@ -84,16 +84,16 @@
 
       <div class="auth-role-grid">
         <div class="auth-role-box role-org">
-          <strong class="role-title-sky">Event Organizer</strong>
-          <span>Manage events, sessions, seat caps, tokens &amp; audit logs.</span>
+          <strong class="role-title-sky">Event Organizer (Built-in)</strong>
+          <span>Use built-in <code>organizer_lead</code> account to manage events, sessions, tokens &amp; audit logs.</span>
         </div>
         <div class="auth-role-box role-chk">
-          <strong class="role-title-amber">Volunteer Checker</strong>
-          <span>Verify check-in codes at the desk with instant conflict alerts.</span>
+          <strong class="role-title-amber">Volunteer Checker (Built-in)</strong>
+          <span>Use built-in <code>kiosk_checker</code> account to verify desk check-in codes cleanly.</span>
         </div>
         <div class="auth-role-box role-prt">
           <strong class="role-title-emerald">Participant</strong>
-          <span>Register for workshops &amp; track live check-in status.</span>
+          <span>Create a Participant account to register for workshops &amp; track live passes.</span>
         </div>
       </div>
 
@@ -109,7 +109,7 @@
     <section class="auth-form-pane">
       <div class="auth-form-header">
         <h2 class="auth-form-title">Welcome Back</h2>
-        <p class="auth-form-sub">Sign in to your workspace or create a new account</p>
+        <p class="auth-form-sub">Sign in to your account or register as a Participant</p>
       </div>
 
       {% with messages = get_flashed_messages(with_categories=true) %}
@@ -176,17 +176,12 @@
           </div>
 
           <div class="form-group">
-            <label class="field-label auth-label-amber" for="reg-role">Workspace Role</label>
-            {% if allow_roles or not has_users %}
-            <select class="input auth-input" id="reg-role" name="role">
-              <option value="participant" {{ 'selected' if (prefill_role or 'participant') == 'participant' else '' }}>Participant</option>
-              <option value="checker" {{ 'selected' if prefill_role == 'checker' else '' }}>Volunteer Checker</option>
-              <option value="organizer" {{ 'selected' if prefill_role == 'organizer' else '' }}>Event Organizer</option>
-            </select>
-            {% else %}
-            <input class="input auth-input" value="Participant" disabled>
+            <label class="field-label auth-label-amber">Account Type</label>
+            <div class="auth-fixed-role">
+              <span class="badge badge-participant">Participant</span>
+              <span class="text-sm muted">Public registration creates Participant accounts only.</span>
+            </div>
             <input type="hidden" name="role" value="participant">
-            {% endif %}
           </div>
 
           <div class="form-group">

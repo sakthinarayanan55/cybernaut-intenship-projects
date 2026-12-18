@@ -1050,6 +1050,16 @@ html[data-theme="dark"] .auth-label-amber { color: #fcd34d !important; }
 .auth-input {
   border-width: 1.5px !important;
 }
+.auth-fixed-role {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding: 0.56rem 0.78rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-surface);
+}
 .auth-submit-btn {
   margin-top: 0.25rem;
   padding: 0.64rem 1rem;

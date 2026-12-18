@@ -1,7 +1,7 @@
 """Reproducible sample data seeder for EventSync - Live Workshop Check-In.
 
-Never embeds static plaintext credentials in source code: passwords are read from
-environment variables or generated cleanly on demand for local setups.
+Initializes built-in Organizer & Checker staff accounts (using environment
+overrides when provided or built-in defaults) plus sample workshop records.
 """
 
 from __future__ import annotations
@@ -24,10 +24,12 @@ from eventsync.db import (
     write_transaction,
 )
 from eventsync.services import (
+    BUILTIN_STAFF_ACCOUNTS,
     authenticate_user,
     create_event,
     create_session,
     create_user,
+    ensure_builtin_staff_accounts,
     issue_participant_code,
     revoke_participant_token,
     submit_checkin,
@@ -49,21 +51,35 @@ def seed_database(
     pw_map = dict(passwords or {})
     generated_creds: dict[str, dict[str, str]] = {}
 
+    default_pw_map = {spec["role"]: spec["default_password"] for spec in BUILTIN_STAFF_ACCOUNTS}
+    default_pw_map["participant"] = "Participant@2026"
+
     def _resolve_pw(role_key: str, env_name: str) -> str:
         if role_key in pw_map and pw_map[role_key]:
             return pw_map[role_key]
         env_val = os.environ.get(env_name, "").strip()
         if env_val:
             return env_val
-        return secrets.token_urlsafe(9)
+        return default_pw_map[role_key]
+
+    ensured_staff = ensure_builtin_staff_accounts(db_path_str, passwords=pw_map)
+    for spec in BUILTIN_STAFF_ACCOUNTS:
+        r_key = spec["role"]
+        info = ensured_staff[r_key]
+        generated_creds[r_key] = {
+            "username": info["username"],
+            "password": _resolve_pw(r_key, spec["env_pass"]),
+            "display_name": info["display_name"],
+        }
 
     account_specs = [
-        ("organizer", "organizer_lead", "Maya Nair", "SEED_ORGANIZER_PASSWORD"),
-        ("checker", "kiosk_checker", "Rohan Verma", "SEED_CHECKER_PASSWORD"),
         ("participant", "student_alex", "Alex Menon", "SEED_PARTICIPANT_PASSWORD"),
     ]
 
-    users_by_role: dict[str, dict] = {}
+    users_by_role: dict[str, dict] = {
+        "organizer": ensured_staff["organizer"],
+        "checker": ensured_staff["checker"],
+    }
     for role, uname, dname, env_var in account_specs:
         pw = _resolve_pw(role, env_var)
         ok, _msg, user_obj = create_user(

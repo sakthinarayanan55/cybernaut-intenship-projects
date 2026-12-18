@@ -195,3 +195,89 @@ def test_any_password_allowed_and_account_password_change(app):
     )
     assert r_login.status_code == 200
     assert b"Updated Pass User" in r_login.data
+
+
+def test_public_registration_is_participant_only_and_blocks_escalation(app):
+    client = app.test_client()
+    html = client.get("/login?tab=register").get_data(as_text=True)
+    assert 'id="reg-role"' not in html
+    assert '<option value="organizer">' not in html
+    assert '<option value="checker">' not in html
+    assert "Public registration creates Participant accounts only." in html
+
+    csrf = extract_csrf(html)
+    for blocked_role in ("organizer", "checker"):
+        resp = client.post(
+            "/register",
+            data={
+                "csrf_token": csrf,
+                "display_name": "Rogue User",
+                "username": f"rogue_{blocked_role}",
+                "role": blocked_role,
+                "password": "pw",
+            },
+        )
+        assert resp.status_code == 403
+
+    denied = list_audit_entries(app.config["DATABASE_PATH"], result="DENIED", action="ROLE_ESCALATION_BLOCKED")
+    assert len(denied) == 2
+
+    with read_connection(app.config["DATABASE_PATH"]) as conn:
+        assert conn.execute("SELECT COUNT(*) AS c FROM users").fetchone()["c"] == 0
+
+
+def test_builtin_organizer_and_checker_accounts_always_work(monkeypatch, tmp_path):
+    from eventsync import create_app
+
+    for env_key in ("DATABASE_URL", "POSTGRES_URL", "TURSO_DATABASE_URL", "SEED_ORGANIZER_PASSWORD", "SEED_CHECKER_PASSWORD", "VERCEL"):
+        monkeypatch.delenv(env_key, raising=False)
+
+    db_file = tmp_path / "builtin_staff.db"
+    live_app = create_app({"DATABASE_PATH": str(db_file), "SECRET_KEY": "builtin-test-secret"})
+
+    # Built-in Organizer logs in cleanly
+    c_org = live_app.test_client()
+    csrf_org = extract_csrf(c_org.get("/login").get_data(as_text=True))
+    r_org = c_org.post(
+        "/login",
+        data={"csrf_token": csrf_org, "username": "organizer_lead", "password": "Organizer@2026"},
+        follow_redirects=True,
+    )
+    assert r_org.status_code == 200
+    assert b"Maya Nair" in r_org.data
+
+    # Built-in Checker logs in cleanly
+    c_chk = live_app.test_client()
+    csrf_chk = extract_csrf(c_chk.get("/login").get_data(as_text=True))
+    r_chk = c_chk.post(
+        "/login",
+        data={"csrf_token": csrf_chk, "username": "kiosk_checker", "password": "Checker@2026"},
+        follow_redirects=True,
+    )
+    assert r_chk.status_code == 200
+    assert b"Rohan Verma" in r_chk.data
+
+    # Custom password change via /account is preserved across subsequent app restarts
+    new_org_csrf = extract_csrf(r_org.get_data(as_text=True))
+    r_pw = c_org.post(
+        "/account",
+        data={
+            "csrf_token": new_org_csrf,
+            "display_name": "Maya Nair",
+            "current_password": "Organizer@2026",
+            "new_password": "CustomOrgPass!9",
+        },
+        follow_redirects=True,
+    )
+    assert b"Password and profile updated." in r_pw.data
+
+    restarted_app = create_app({"DATABASE_PATH": str(db_file), "SECRET_KEY": "builtin-test-secret"})
+    c_org2 = restarted_app.test_client()
+    csrf_org2 = extract_csrf(c_org2.get("/login").get_data(as_text=True))
+    r_custom = c_org2.post(
+        "/login",
+        data={"csrf_token": csrf_org2, "username": "organizer_lead", "password": "CustomOrgPass!9"},
+        follow_redirects=True,
+    )
+    assert r_custom.status_code == 200
+    assert b"Maya Nair" in r_custom.data
