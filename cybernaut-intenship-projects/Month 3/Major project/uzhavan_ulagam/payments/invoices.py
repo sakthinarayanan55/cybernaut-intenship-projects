@@ -1,6 +1,7 @@
 """InvoiceService: sequential INV-YYYY-XXXX numbering, B2B/B2C snapshots, HTML & async PDF generation."""
 import io
 import logging
+import os
 import threading
 from datetime import timedelta
 from decimal import Decimal, ROUND_HALF_UP
@@ -617,11 +618,13 @@ class InvoiceService:
             return None
         try:
             pdf_bytes = cls.render_pdf_bytes(invoice)
-            filename = f"{invoice.invoice_no}.pdf"
-            invoice.file.save(filename, ContentFile(pdf_bytes), save=False)
+            if not os.environ.get("VERCEL"):
+                filename = f"{invoice.invoice_no}.pdf"
+                invoice.file.save(filename, ContentFile(pdf_bytes), save=False)
             if invoice.status == InvoiceStatus.GENERATING:
                 invoice.status = InvoiceStatus.ISSUED
-            invoice.save(update_fields=["file", "status", "updated_at"])
+            update_fields = ["status", "updated_at"] if os.environ.get("VERCEL") else ["file", "status", "updated_at"]
+            invoice.save(update_fields=update_fields)
             return invoice
         except Exception:
             logger.exception("Failed to save PDF for invoice %s", invoice_id)
