@@ -1,0 +1,14 @@
+{% load i18n %}
+{% if page_obj and page_obj.paginator.num_pages > 1 %}
+  <nav class="uu-pagination" aria-label="{% trans 'Pagination' %}" style="display:flex;align-items:center;justify-content:center;gap:0.45rem;margin-top:1.25rem;flex-wrap:wrap;">
+    {% if page_obj.has_previous %}
+      <a class="uu-btn uu-btn-outline uu-btn-sm" href="?{% for k,v in request.GET.items %}{% if k != page_param|default:'page' %}{{ k }}={{ v|urlencode }}&amp;{% endif %}{% endfor %}{{ page_param|default:'page' }}={{ page_obj.previous_page_number }}">&larr; {% trans "Prev" %}</a>
+    {% endif %}
+    <span class="uu-badge">
+      {% blocktrans with cur=page_obj.number total=page_obj.paginator.num_pages %}Page {{ cur }} of {{ total }}{% endblocktrans %}
+    </span>
+    {% if page_obj.has_next %}
+      <a class="uu-btn uu-btn-outline uu-btn-sm" href="?{% for k,v in request.GET.items %}{% if k != page_param|default:'page' %}{{ k }}={{ v|urlencode }}&amp;{% endif %}{% endfor %}{{ page_param|default:'page' }}={{ page_obj.next_page_number }}">{% trans "Next" %} &rarr;</a>
+    {% endif %}
+  </nav>
+{% endif %}

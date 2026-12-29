@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras %}
+
+{% block title %}{% trans "Book Vehicle" %} — {{ vehicle.display_name }} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div style="max-width:650px;margin:0 auto;">
+  <div style="margin-bottom:1rem;">
+    <a href="{% url 'transport:directory' %}" class="uu-btn uu-btn-outline uu-btn-sm">&larr; {% trans "Transport Directory" %}</a>
+  </div>
+
+  <div class="uu-card">
+    <div style="display:flex;gap:1rem;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap;">
+      <img src="{{ vehicle.photo_url }}" alt="{{ vehicle.display_name }}" style="width:96px;height:72px;object-fit:cover;border-radius:10px;">
+      <div>
+        <h1 style="margin:0;">{{ vehicle.display_name }}</h1>
+        <p style="color:var(--text-muted);margin:0.15rem 0 0 0;">
+          {{ vehicle.get_vehicle_type_display }} &bull; {{ vehicle.vehicle_number }} &bull; {{ vehicle.capacity_kg|floatformat:0 }} kg
+        </p>
+        <p style="margin:0.15rem 0 0 0;font-size:0.86rem;">
+          <strong>{% trans "Owner:" %}</strong> {{ vehicle.transporter.profile.display_name }} ({{ vehicle.effective_location|ta_text }}) &bull;
+          <strong>₹{{ vehicle.rent_per_10km|floatformat:0 }}/10km</strong> ({% trans "min" %} ₹{{ vehicle.base_fare|floatformat:0 }})
+        </p>
+      </div>
+    </div>
+
+    <form method="post" style="display:grid;gap:0.85rem;">
+      {% csrf_token %}
+      {{ form.idempotency_key }}
+      <div class="uu-field">
+        <label>{{ form.pickup_location.label }}</label>
+        {{ form.pickup_location }}
+        {{ form.pickup_location.errors }}
+      </div>
+      <div class="uu-field">
+        <label>{{ form.drop_location.label }}</label>
+        {{ form.drop_location }}
+        {{ form.drop_location.errors }}
+      </div>
+      <div class="uu-grid-2" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0.85rem;">
+        <div class="uu-field">
+          <label>{{ form.distance_km.label }}</label>
+          {{ form.distance_km }}
+          {{ form.distance_km.errors }}
+        </div>
+        <div class="uu-field">
+          <label>{{ form.duration_days.label }}</label>
+          {{ form.duration_days }}
+          {{ form.duration_days.errors }}
+        </div>
+      </div>
+      <div class="uu-field">
+        <label>{{ form.booking_date.label }}</label>
+        {{ form.booking_date }}
+        {{ form.booking_date.errors }}
+      </div>
+      <div class="uu-field">
+        <label>{{ form.cargo_description.label }}</label>
+        {{ form.cargo_description }}
+      </div>
+      <div class="uu-help">
+        {% trans "Final fare and 5% GST will be securely calculated server-side on the next checkout step." %}
+      </div>
+      <button type="submit" class="uu-btn uu-btn-primary uu-btn-block">
+        {% trans "Proceed to Payment" %} &rarr;
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

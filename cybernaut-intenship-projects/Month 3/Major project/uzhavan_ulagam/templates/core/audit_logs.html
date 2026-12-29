@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Audit Logs" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div class="uu-section-head">
+  <h1>{% trans "Audit Logs" %}</h1>
+  <form method="get" style="display:flex;gap:0.5rem;align-items:center;">
+    <select name="result" class="uu-input" style="width:auto;min-height:40px;" aria-label="{% trans 'Filter by result' %}">
+      <option value="">{% trans "All results" %}</option>
+      <option value="success" {% if result_filter == "success" %}selected{% endif %}>{% trans "Success" %}</option>
+      <option value="denied" {% if result_filter == "denied" %}selected{% endif %}>{% trans "Denied" %}</option>
+      <option value="failed" {% if result_filter == "failed" %}selected{% endif %}>{% trans "Failed" %}</option>
+    </select>
+    <button type="submit" class="uu-btn uu-btn-primary">{% trans "Filter" %}</button>
+  </form>
+</div>
+
+{% if logs %}
+  <div class="uu-table-wrap">
+    <table class="uu-table">
+      <thead>
+        <tr>
+          <th>{% trans "Time" %}</th>
+          <th>{% trans "Actor" %}</th>
+          <th>{% trans "Entity" %}</th>
+          <th>{% trans "Reference" %}</th>
+          <th>{% trans "Old state" %}</th>
+          <th>{% trans "New state" %}</th>
+          <th>{% trans "Result" %}</th>
+          <th>{% trans "Note" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in logs %}
+          <tr>
+            <td>{{ row.created_at|date:"Y-m-d H:i:s" }}</td>
+            <td>{{ row.actor.username|default:"system" }}</td>
+            <td>{{ row.entity_type }}</td>
+            <td>{{ row.readable_ref|default:"-" }}</td>
+            <td>{{ row.old_state|default:"-" }}</td>
+            <td>{{ row.new_state|default:"-" }}</td>
+            <td>
+              <span class="uu-badge{% if row.result == 'denied' or row.result == 'failed' %} uu-badge-danger{% endif %}">
+                {{ row.get_result_display }}
+              </span>
+            </td>
+            <td>{{ row.note|default:"-" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="uu-empty">{% trans "No audit records yet." %}</div>
+{% endif %}
+{% endblock %}

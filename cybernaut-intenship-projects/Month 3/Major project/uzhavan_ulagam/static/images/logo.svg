@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="உழவன் உலகம்">
+  <defs>
+    <linearGradient id="bgRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6fdf8"/>
+      <stop offset="100%" stop-color="#e3f3e8"/>
+    </linearGradient>
+    <linearGradient id="turbanGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#881337"/>
+    </linearGradient>
+    <linearGradient id="saffronGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#15803d"/>
+      <stop offset="100%" stop-color="#166534"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Clean light-and-dark safe rounded square badge -->
+  <rect x="4" y="4" width="112" height="112" rx="24" fill="url(#bgRing)" stroke="#1b5e36" stroke-width="3.5"/>
+
+  <!-- Soft rising sun glow -->
+  <circle cx="60" cy="46" r="30" fill="#fde047" opacity="0.28"/>
+
+  <!-- Shirt shoulders -->
+  <path d="M35 84 C36 69 47 64 60 64 C73 64 84 69 85 84 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Collar -->
+  <path d="M51 64 L60 76 L69 64" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Neck & Face -->
+  <rect x="54" y="57" width="12" height="11" rx="4" fill="#c68655"/>
+  <ellipse cx="60" cy="46" rx="14" ry="16" fill="#d49566"/>
+  <!-- Ears -->
+  <circle cx="45.5" cy="47" r="3" fill="#c68655"/>
+  <circle cx="74.5" cy="47" r="3" fill="#c68655"/>
+
+  <!-- Red Turban (Thalaipagai) -->
+  <path d="M44 41 C41 28 50 18 61 19 C72 19 80 28 77 41 C72 34 65 32 60 32 C54 32 48 35 44 41 Z" fill="url(#turbanGrad)"/>
+  <path d="M45 35 Q60 25 76 34" fill="none" stroke="#fca5a5" stroke-width="1.6" opacity="0.45"/>
+  <path d="M74 28 L81 23 L78 33 Z" fill="#991b1b"/>
+  <path d="M45 37 L38 45 L44 44 Z" fill="#991b1b"/>
+
+  <!-- Eyes & eyebrows -->
+  <path d="M52 43 Q55 41.5 57.5 43" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M62.5 43 Q65 41.5 68 43" fill="none" stroke="#1e293b" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="55" cy="46" r="1.4" fill="#0f172a"/>
+  <circle cx="65" cy="46" r="1.4" fill="#0f172a"/>
+  <!-- Beard & proud moustache -->
+  <path d="M48 49 C49 58 54 62 60 62 C66 62 71 58 72 49 C70 53 67 55 60 55 C53 55 50 53 48 49 Z" fill="#1e1b18"/>
+  <path d="M53 52 Q57 50 60 52.5 Q63 50 67 52" fill="none" stroke="#0f0e0c" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Golden Paddy Stalks -->
+  <g stroke="#ca8a04" stroke-width="1.8" stroke-linecap="round">
+    <path d="M66 80 Q73 62 84 44" fill="none" stroke="#15803d" stroke-width="2"/>
+    <path d="M62 82 Q69 65 76 48" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+    <ellipse cx="75" cy="54" rx="2.6" ry="4.2" fill="#facc15" transform="rotate(-20 75 54)"/>
+    <ellipse cx="79" cy="48" rx="2.5" ry="4" fill="#facc15" transform="rotate(-25 79 48)"/>
+    <ellipse cx="83" cy="43" rx="2.4" ry="3.8" fill="#eab308" transform="rotate(-30 83 43)"/>
+    <ellipse cx="70" cy="60" rx="2.5" ry="4" fill="#facc15" transform="rotate(-15 70 60)"/>
+    <ellipse cx="74" cy="65" rx="2.5" ry="4" fill="#eab308" transform="rotate(20 74 65)"/>
+  </g>
+
+  <!-- Flowing Saffron + White + Emerald Swoosh Arc -->
+  <path d="M18 76 C22 100 58 106 86 78 C95 69 98 63 105 60 C96 76 80 100 50 102 C28 103 14 91 18 76 Z" fill="url(#greenGrad)"/>
+  <path d="M23 73 C28 92 58 96 84 72 C92 64 97 57 104 54 C96 66 82 88 53 91 C32 93 19 84 23 73 Z" fill="#ffffff"/>
+  <path d="M26 70 C32 85 57 88 81 66 C89 59 95 52 103 49 C95 59 81 79 54 83 C35 86 23 79 26 70 Z" fill="url(#saffronGrad)"/>
+
+  <!-- Minimal blue spokes wheel accent inside arc -->
+  <circle cx="52" cy="91" r="8.5" fill="#ffffff" stroke="#1e3a8a" stroke-width="1.8"/>
+  <circle cx="52" cy="91" r="2.1" fill="#1e3a8a"/>
+  <g stroke="#1e3a8a" stroke-width="0.9">
+    <line x1="52" y1="82.5" x2="52" y2="99.5"/>
+    <line x1="43.5" y1="91" x2="60.5" y2="91"/>
+    <line x1="46" y1="85" x2="58" y2="97"/>
+    <line x1="58" y1="85" x2="46" y2="97"/>
+  </g>
+</svg>

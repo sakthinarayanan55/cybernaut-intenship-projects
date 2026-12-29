@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Add Equipment" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div style="max-width:600px;margin:0 auto 0.75rem auto;">
+  <a href="{% url 'farm_ops:dashboard' %}" class="uu-btn uu-btn-outline uu-btn-sm">&larr; {{ cfg.title }}</a>
+</div>
+<div class="uu-card uu-form-card">
+  <h1>{% trans "Add Equipment" %} ({{ farm_type_label }})</h1>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% for field in form %}
+      {% if field.is_hidden %}
+        {{ field }}
+      {% elif field.name == "photo_file" %}
+        <div class="uu-field uu-photo-drop">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          <div class="uu-help" data-photo-status="equip"></div>
+          <img class="uu-photo-preview" data-photo-preview="equip" alt="Preview">
+          {% if field.errors %}<ul class="uu-errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      {% elif field.name == "is_running" %}
+        <div class="uu-field" style="display:flex;align-items:center;gap:0.5rem;">
+          {{ field }}
+          <label for="{{ field.id_for_label }}" style="margin:0;">{{ field.label }}</label>
+        </div>
+      {% else %}
+        <div class="uu-field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<ul class="uu-errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+    <button type="submit" class="uu-btn uu-btn-primary uu-btn-block">{% trans "Save Equipment" %}</button>
+  </form>
+</div>
+{% endblock %}

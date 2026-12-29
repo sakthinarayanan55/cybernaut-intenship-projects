@@ -1,0 +1,4349 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Uzhavan Ulagam 1.0\n"
+"Language: ta\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# Apps
+msgid "Core Accounts & Audit"
+msgstr "முக்கிய கணக்குகள் மற்றும் தணிக்கை"
+
+msgid "Vegetable Market"
+msgstr "காய்கறி சந்தை"
+
+msgid "Wastage Store & Animal Farms"
+msgstr "கழிவுக் கிடங்கு மற்றும் விலங்குப் பண்ணைகள்"
+
+msgid "Transport & Tracking"
+msgstr "போக்குவரத்து மற்றும் கண்காணிப்பு"
+
+# Roles & Animals
+msgid "Farmer"
+msgstr "விவசாயி"
+
+msgid "Buyer"
+msgstr "வாங்குபவர்"
+
+msgid "Transporter"
+msgstr "போக்குவரத்து ஓட்டுநர்"
+
+msgid "Wastage Manager"
+msgstr "கழிவு மேலாளர்"
+
+msgid "Animal Farm Owner"
+msgstr "விலங்குப் பண்ணை உரிமையாளர்"
+
+msgid "Admin"
+msgstr "நிர்வாகி"
+
+msgid "Not applicable"
+msgstr "பொருந்தாது"
+
+msgid "Poultry"
+msgstr "கோழிப்பண்ணை"
+
+msgid "Goat"
+msgstr "ஆட்டுப்பண்ணை"
+
+msgid "Cattle"
+msgstr "மாட்டுப்பண்ணை"
+
+msgid "Duck"
+msgstr "வாத்துப்பண்ணை"
+
+# Statuses & Audit
+msgid "Success"
+msgstr "வெற்றி"
+
+msgid "Denied"
+msgstr "மறுக்கப்பட்டது"
+
+msgid "Failed"
+msgstr "தோல்வி"
+
+msgid "Grade A"
+msgstr "தரம் அ"
+
+msgid "Grade B"
+msgstr "தரம் ஆ"
+
+msgid "Grade C"
+msgstr "தரம் இ"
+
+msgid "Listed"
+msgstr "பட்டியலிடப்பட்டது"
+
+msgid "Sold out"
+msgstr "விற்றுத் தீர்ந்தது"
+
+msgid "Expired"
+msgstr "காலாவதியானது"
+
+msgid "Ordered"
+msgstr "ஆர்டர் செய்யப்பட்டது"
+
+msgid "Accepted"
+msgstr "ஏற்றுக்கொள்ளப்பட்டது"
+
+msgid "Picked up"
+msgstr "எடுக்கப்பட்டது"
+
+msgid "In transit"
+msgstr "பயணத்தில் உள்ளது"
+
+msgid "Delivered"
+msgstr "விநியோகிக்கப்பட்டது"
+
+msgid "Rejected"
+msgstr "நிராகரிக்கப்பட்டது"
+
+msgid "Cancelled"
+msgstr "ரத்து செய்யப்பட்டது"
+
+msgid "Unsorted"
+msgstr "பிரிக்கப்படாதது"
+
+msgid "Feed-safe"
+msgstr "தீவனத்திற்கு பாதுகாப்பானது"
+
+msgid "Compost only"
+msgstr "உரத்திற்கு மட்டும்"
+
+msgid "In store"
+msgstr "கிடங்கில் உள்ளது"
+
+msgid "Sorted"
+msgstr "பிரிக்கப்பட்டது"
+
+msgid "Requested"
+msgstr "கோரப்பட்டது"
+
+msgid "Approved"
+msgstr "அனுமதிக்கப்பட்டது"
+
+msgid "Received"
+msgstr "பெறப்பட்டது"
+
+msgid "Composted"
+msgstr "உரமாக்கப்பட்டது"
+
+msgid "Poultry manure"
+msgstr "கோழி எரு"
+
+msgid "Goat manure"
+msgstr "ஆட்டு எரு"
+
+msgid "Cattle manure"
+msgstr "மாட்டு எரு"
+
+msgid "Duck manure"
+msgstr "வாத்து எரு"
+
+msgid "Vermicompost"
+msgstr "மண்புழு உரம்"
+
+msgid "Mini Truck"
+msgstr "சிறு சரக்கு வாகனம்"
+
+msgid "Pickup Van"
+msgstr "பிக்கப் வேன்"
+
+msgid "Tractor Trailer"
+msgstr "டிராக்டர் டிரெய்லர்"
+
+msgid "Goods Auto"
+msgstr "சரக்கு ஆட்டோ"
+
+msgid "Vegetable Delivery"
+msgstr "காய்கறி விநியோகம்"
+
+msgid "Wastage Feed Delivery"
+msgstr "தீவனக் கழிவு விநியோகம்"
+
+msgid "Manure Delivery"
+msgstr "இயற்கை உர விநியோகம்"
+
+msgid "Assigned"
+msgstr "ஒதுக்கப்பட்டது"
+
+msgid "Live GPS"
+msgstr "நேரடி ஜிபிஎஸ்"
+
+msgid "Demo simulation"
+msgstr "மாதிரி ஒத்திகை"
+
+# Models verbose names
+msgid "User Profile"
+msgstr "பயனர் சுயவிவரம்"
+
+msgid "User Profiles"
+msgstr "பயனர் சுயவிவரங்கள்"
+
+msgid "Vegetable"
+msgstr "காய்கறி"
+
+msgid "Vegetables"
+msgstr "காய்கறிகள்"
+
+msgid "Status History"
+msgstr "நிலை வரலாறு"
+
+msgid "Status History Logs"
+msgstr "நிலை வரலாறு பதிவுகள்"
+
+msgid "Notification"
+msgstr "அறிவிப்பு"
+
+msgid "Notifications"
+msgstr "அறிவிப்புகள்"
+
+msgid "Listing"
+msgstr "பட்டியல்"
+
+msgid "Listings"
+msgstr "பட்டியல்கள்"
+
+msgid "Order"
+msgstr "ஆர்டர்"
+
+msgid "Orders"
+msgstr "ஆர்டர்கள்"
+
+msgid "Wastage Lot"
+msgstr "கழிவுத் தொகுதி"
+
+msgid "Wastage Lots"
+msgstr "கழிவுத் தொகுதிகள்"
+
+msgid "Farm Feed Request"
+msgstr "பண்ணை தீவனக் கோரிக்கை"
+
+msgid "Farm Feed Requests"
+msgstr "பண்ணை தீவனக் கோரிக்கைகள்"
+
+msgid "Manure Listing"
+msgstr "உரப் பட்டியல்"
+
+msgid "Manure Listings"
+msgstr "உரப் பட்டியல்கள்"
+
+msgid "Manure Order"
+msgstr "உர ஆர்டர்"
+
+msgid "Manure Orders"
+msgstr "உர ஆர்டர்கள்"
+
+msgid "Vehicle"
+msgstr "வாகனம்"
+
+msgid "Vehicles"
+msgstr "வாகனங்கள்"
+
+msgid "Trip"
+msgstr "பயணம்"
+
+msgid "Trips"
+msgstr "பயணங்கள்"
+
+msgid "Location Ping"
+msgstr "இருப்பிடப் பதிவு"
+
+msgid "Location Pings"
+msgstr "இருப்பிடப் பதிவுகள்"
+
+# Notifications templates
+msgid "Welcome to Uzhavan Ulagam, %(name)s!"
+msgstr "உழவன் உலகத்திற்கு வரவேற்கிறோம், %(name)s!"
+
+msgid "New order %(ref)s placed for %(qty)s kg."
+msgstr "%(qty)s கிலோவுக்கான புதிய ஆர்டர் %(ref)s பதிவு செய்யப்பட்டது."
+
+msgid "Order %(ref)s status changed to %(status)s."
+msgstr "ஆர்டர் %(ref)s நிலை %(status)s என மாற்றப்பட்டது."
+
+msgid "Listing %(ref)s expired. %(qty)s kg moved to Wastage Store."
+msgstr ""
+"பட்டியல் %(ref)s காலாவதியானது. %(qty)s கிலோ கழிவுக் கிடங்கிற்கு "
+"மாற்றப்பட்டது."
+
+msgid "Wastage lot %(ref)s sorted as %(status)s."
+msgstr "கழிவுத் தொகுதி %(ref)s %(status)s என பிரிக்கப்பட்டது."
+
+msgid "Feed request %(ref)s status changed to %(status)s."
+msgstr "தீவனக் கோரிக்கை %(ref)s நிலை %(status)s என மாற்றப்பட்டது."
+
+msgid "Manure order %(ref)s status changed to %(status)s."
+msgstr "உர ஆர்டர் %(ref)s நிலை %(status)s என மாற்றப்பட்டது."
+
+msgid "Trip %(ref)s assigned to you."
+msgstr "பயணம் %(ref)s உங்களுக்கு ஒதுக்கப்பட்டுள்ளது."
+
+msgid "Trip %(ref)s updated to %(status)s."
+msgstr "பயணம் %(ref)s நிலை %(status)s என புதுப்பிக்கப்பட்டது."
+
+# Permissions & Messages
+msgid "You do not have permission to view this page."
+msgstr "இந்தப் பக்கத்தைப் பார்க்க உங்களுக்கு அனுமதி இல்லை."
+
+msgid "You do not have permission to access this record."
+msgstr "இந்தப் பதிவை அணுக உங்களுக்கு அனுமதி இல்லை."
+
+msgid "Welcome back!"
+msgstr "மீண்டும் வரவேற்கிறோம்!"
+
+msgid "Account created successfully."
+msgstr "கணக்கு வெற்றிகரமாக உருவாக்கப்பட்டது."
+
+msgid "You have been signed out."
+msgstr "நீங்கள் வெற்றிகரமாக வெளியேறிவிட்டீர்கள்."
+
+msgid "All notifications marked as read."
+msgstr "அனைத்து அறிவிப்புகளும் படித்ததாகக் குறிக்கப்பட்டன."
+
+# Forms
+msgid "Username"
+msgstr "பயனர் பெயர்"
+
+msgid "Password"
+msgstr "கடவுச்சொல்"
+
+msgid "Display name"
+msgstr "காட்சிப் பெயர்"
+
+msgid "Account role"
+msgstr "கணக்குப் பங்கு"
+
+msgid "Village or pickup area"
+msgstr "கிராமம் அல்லது எடுப்பிடம்"
+
+msgid "Do not enter home address, Aadhaar, or bank details."
+msgstr "வீட்டு முகவரி, ஆதார் அல்லது வங்கி விவரங்களை உள்ளிட வேண்டாம்."
+
+msgid "Animal type (for Animal Farm Owners)"
+msgstr "விலங்கு வகை (பண்ணை உரிமையாளர்களுக்கு)"
+
+msgid "Please select your animal farm type."
+msgstr "தயவுசெய்து உங்கள் விலங்குப் பண்ணை வகையைத் தேர்ந்தெடுக்கவும்."
+
+msgid "Village or pickup point name only (no home address)."
+msgstr "கிராமம் அல்லது எடுப்பிடப் பெயர் மட்டும் (வீட்டு முகவரி வேண்டாம்)."
+
+msgid "Required only for Animal Farm Owner accounts."
+msgstr "விலங்குப் பண்ணை உரிமையாளர் கணக்குகளுக்கு மட்டும் தேவை."
+
+msgid ""
+"Hours from listing time before unsold stock moves to Wastage Store. Tomato ="
+" 36."
+msgstr ""
+"பட்டியலிடப்பட்ட நேரத்திலிருந்து விற்கப்படாத கையிருப்பு கழிவுக் கிடங்கிற்கு "
+"மாறும் மணி நேரம். தக்காளி = 36."
+
+msgid "Static asset path inside static/, e.g. images/vegetables/tomato.svg"
+msgstr "static/ உள்ளே உள்ள படத்தின் பாதை, எ.கா. images/vegetables/tomato.svg"
+
+msgid "Farmer sets own price per kg. System never sets prices."
+msgstr ""
+"விவசாயி தனது சொந்த கிலோ விலையை நிர்ணயிப்பார். அமைப்பு விலையை நிர்ணயிக்காது."
+
+msgid ""
+"Origin: 'expiry' (auto-expired) or 'late_cancel' (cancelled after expiry)."
+msgstr ""
+"மூலம்: 'expiry' (தானாக காலாவதியானது) அல்லது 'late_cancel' (காலாவதிக்குப் "
+"பின் ரத்து)."
+
+msgid "Comma-separated animal types: poultry,goat,cattle,duck"
+msgstr "கால்புள்ளியால் பிரிக்கப்பட்ட விலங்கு வகைகள்: poultry,goat,cattle,duck"
+
+# Base & Navigation
+msgid "Primary navigation"
+msgstr "முதன்மை வழிகாட்டல்"
+
+msgid "Home"
+msgstr "முகப்பு"
+
+msgid "Dashboard"
+msgstr "கட்டுப்பாட்டுப் பலகை"
+
+msgid "Audit Logs"
+msgstr "தணிக்கைப் பதிவுகள்"
+
+msgid "Django Admin"
+msgstr "நிர்வாகப் பகுதி"
+
+msgid "Sign out"
+msgstr "வெளியேறு"
+
+msgid "Sign in"
+msgstr "உள்நுழை"
+
+msgid "Register"
+msgstr "பதிவு செய்"
+
+msgid "Toggle dark mode"
+msgstr "இருள் பயன்முறையை மாற்று"
+
+msgid ""
+"Direct farm-to-buyer market, wastage sorting, animal farms, and natural "
+"manure."
+msgstr ""
+"நேரடி விவசாயி-வாங்குபவர் சந்தை, கழிவுப் பிரிப்பு, விலங்குப் பண்ணைகள் மற்றும்"
+" இயற்கை உரம்."
+
+# Landing
+msgid "Direct Farm Market"
+msgstr "நேரடி விவசாய சந்தை"
+
+msgid ""
+"Farmers sell fresh vegetables directly to buyers at their own price. Unsold "
+"produce automatically moves to the wastage store, supports animal farms, and"
+" returns to soil as natural manure."
+msgstr ""
+"விவசாயிகள் புதிய காய்கறிகளைத் தங்கள் சொந்த விலையில் நேரடியாக "
+"வாங்குபவர்களுக்கு விற்கலாம். விற்கப்படாதவை தானாகக் கழிவுக் கிடங்கிற்குச் "
+"சென்று, விலங்குப் பண்ணைகளுக்குத் தீவனமாகி, இயற்கை உரமாக மண்ணுக்குத் "
+"திரும்புகின்றன."
+
+msgid "Open my dashboard"
+msgstr "என் கட்டுப்பாட்டுப் பலகையைத் திற"
+
+msgid "Create account"
+msgstr "கணக்கை உருவாக்கு"
+
+msgid "Vegetables tracked"
+msgstr "கண்காணிக்கப்படும் காய்கறிகள்"
+
+msgid "Registered farmers"
+msgstr "பதிவு செய்த விவசாயிகள்"
+
+msgid "Total listings"
+msgstr "மொத்த பட்டியல்கள்"
+
+msgid "Wastage lots saved"
+msgstr "சேமிக்கப்பட்ட கழிவுத் தொகுதிகள்"
+
+msgid "Supported vegetables & shelf life"
+msgstr "ஆதரிக்கப்படும் காய்கறிகள் மற்றும் ஆயுட்காலம்"
+
+#, python-format
+msgid "Shelf life: %(hrs)sh"
+msgstr "ஆயுட்காலம்: %(hrs)s மணி"
+
+msgid "No vegetables configured yet."
+msgstr "காய்கறிகள் இன்னும் சேர்க்கப்படவில்லை."
+
+# Auth templates
+msgid "Sign in to open your role dashboard."
+msgstr "உங்கள் பங்குக் கட்டுப்பாட்டுப் பலகையைத் திறக்க உள்நுழையவும்."
+
+msgid "New here?"
+msgstr "புதியவரா?"
+
+msgid ""
+"Demo platform only: enter a village or pickup point name, not personal home "
+"address or ID numbers."
+msgstr ""
+"மாதிரி தளம் மட்டும்: கிராமம் அல்லது எடுப்பிடப் பெயரை மட்டும் உள்ளிடவும்; "
+"தனிப்பட்ட முகவரி அல்லது அடையாள எண்களை உள்ளிட வேண்டாம்."
+
+# Notifications & Audit templates
+msgid "Mark all as read"
+msgstr "அனைத்தையும் படித்ததாகக் குறி"
+
+msgid "Read"
+msgstr "படிக்கப்பட்டது"
+
+msgid "Unread"
+msgstr "படிக்காதது"
+
+msgid "No notifications yet."
+msgstr "அறிவிப்புகள் இன்னும் இல்லை."
+
+msgid "Filter by result"
+msgstr "முடிவு அடிப்படையில் வடிகட்டு"
+
+msgid "All results"
+msgstr "அனைத்து முடிவுகள்"
+
+msgid "Filter"
+msgstr "வடிகட்டு"
+
+msgid "Time"
+msgstr "நேரம்"
+
+msgid "Actor"
+msgstr "செயல்பட்டவர்"
+
+msgid "Entity"
+msgstr "பொருள்"
+
+msgid "Reference"
+msgstr "குறிப்பு எண்"
+
+msgid "Old state"
+msgstr "பழைய நிலை"
+
+msgid "New state"
+msgstr "புதிய நிலை"
+
+msgid "Result"
+msgstr "முடிவு"
+
+msgid "Note"
+msgstr "குறிப்பு"
+
+msgid "No audit records yet."
+msgstr "தணிக்கைப் பதிவுகள் இன்னும் இல்லை."
+
+# Dashboards
+msgid "Farmer Dashboard"
+msgstr "விவசாயி பலகை"
+
+msgid "Buyer Dashboard"
+msgstr "வாங்குபவர் பலகை"
+
+msgid "Transporter Dashboard"
+msgstr "ஓட்டுநர் பலகை"
+
+msgid "Wastage Store Dashboard"
+msgstr "கழிவுக் கிடங்கு பலகை"
+
+msgid "Animal Farm Dashboard"
+msgstr "விலங்குப் பண்ணை பலகை"
+
+msgid "Admin Dashboard"
+msgstr "நிர்வாகி பலகை"
+
+msgid "Verified"
+msgstr "சரிபார்க்கப்பட்டது"
+
+msgid "Pending admin verification"
+msgstr "நிர்வாகி சரிபார்ப்பு நிலுவையில் உள்ளது"
+
+msgid "My listings"
+msgstr "என் பட்டியல்கள்"
+
+msgid "Incoming orders"
+msgstr "வந்த ஆர்டர்கள்"
+
+msgid "Manure orders"
+msgstr "உர ஆர்டர்கள்"
+
+msgid "Recent listings"
+msgstr "சமீபத்திய பட்டியல்கள்"
+
+msgid "ID"
+msgstr "அடையாள எண்"
+
+msgid "Grade"
+msgstr "தரம்"
+
+msgid "Price / kg"
+msgstr "விலை / கிலோ"
+
+msgid "Available (kg)"
+msgstr "இருப்பு (கிலோ)"
+
+msgid "Status"
+msgstr "நிலை"
+
+msgid "No listings created yet."
+msgstr "பட்டியல்கள் இன்னும் உருவாக்கப்படவில்லை."
+
+msgid "Active vegetable listings"
+msgstr "செயலில் உள்ள காய்கறிப் பட்டியல்கள்"
+
+msgid "My orders"
+msgstr "என் ஆர்டர்கள்"
+
+msgid "Recent orders"
+msgstr "சமீபத்திய ஆர்டர்கள்"
+
+msgid "Order ID"
+msgstr "ஆர்டர் எண்"
+
+msgid "Quantity (kg)"
+msgstr "அளவு (கிலோ)"
+
+msgid "Total price"
+msgstr "மொத்த விலை"
+
+msgid "No orders placed yet."
+msgstr "ஆர்டர்கள் இன்னும் செய்யப்படவில்லை."
+
+msgid "My vehicles"
+msgstr "என் வாகனங்கள்"
+
+msgid "Assigned trips"
+msgstr "ஒதுக்கப்பட்ட பயணங்கள்"
+
+msgid "Registered vehicles"
+msgstr "பதிவு செய்த வாகனங்கள்"
+
+msgid "Vehicle number"
+msgstr "வாகன எண்"
+
+msgid "Vehicle type"
+msgstr "வாகன வகை"
+
+msgid "Capacity (kg)"
+msgstr "கொள்ளளவு (கிலோ)"
+
+msgid "No vehicles registered yet."
+msgstr "வாகனங்கள் இன்னும் பதிவு செய்யப்படவில்லை."
+
+msgid "Recent trips"
+msgstr "சமீபத்திய பயணங்கள்"
+
+msgid "Trip ID"
+msgstr "பயண எண்"
+
+msgid "Service"
+msgstr "சேவை"
+
+msgid "Pickup"
+msgstr "எடுப்பிடம்"
+
+msgid "Drop"
+msgstr "இறக்கிடம்"
+
+msgid "No trips assigned yet."
+msgstr "பயணங்கள் இன்னும் ஒதுக்கப்படவில்லை."
+
+msgid "Unsorted lots"
+msgstr "பிரிக்கப்படாத தொகுதிகள்"
+
+msgid "Feed-safe lots"
+msgstr "தீவனத் தொகுதிகள்"
+
+msgid "Compost-only lots"
+msgstr "உரத் தொகுதிகள்"
+
+msgid "Pending farm requests"
+msgstr "நிலுவையிலுள்ள பண்ணைக் கோரிக்கைகள்"
+
+msgid "Recent wastage lots"
+msgstr "சமீபத்திய கழிவுத் தொகுதிகள்"
+
+msgid "Lot ID"
+msgstr "தொகுதி எண்"
+
+msgid "Disposition"
+msgstr "பிரிவு வகை"
+
+msgid "No wastage lots in store yet."
+msgstr "கிடங்கில் கழிவுத் தொகுதிகள் இன்னும் இல்லை."
+
+msgid "Feed-safe lots available"
+msgstr "கிடைக்கும் தீவனத் தொகுதிகள்"
+
+msgid "My feed requests"
+msgstr "என் தீவனக் கோரிக்கைகள்"
+
+msgid "My manure listings"
+msgstr "என் உரப் பட்டியல்கள்"
+
+msgid "Recent feed requests"
+msgstr "சமீபத்திய தீவனக் கோரிக்கைகள்"
+
+msgid "Request ID"
+msgstr "கோரிக்கை எண்"
+
+msgid "No feed requests submitted yet."
+msgstr "தீவனக் கோரிக்கைகள் இன்னும் சமர்ப்பிக்கப்படவில்லை."
+
+msgid "Verify users, edit vegetable shelf lives, and inspect audit logs."
+msgstr ""
+"பயனர்களைச் சரிபார்க்கவும், காய்கறி ஆயுட்காலத்தை மாற்றவும், தணிக்கைப் "
+"பதிவுகளைப் பார்க்கவும்."
+
+msgid "Open Django Admin"
+msgstr "நிர்வாகப் பகுதியைத் திற"
+
+msgid "Total users"
+msgstr "மொத்த பயனர்கள்"
+
+msgid "Pending verification"
+msgstr "சரிபார்ப்பு நிலுவையில்"
+
+msgid "Vegetables configured"
+msgstr "அமைக்கப்பட்ட காய்கறிகள்"
+
+msgid "Audit log events"
+msgstr "தணிக்கை நிகழ்வுகள்"
+
+msgid "Recent audit events"
+msgstr "சமீபத்திய தணிக்கை நிகழ்வுகள்"
+
+msgid "Transition"
+msgstr "நிலை மாற்றம்"
+
+# Errors
+msgid "Access denied"
+msgstr "அணுகல் மறுக்கப்பட்டது"
+
+msgid ""
+"You do not have permission to open this page. This attempt has been logged."
+msgstr ""
+"இந்தப் பக்கத்தைத் திறக்க உங்களுக்கு அனுமதி இல்லை. இந்த முயற்சி பதிவு "
+"செய்யப்பட்டுள்ளது."
+
+msgid "Back to home"
+msgstr "முகப்புக்குத் திரும்பு"
+
+msgid "Page not found"
+msgstr "பக்கம் கிடைக்கவில்லை"
+
+msgid "The page you requested does not exist."
+msgstr "நீங்கள் கோரிய பக்கம் இல்லை."
+
+msgid "Server error"
+msgstr "சேவையகப் பிழை"
+
+msgid "Something went wrong"
+msgstr "ஏதோ தவறு நடந்துவிட்டது"
+
+msgid "Please try again in a moment."
+msgstr "சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்."
+
+# Phase 3 Market, Explore & UI Strings
+msgid "Market"
+msgstr "சந்தை"
+
+msgid "Explore"
+msgstr "பார்வையிடு"
+
+msgid "Sell Veg"
+msgstr "காய்கறி விற்க"
+
+msgid "My Listings"
+msgstr "என் பட்டியல்கள்"
+
+msgid "Alerts"
+msgstr "அறிவிப்புகள்"
+
+msgid "Zero middlemen • Zero food wastage"
+msgstr "இடைத்தரகர் இல்லை • உணவு வீணாகாது"
+
+msgid "Browse Market & Book"
+msgstr "சந்தையைப் பார்த்து முன்பதிவு செய்"
+
+msgid "Explore All Sections"
+msgstr "அனைத்துப் பிரிவுகளையும் பார்வையிடு"
+
+msgid "Live listings to book"
+msgstr "முன்பதிவு செய்ய கிடைப்பவை"
+
+msgid "Fresh Listings Available Now"
+msgstr "இப்போது கிடைக்கும் புதிய காய்கறிகள்"
+
+msgid "View all listings"
+msgstr "அனைத்துப் பட்டியல்களையும் பார்"
+
+msgid "kg"
+msgstr "கிலோ"
+
+msgid "View & Book"
+msgstr "பார் மற்றும் முன்பதிவு"
+
+msgid ""
+"Every user can visit the marketplace, preview wastage sorting, animal farms,"
+" and transport hubs. Edit and approval actions remain protected per role."
+msgstr ""
+"எல்லாப் பயனர்களும் சந்தை, கழிவுப் பிரிப்பு, விலங்குப் பண்ணைகள் மற்றும் "
+"போக்குவரத்தைப் பார்வையிடலாம். திருத்தம் மற்றும் அனுமதி மட்டும் பங்கு "
+"வாரியாகப் பாதுகாக்கப்படுகிறது."
+
+#, python-format
+msgid "%(n)s live listings"
+msgstr "%(n)s நேரடி பட்டியல்கள்"
+
+msgid "Direct Vegetable Market"
+msgstr "நேரடி காய்கறி சந்தை"
+
+msgid ""
+"Farmers set their own price per kg for Grade A, B, and C produce. Any "
+"logged-in role can browse and book fresh vegetables directly."
+msgstr ""
+"விவசாயிகள் தரம் அ, ஆ, இ காய்கறிகளுக்குத் தங்கள் சொந்த விலையை "
+"நிர்ணயிப்பார்கள். உள்நுழைந்த யார் வேண்டுமானாலும் நேரடியாக முன்பதிவு "
+"செய்யலாம்."
+
+#, python-format
+msgid "%(f)s farms • %(m)s manure lots"
+msgstr "%(f)s பண்ணைகள் • %(m)s உரத் தொகுதிகள்"
+
+msgid "Royal Animal Farms & Manure"
+msgstr "அரச விலங்குப் பண்ணைகள் மற்றும் இயற்கை உரம்"
+
+msgid ""
+"Poultry, goat, cattle, and duck farms receive feed-safe expired vegetables "
+"and sell rich natural manure back to farmers."
+msgstr ""
+"கோழி, ஆடு, மாடு மற்றும் வாத்துப் பண்ணைகள் பாதுகாப்பான காய்கறித் தீவனத்தைப் "
+"பெற்று, இயற்கை உரத்தை விவசாயிகளுக்கு மீண்டும் விற்கின்றன."
+
+msgid "Full farm & manure workflows unlock in Phase 5"
+msgstr "முழு பண்ணை மற்றும் உர வசதி நிலை 5-இல் திறக்கும்"
+
+#, python-format
+msgid "%(w)s wastage lots • %(fs)s feed-safe"
+msgstr "%(w)s கழிவுத் தொகுதிகள் • %(fs)s தீவனத்திற்கு பாதுகாப்பானவை"
+
+msgid "Wastage Store & Sorting"
+msgstr "கழிவுக் கிடங்கு மற்றும் பிரிப்பு"
+
+msgid ""
+"Unsold expired produce automatically arrives here so wastage managers can "
+"safely separate feed-safe stock from compost-only lots."
+msgstr ""
+"விற்கப்படாமல் காலாவதியான காய்கறிகள் தானாக இங்கு வந்து, தீவனத்திற்கும் "
+"உரத்திற்கும் பாதுகாப்பாகப் பிரிக்கப்படுகின்றன."
+
+msgid "Auto-expiry & sorting console unlocks in Phase 5"
+msgstr "தானியங்கி காலாவதி மற்றும் பிரிப்பு வசதி நிலை 5-இல் திறக்கும்"
+
+#, python-format
+msgid "%(v)s vehicles • %(t)s trips"
+msgstr "%(v)s வாகனங்கள் • %(t)s பயணங்கள்"
+
+msgid "Shared Transport & Live Map"
+msgstr "பொதுப் போக்குவரத்து மற்றும் நேரடி வரைபடம்"
+
+msgid ""
+"One unified delivery trip system moves vegetables, animal feed wastage, and "
+"natural manure with live OpenStreetMap tracking."
+msgstr ""
+"ஒரே போக்குவரத்து அமைப்பு காய்கறி, தீவனம் மற்றும் இயற்கை உரத்தை நேரடி வரைபடக்"
+" கண்காணிப்புடன் எடுத்துச் செல்கிறது."
+
+msgid "Live map & simulation unlocks in Phase 6"
+msgstr "நேரடி வரைபடம் மற்றும் ஒத்திகை நிலை 6-இல் திறக்கும்"
+
+msgid "Quick-book Fresh Vegetables"
+msgstr "புதிய காய்கறிகளை உடனே முன்பதிவு செய்"
+
+msgid "Vegetable Market"
+msgstr "காய்கறி சந்தை"
+
+msgid ""
+"Prices are set directly by each farmer. Search, compare quality grades, and "
+"book fresh stock."
+msgstr ""
+"விலைகளை விவசாயிகளே நேரடியாக நிர்ணயிக்கிறார்கள். தேடி, தரத்தை ஒப்பிட்டு, "
+"முன்பதிவு செய்யுங்கள்."
+
+msgid "Create Vegetable Listing"
+msgstr "புதிய காய்கறிப் பட்டியல் சேர்"
+
+msgid "All vegetables"
+msgstr "அனைத்து காய்கறிகள்"
+
+msgid "Quality grade"
+msgstr "தர வகை"
+
+msgid "All grades"
+msgstr "அனைத்து தரங்கள்"
+
+msgid "Max price (₹/kg)"
+msgstr "அதிகபட்ச விலை (₹/கிலோ)"
+
+msgid "Village / area"
+msgstr "கிராமம் / பகுதி"
+
+msgid "Sort by"
+msgstr "வரிசைப்படுத்து"
+
+msgid "Newest first"
+msgstr "புதியது முதலில்"
+
+msgid "Price: low to high"
+msgstr "விலை: குறைவு முதல் அதிகம்"
+
+msgid "Price: high to low"
+msgstr "விலை: அதிகம் முதல் குறைவு"
+
+msgid "Expiring soonest"
+msgstr "விரைவில் காலாவதியாகும்"
+
+msgid "Reset"
+msgstr "மீட்டமை"
+
+msgid "Village"
+msgstr "கிராமம்"
+
+msgid "No matching vegetable listings found."
+msgstr "பொருந்தும் காய்கறிப் பட்டியல்கள் இல்லை."
+
+msgid "Try clearing filters or check back once farmers add fresh stock."
+msgstr ""
+"வடிகட்டிகளை நீக்கிப் பாருங்கள் அல்லது விவசாயிகள் புதிய சரக்கு சேர்த்ததும் "
+"பாருங்கள்."
+
+msgid "Back to Market"
+msgstr "சந்தைக்குத் திரும்பு"
+
+msgid "Expires at"
+msgstr "காலாவதி நேரம்"
+
+msgid "Manage your listing"
+msgstr "உங்கள் பட்டியலை நிர்வகி"
+
+msgid "You own this listing, so you cannot book your own stock."
+msgstr "இது உங்கள் சொந்தப் பட்டியல்; நீங்களே முன்பதிவு செய்ய முடியாது."
+
+msgid "Edit Listing"
+msgstr "பட்டியலைத் திருத்து"
+
+msgid "Book this produce"
+msgstr "இந்தக் காய்கறியை முன்பதிவு செய்"
+
+msgid "Sign in to reserve quantity directly from this farmer."
+msgstr "இந்த விவசாயியிடமிருந்து நேரடியாக முன்பதிவு செய்ய உள்நுழையவும்."
+
+msgid "Sign in to Book"
+msgstr "முன்பதிவு செய்ய உள்நுழை"
+
+msgid "Book fresh quantity"
+msgstr "புதிய அளவை முன்பதிவு செய்"
+
+msgid ""
+"Stock is reserved immediately inside a safe transaction so no two users can "
+"buy the same kg."
+msgstr ""
+"பாதுகாப்பான பரிவர்த்தனை மூலம் இருவர் ஒரே கிலோவை வாங்க முடியாதபடி கையிருப்பு "
+"உடனே ஒதுக்கப்படும்."
+
+msgid "Confirm Booking"
+msgstr "முன்பதிவை உறுதி செய்"
+
+msgid "Unavailable for booking"
+msgstr "முன்பதிவுக்கு கிடைக்கவில்லை"
+
+msgid "This listing is sold out or expired."
+msgstr "இந்தப் பட்டியல் விற்றுத் தீர்ந்தது அல்லது காலாவதியானது."
+
+msgid ""
+"Choose your vegetable, quality grade (A/B/C), quantity in kg, and set your "
+"own price per kg."
+msgstr ""
+"உங்கள் காய்கறி, தரம் (அ/ஆ/இ), அளவு (கிலோ) மற்றும் உங்கள் சொந்த விலையைத் "
+"தேர்ந்தெடுக்கவும்."
+
+msgid "Save Changes"
+msgstr "மாற்றங்களைச் சேமி"
+
+msgid "Publish Listing"
+msgstr "பட்டியலை வெளியிடு"
+
+msgid "My Vegetable Listings"
+msgstr "என் காய்கறிப் பட்டியல்கள்"
+
+msgid "Create, edit, or manage your fresh produce stock and prices."
+msgstr ""
+"உங்கள் புதிய காய்கறி கையிருப்பு மற்றும் விலைகளை உருவாக்கி நிர்வகிக்கவும்."
+
+msgid "Reserved"
+msgstr "ஒதுக்கப்பட்டது"
+
+msgid "Expiry"
+msgstr "காலாவதி"
+
+msgid "Actions"
+msgstr "செயல்கள்"
+
+msgid "Edit"
+msgstr "திருத்து"
+
+msgid "Delete"
+msgstr "நீக்கு"
+
+msgid "Publish your first vegetable listing with your own price per kg."
+msgstr "உங்கள் சொந்த கிலோ விலையில் முதல் காய்கறிப் பட்டியலை வெளியிடுங்கள்."
+
+msgid "Orders & Bookings"
+msgstr "ஆர்டர்கள் மற்றும் முன்பதிவுகள்"
+
+msgid "Track vegetables you booked and manage incoming buyer orders."
+msgstr ""
+"நீங்கள் முன்பதிவு செய்த காய்கறிகளைக் கண்காணித்து வந்த ஆர்டர்களை "
+"நிர்வகிக்கவும்."
+
+msgid "My Bookings"
+msgstr "என் முன்பதிவுகள்"
+
+msgid "View"
+msgstr "பார்"
+
+msgid "No bookings yet. Browse the market to book fresh vegetables."
+msgstr ""
+"முன்பதிவுகள் இல்லை. சந்தையைப் பார்த்து புதிய காய்கறிகளை முன்பதிவு "
+"செய்யுங்கள்."
+
+msgid "Incoming Orders on My Listings"
+msgstr "என் பட்டியல்களுக்கு வந்த ஆர்டர்கள்"
+
+msgid "Manage"
+msgstr "நிர்வகி"
+
+msgid "No incoming orders yet."
+msgstr "வந்த ஆர்டர்கள் இன்னும் இல்லை."
+
+msgid "Order progress"
+msgstr "ஆர்டர் முன்னேற்றம்"
+
+msgid "Drop point"
+msgstr "இறக்கிடம்"
+
+msgid "Created at"
+msgstr "உருவாக்கப்பட்ட நேரம்"
+
+msgid "Accept Order"
+msgstr "ஆர்டரை ஏற்றுக்கொள்"
+
+msgid "Reject Order"
+msgstr "ஆர்டரை நிராகரி"
+
+msgid "Cancel Booking"
+msgstr "முன்பதிவை ரத்து செய்"
+
+msgid "Your price per kg (₹)"
+msgstr "உங்கள் கிலோ விலை (₹)"
+
+msgid "Notes (optional)"
+msgstr "குறிப்புகள் (விருப்பமானது)"
+
+msgid "Price per kg must be greater than zero."
+msgstr "கிலோ விலை பூஜ்ஜியத்தை விட அதிகமாக இருக்க வேண்டும்."
+
+msgid "Quantity must be greater than zero."
+msgstr "அளவு பூஜ்ஜியத்தை விட அதிகமாக இருக்க வேண்டும்."
+
+#, python-format
+msgid "Quantity cannot be less than already reserved stock (%(res)s kg)."
+msgstr ""
+"அளவு ஏற்கனவே ஒதுக்கப்பட்ட கையிருப்பை விட (%(res)s கிலோ) குறைவாக இருக்க "
+"முடியாது."
+
+msgid "Quantity to book (kg)"
+msgstr "முன்பதிவு செய்யும் அளவு (கிலோ)"
+
+msgid "Delivery / pickup point area"
+msgstr "விநியோகம் / எடுப்பிடப் பகுதி"
+
+msgid "Note (optional)"
+msgstr "குறிப்பு (விருப்பமானது)"
+
+msgid "Missing request key. Please refresh and try again."
+msgstr "கோரிக்கை விசை இல்லை. பக்கத்தைப் புதுப்பித்து மீண்டும் முயற்சிக்கவும்."
+
+msgid "Please enter a pickup or drop point area."
+msgstr "தயவுசெய்து எடுப்பிடம் அல்லது இறக்கிடப் பகுதியை உள்ளிடவும்."
+
+msgid "You cannot book your own listing."
+msgstr "உங்கள் சொந்தப் பட்டியலை நீங்களே முன்பதிவு செய்ய முடியாது."
+
+msgid "This listing has already expired and cannot be booked."
+msgstr "இந்தப் பட்டியல் ஏற்கனவே காலாவதியானது; முன்பதிவு செய்ய முடியாது."
+
+#, python-format
+msgid "Only %(avail)s kg is available right now."
+msgstr "தற்போது %(avail)s கிலோ மட்டுமே உள்ளது."
+
+msgid "Only the farmer who owns this listing can accept or reject orders."
+msgstr ""
+"இந்தப் பட்டியலின் உரிமையாளரான விவசாயி மட்டுமே ஆர்டரை ஏற்கவோ நிராகரிக்கவோ "
+"முடியும்."
+
+msgid "Only the user who booked this order can cancel it."
+msgstr "இந்த ஆர்டரை முன்பதிவு செய்த பயனர் மட்டுமே ரத்து செய்ய முடியும்."
+
+msgid "This status change is not allowed."
+msgstr "இந்த நிலை மாற்றத்திற்கு அனுமதி இல்லை."
+
+#, python-format
+msgid "Order %(ref)s placed successfully!"
+msgstr "ஆர்டர் %(ref)s வெற்றிகரமாக பதிவு செய்யப்பட்டது!"
+
+#, python-format
+msgid "Order %(ref)s was already submitted."
+msgstr "ஆர்டர் %(ref)s ஏற்கனவே சமர்ப்பிக்கப்பட்டது."
+
+#, python-format
+msgid "Listing %(ref)s created!"
+msgstr "பட்டியல் %(ref)s உருவாக்கப்பட்டது!"
+
+msgid "Listing updated."
+msgstr "பட்டியல் புதுப்பிக்கப்பட்டது."
+
+msgid "Cannot delete a listing that already has orders or wastage records."
+msgstr "ஆர்டர்கள் அல்லது கழிவுப் பதிவுகள் உள்ள பட்டியலை நீக்க முடியாது."
+
+msgid "Listing removed."
+msgstr "பட்டியல் நீக்கப்பட்டது."
+
+msgid "You do not have permission to view this order."
+msgstr "இந்த ஆர்டரைப் பார்க்க உங்களுக்கு அனுமதி இல்லை."
+
+#, python-format
+msgid "Order %(ref)s updated to %(status)s."
+msgstr "ஆர்டர் %(ref)s நிலை %(status)s என புதுப்பிக்கப்பட்டது."
+
+# Phase 4 & 5: Photo Uploads, Live Polling, Waste Store, Feed Requests &
+# Manure Market
+msgid "Upload real photo of your vegetable (optional)"
+msgstr "உங்கள் காய்கறியின் உண்மையான புகைப்படத்தை பதிவேற்றவும் (விருப்பமானது)"
+
+msgid ""
+"If skipped, our realistic photo of this vegetable will be used "
+"automatically."
+msgstr ""
+"தவிர்த்தால், இந்தக் காய்கறியின் எங்கள் தத்ரூபமான புகைப்படம் தானாகப் "
+"பயன்படுத்தப்படும்."
+
+msgid ""
+"Upload your own real vegetable photo or let us show our realistic studio "
+"photo automatically."
+msgstr ""
+"உங்கள் சொந்த காய்கறிப் படத்தைப் பதிவேற்றவும் அல்லது எங்கள் தத்ரூபமான படம் "
+"தானாகக் காண்பிக்கப்படும்."
+
+msgid "Farmer photo"
+msgstr "விவசாயி படம்"
+
+msgid "Farm photo"
+msgstr "பண்ணைப் படம்"
+
+msgid "Invalid image data. Please choose another photo."
+msgstr "தவறான படத் தரவு. வேறு படத்தைத் தேர்ந்தெடுக்கவும்."
+
+msgid "Photo is too large. Please upload an image under 1.5 MB."
+msgstr "படம் மிகப் பெரியது. 1.5 MB-க்குள் உள்ள படத்தைப் பதிவேற்றவும்."
+
+msgid "Only JPG, PNG, or WebP photos are allowed."
+msgstr "JPG, PNG அல்லது WebP படங்கள் மட்டுமே அனுமதிக்கப்படும்."
+
+msgid "Connection lost — showing older data. Retrying every 5 seconds."
+msgstr ""
+"இணைப்பு துண்டிக்கப்பட்டது — பழைய தரவு காட்டப்படுகிறது. 5 வினாடிக்கு ஒருமுறை "
+"முயற்சிக்கிறோம்."
+
+msgid "Live sync active"
+msgstr "நேரடி ஒத்திசைவு செயல்பாட்டில் உள்ளது"
+
+msgid "Direct Farm-to-Buyer • Zero Wastage Ecosystem"
+msgstr "நேரடி விவசாயி-வாங்குபவர் • பூஜ்ஜிய கழிவு அமைப்பு"
+
+msgid "Wastage Store"
+msgstr "கழிவுக் கிடங்கு"
+
+msgid "Manure"
+msgstr "இயற்கை உரம்"
+
+msgid "Sell Manure"
+msgstr "உரம் விற்க"
+
+msgid "Natural Manure"
+msgstr "இயற்கை உரம்"
+
+msgid ""
+"Every user can browse vegetables, wastage lots, animal feed, and natural "
+"manure — and place orders directly."
+msgstr ""
+"எல்லாப் பயனர்களும் காய்கறிகள், கழிவுத் தொகுதிகள், விலங்குத் தீவனம் மற்றும் "
+"இயற்கை உரத்தைப் பார்த்து நேரடியாக ஆர்டர் செய்யலாம்."
+
+msgid "Browse & Order Manure"
+msgstr "உரத்தைப் பார்த்து ஆர்டர் செய்"
+
+msgid "Open Wastage Store"
+msgstr "கழிவுக் கிடங்கைத் திற"
+
+msgid "Feed Requests"
+msgstr "தீவனக் கோரிக்கைகள்"
+
+msgid "Wastage Store & Animal Feed"
+msgstr "கழிவுக் கிடங்கு மற்றும் விலங்குத் தீவனம்"
+
+msgid ""
+"Unsold expired vegetables move here automatically. Everyone can inspect lots"
+" and order Feed-safe stock for animal farms. Compost-only lots are strictly "
+"blocked from animal feed."
+msgstr ""
+"விற்கப்படாமல் காலாவதியான காய்கறிகள் தானாக இங்கு வருகின்றன. அனைவரும் பார்த்து"
+" தீவனத்திற்குப் பாதுகாப்பானதை ஆர்டர் செய்யலாம். உரத்திற்கு மட்டுமானவை "
+"விலங்குத் தீவனத்திலிருந்து தடுக்கப்பட்டுள்ளன."
+
+msgid "Total lots"
+msgstr "மொத்த தொகுதிகள்"
+
+msgid "Feed-safe available"
+msgstr "கிடைக்கும் தீவனத் தொகுதிகள்"
+
+msgid "All lots"
+msgstr "அனைத்து தொகுதிகள்"
+
+msgid "Suitable animal"
+msgstr "பொருத்தமான விலங்கு"
+
+msgid "All animals"
+msgstr "அனைத்து விலங்குகள்"
+
+msgid "kg available"
+msgstr "கிலோ இருப்பு"
+
+msgid "Store"
+msgstr "கிடங்கு"
+
+msgid "Animals"
+msgstr "விலங்குகள்"
+
+msgid "View & Order Feed"
+msgstr "பார்த்து தீவனம் ஆர்டர் செய்"
+
+msgid "View Lot Details"
+msgstr "தொகுதி விவரங்களைப் பார்"
+
+msgid "Suitable animals"
+msgstr "பொருத்தமான விலங்குகள்"
+
+msgid "Location"
+msgstr "இடம்"
+
+msgid "Order Animal Feed"
+msgstr "விலங்குத் தீவனம் ஆர்டர் செய்"
+
+msgid "Sign in to request feed-safe wastage lots."
+msgstr "தீவனத் தொகுதிகளைக் கோர உள்நுழையவும்."
+
+msgid ""
+"Verified Feed-safe lot. Submit a request and the Wastage Manager will "
+"approve dispatch."
+msgstr ""
+"சரிபார்க்கப்பட்ட பாதுகாப்பான தீவனம். கோரிக்கை சமர்ப்பிக்கவும்; கழிவு மேலாளர்"
+" அனுப்புதலை அனுமதிப்பார்."
+
+msgid "Request Feed Stock"
+msgstr "தீவனக் கையிருப்பு கோரு"
+
+msgid "Compost-only lot — never offered as animal feed for safety."
+msgstr ""
+"உரத்திற்கு மட்டும் — பாதுகாப்பு காரணமாக விலங்குத் தீவனத்திற்கு வழங்கப்படாது."
+
+msgid ""
+"This lot is waiting for Wastage Manager sorting or has no available stock."
+msgstr ""
+"இந்தத் தொகுதி பிரிப்புக்காகக் காத்திருக்கிறது அல்லது கையிருப்பு இல்லை."
+
+msgid "Wastage Manager Sorting"
+msgstr "கழிவு மேலாளர் பிரிப்பு"
+
+msgid "Save Sorting Decision"
+msgstr "பிரிப்பு முடிவைச் சேமி"
+
+msgid "Wastage Feed Requests"
+msgstr "கழிவுத் தீவனக் கோரிக்கைகள்"
+
+msgid "Track your requested feed-safe vegetable lots."
+msgstr "நீங்கள் கோரிய பாதுகாப்பான தீவனத் தொகுதிகளைக் கண்காணிக்கவும்."
+
+msgid "My Feed Requests"
+msgstr "என் தீவனக் கோரிக்கைகள்"
+
+msgid "Cancel"
+msgstr "ரத்து செய்"
+
+msgid "All Requests (Manager Approval)"
+msgstr "அனைத்துக் கோரிக்கைகள் (மேலாளர் அனுமதி)"
+
+msgid "Requester"
+msgstr "கோரியவர்"
+
+msgid "Approve"
+msgstr "அனுமதி"
+
+msgid "Reject"
+msgstr "நிராகரி"
+
+msgid "No farm requests yet."
+msgstr "பண்ணைக் கோரிக்கைகள் இன்னும் இல்லை."
+
+msgid "Natural Manure Market"
+msgstr "இயற்கை உர சந்தை"
+
+msgid "Royal Natural Manure Market"
+msgstr "அரச இயற்கை உர சந்தை"
+
+msgid ""
+"Organic cattle, goat, poultry, duck manure and vermicompost sold directly by"
+" Animal Farm Owners at their own price."
+msgstr ""
+"மாட்டு, ஆட்டு, கோழி, வாத்து எரு மற்றும் மண்புழு உரம் விலங்குப் பண்ணை "
+"உரிமையாளர்களால் நேரடியாக விற்கப்படுகிறது."
+
+msgid "Manure Orders"
+msgstr "உர ஆர்டர்கள்"
+
+msgid "List Natural Manure"
+msgstr "இயற்கை உரம் பட்டியலிடு"
+
+msgid "Farm"
+msgstr "பண்ணை"
+
+msgid "View & Order Manure"
+msgstr "பார்த்து உரம் ஆர்டர் செய்"
+
+msgid "No natural manure listings yet."
+msgstr "இயற்கை உரப் பட்டியல்கள் இன்னும் இல்லை."
+
+msgid ""
+"Set your manure type, quantity in kg, and your own price per kg. Photo "
+"upload is optional."
+msgstr ""
+"உர வகை, அளவு (கிலோ) மற்றும் உங்கள் சொந்த விலையை அமைக்கவும். புகைப்படம் "
+"விருப்பமானது."
+
+msgid "Publish Manure Listing"
+msgstr "உரப் பட்டியலை வெளியிடு"
+
+msgid "Upload real photo of your manure (optional)"
+msgstr "உங்கள் உரத்தின் உண்மையான புகைப்படத்தைப் பதிவேற்றவும் (விருப்பமானது)"
+
+msgid "Manure type"
+msgstr "உர வகை"
+
+msgid "Village or farm area"
+msgstr "கிராமம் அல்லது பண்ணைப் பகுதி"
+
+msgid "Quantity to order (kg)"
+msgstr "ஆர்டர் செய்யும் அளவு (கிலோ)"
+
+msgid "Delivery / farm area"
+msgstr "விநியோகம் / பண்ணைப் பகுதி"
+
+msgid "Your manure listing"
+msgstr "உங்கள் உரப் பட்டியல்"
+
+msgid "You own this listing, so you cannot order from yourself."
+msgstr "இது உங்கள் சொந்தப் பட்டியல்; நீங்களே ஆர்டர் செய்ய முடியாது."
+
+msgid "Manage Manure Orders"
+msgstr "உர ஆர்டர்களை நிர்வகி"
+
+msgid "Order natural manure"
+msgstr "இயற்கை உரம் ஆர்டர் செய்"
+
+msgid "Sign in to Order"
+msgstr "ஆர்டர் செய்ய உள்நுழை"
+
+msgid "Order Natural Manure"
+msgstr "இயற்கை உரம் ஆர்டர் செய்"
+
+msgid "Confirm Manure Order"
+msgstr "உர ஆர்டரை உறுதி செய்"
+
+msgid "Unavailable"
+msgstr "கிடைக்கவில்லை"
+
+msgid "Out of stock."
+msgstr "கையிருப்பு இல்லை."
+
+msgid "Natural Manure Orders"
+msgstr "இயற்கை உர ஆர்டர்கள்"
+
+msgid "My Manure Orders"
+msgstr "என் உர ஆர்டர்கள்"
+
+msgid "No manure orders placed yet."
+msgstr "உர ஆர்டர்கள் இன்னும் செய்யப்படவில்லை."
+
+msgid "Incoming Manure Orders"
+msgstr "வந்த உர ஆர்டர்கள்"
+
+msgid "Accept"
+msgstr "ஏற்றுக்கொள்"
+
+msgid "No incoming manure orders yet."
+msgstr "வந்த உர ஆர்டர்கள் இன்னும் இல்லை."
+
+msgid "Order Feed-safe Wastage"
+msgstr "பாதுகாப்பான தீவனக் கழிவு ஆர்டர் செய்"
+
+msgid "Sorting decision"
+msgstr "பிரிப்பு முடிவு"
+
+msgid "Suitable animal types (required for Feed-safe)"
+msgstr "பொருத்தமான விலங்கு வகைகள் (தீவனத்திற்கு அவசியம்)"
+
+msgid "Mark as already composted"
+msgstr "ஏற்கனவே உரமாக்கப்பட்டதாகக் குறி"
+
+msgid "Quality check note"
+msgstr "தரப் பரிசோதனைக் குறிப்பு"
+
+msgid "Quantity to request (kg)"
+msgstr "கோரும் அளவு (கிலோ)"
+
+msgid "Farm / delivery area"
+msgstr "பண்ணை / இறக்கிடப் பகுதி"
+
+msgid "Only Wastage Managers can sort wastage lots."
+msgstr "கழிவு மேலாளர்கள் மட்டுமே கழிவுத் தொகுதிகளைப் பிரிக்க முடியும்."
+
+msgid "Please choose Feed-safe or Compost only."
+msgstr ""
+"தயவுசெய்து தீவனத்திற்கு பாதுகாப்பானது அல்லது உரத்திற்கு மட்டும் என்பதைத் "
+"தேர்ந்தெடுக்கவும்."
+
+msgid "This lot is already composted."
+msgstr "இந்தத் தொகுதி ஏற்கனவே உரமாக்கப்பட்டது."
+
+msgid "Select at least one suitable animal type for feed-safe lots."
+msgstr "தீவனத் தொகுதிகளுக்கு குறைந்தது ஒரு விலங்கு வகையைத் தேர்ந்தெடுக்கவும்."
+
+msgid "Cannot mark a lot with active reserved requests as compost only."
+msgstr ""
+"செயலில் உள்ள கோரிக்கைகள் உள்ள தொகுதியை உரத்திற்கு மட்டும் என மாற்ற முடியாது."
+
+msgid "Please enter a delivery / farm area."
+msgstr "தயவுசெய்து விநியோக / பண்ணைப் பகுதியை உள்ளிடவும்."
+
+msgid "Only Feed-safe wastage lots can be requested for animal feed."
+msgstr ""
+"தீவனத்திற்குப் பாதுகாப்பான தொகுதிகளை மட்டுமே விலங்குத் தீவனத்திற்குக் கோர "
+"முடியும்."
+
+msgid "Composted lots cannot be requested."
+msgstr "உரமாக்கப்பட்ட தொகுதிகளைக் கோர முடியாது."
+
+msgid "Only Wastage Managers can approve or reject feed requests."
+msgstr ""
+"கழிவு மேலாளர்கள் மட்டுமே தீவனக் கோரிக்கைகளை ஏற்கவோ நிராகரிக்கவோ முடியும்."
+
+msgid "Only the requester can cancel this request."
+msgstr "கோரியவர் மட்டுமே இந்தக் கோரிக்கையை ரத்து செய்ய முடியும்."
+
+msgid "You cannot order your own manure listing."
+msgstr "உங்கள் சொந்த உரப் பட்டியலை நீங்களே ஆர்டர் செய்ய முடியாது."
+
+msgid "This manure listing is no longer active."
+msgstr "இந்த உரப் பட்டியல் இப்போது செயல்பாட்டில் இல்லை."
+
+msgid "Only the farm owner can accept or reject manure orders."
+msgstr "பண்ணை உரிமையாளர் மட்டுமே உர ஆர்டர்களை ஏற்கவோ நிராகரிக்கவோ முடியும்."
+
+msgid "Only the buyer can cancel this manure order."
+msgstr "வாங்குபவர் மட்டுமே இந்த உர ஆர்டரை ரத்து செய்ய முடியும்."
+
+msgid "Wastage lot sorted successfully."
+msgstr "கழிவுத் தொகுதி வெற்றிகரமாகப் பிரிக்கப்பட்டது."
+
+#, python-format
+msgid "Feed request %(ref)s submitted!"
+msgstr "தீவனக் கோரிக்கை %(ref)s சமர்ப்பிக்கப்பட்டது!"
+
+#, python-format
+msgid "Feed request %(ref)s was already submitted."
+msgstr "தீவனக் கோரிக்கை %(ref)s ஏற்கனவே சமர்ப்பிக்கப்பட்டது."
+
+#, python-format
+msgid "Manure listing %(ref)s published!"
+msgstr "உரப் பட்டியல் %(ref)s வெளியிடப்பட்டது!"
+
+#, python-format
+msgid "Manure order %(ref)s placed!"
+msgstr "உர ஆர்டர் %(ref)s பதிவு செய்யப்பட்டது!"
+
+#, python-format
+msgid "Manure order %(ref)s was already submitted."
+msgstr "உர ஆர்டர் %(ref)s ஏற்கனவே சமர்ப்பிக்கப்பட்டது."
+
+msgid ""
+"Optional farmer-uploaded photo stored safely as data URI (no server disk "
+"writes)."
+msgstr ""
+"விருப்பமான விவசாயி புகைப்படம் பாதுகாப்பாக தரவுத்தளத்தில் சேமிக்கப்படும்."
+
+msgid "Optional photo stored safely in database (no server disk writes)."
+msgstr "விருப்பமான புகைப்படம் பாதுகாப்பாக தரவுத்தளத்தில் சேமிக்கப்படும்."
+
+# FarmSetu Reference Redesign Strings
+msgid "Farm produce marketplace • farmers to buyers"
+msgstr "விவசாய சந்தை • விவசாயிகளிடம் இருந்து நேரடியாக"
+
+msgid "Live"
+msgstr "நேரடி"
+
+msgid "Buy farm produce directly from farmers"
+msgstr "விவசாயிகளிடம் இருந்து நேரடியாக வாங்குங்கள்"
+
+msgid ""
+"No middlemen. Browse harvest-fresh vegetables, see each farmer's own price, "
+"track wastage-to-feed safety, and buy natural manure."
+msgstr ""
+"இடைத்தரகர் இல்லை. புதிய காய்கறிகளை விவசாயிகளின் சொந்த விலையில் பார்த்து, "
+"தீவனப் பாதுகாப்பு மற்றும் இயற்கை உரத்தைப் பெறுங்கள்."
+
+msgid "Search vegetable, farmer, or village..."
+msgstr "காய்கறி, விவசாயி அல்லது கிராமத்தைத் தேடுங்கள்..."
+
+msgid "Search"
+msgstr "தேடு"
+
+msgid "live listings"
+msgstr "நேரடி பட்டியல்கள்"
+
+msgid "vegetables"
+msgstr "காய்கறிகள்"
+
+msgid "farmers"
+msgstr "விவசாயிகள்"
+
+msgid "wastage lots"
+msgstr "கழிவுத் தொகுதிகள்"
+
+msgid "All"
+msgstr "அனைத்தும்"
+
+msgid "Price unit"
+msgstr "விலை அலகு"
+
+msgid "quintal"
+msgstr "குவிண்டால்"
+
+msgid "listings • prices update with the unit toggle • 1 quintal = 100 kg"
+msgstr ""
+"பட்டியல்கள் • அலகு மாற்றினால் விலையும் மாறும் • 1 குவிண்டால் = 100 கிலோ"
+
+msgid "by"
+msgstr "விவசாயி:"
+
+msgid "Available"
+msgstr "இருப்பு"
+
+msgid "Price"
+msgstr "விலை"
+
+msgid "No listings available yet."
+msgstr "பட்டியல்கள் இன்னும் இல்லை."
+
+msgid "Auto-expiry • Wastage-to-Feed"
+msgstr "தானியங்கி காலாவதி • கழிவிலிருந்து தீவனம்"
+
+msgid ""
+"Unsold expired produce moves automatically here. Browse lots and order Feed-"
+"safe stock for poultry, goat, cattle, and duck farms."
+msgstr ""
+"விற்கப்படாமல் காலாவதியானவை தானாக இங்கு வருகின்றன. கோழி, ஆடு, மாடு, வாத்துப் "
+"பண்ணைகளுக்கு பாதுகாப்பான தீவனம் ஆர்டர் செய்யுங்கள்."
+
+msgid "Organic Soil Nutrition"
+msgstr "இயற்கை மண் வளம்"
+
+msgid ""
+"Animal farms sell cattle, goat, poultry manure and vermicompost directly "
+"back to farmers at their own price."
+msgstr ""
+"விலங்குப் பண்ணைகள் மாட்டு, ஆட்டு, கோழி எரு மற்றும் மண்புழு உரத்தை "
+"விவசாயிகளுக்கு நேரடியாக விற்கின்றன."
+
+msgid ""
+"Prices are set directly by each farmer. Filter by vegetable, grade, price, "
+"or village and book fresh stock."
+msgstr ""
+"விலைகளை விவசாயிகளே நிர்ணயிக்கிறார்கள். காய்கறி, தரம், விலை அல்லது கிராமம் "
+"வாரியாகத் தேடி முன்பதிவு செய்யுங்கள்."
+
+# Phase 6: Contact Numbers, Transport Directory, Live Map & Auth Redesign
+msgid "Transport"
+msgstr "போக்குவரத்து"
+
+msgid "Demo pickup contact number only (no sensitive personal info)."
+msgstr "மாதிரி எடுப்பிடத் தொடர்பு எண் மட்டும் (தனிப்பட்ட தகவல் வேண்டாம்)."
+
+msgid "Contact phone number (demo)"
+msgstr "தொடர்பு எண் (மாதிரி)"
+
+msgid "Transport Directory"
+msgstr "போக்குவரத்துப் பட்டியல்"
+
+msgid "Transport Directory & Live Locations"
+msgstr "போக்குவரத்துப் பட்டியல் மற்றும் நேரடி இருப்பிடங்கள்"
+
+msgid ""
+"Every farmer, buyer, animal farm, and wastage manager can view all active "
+"transporters, contact numbers, vehicles, and live locations here."
+msgstr ""
+"விவசாயி, வாங்குபவர், விலங்குப் பண்ணை மற்றும் கழிவு மேலாளர் அனைவரும் அனைத்து "
+"ஓட்டுநர்கள், தொடர்பு எண்கள் மற்றும் இருப்பிடங்களை இங்கு பார்க்கலாம்."
+
+msgid "My Trips & Vehicles"
+msgstr "என் பயணங்கள் மற்றும் வாகனங்கள்"
+
+msgid "Transporter locations map"
+msgstr "போக்குவரத்து இருப்பிட வரைபடம்"
+
+msgid "Verified Transporter"
+msgstr "சரிபார்க்கப்பட்ட ஓட்டுநர்"
+
+msgid "Contact"
+msgstr "தொடர்பு எண்"
+
+msgid "GPS"
+msgstr "ஜிபிஎஸ்"
+
+msgid "No transporters registered yet."
+msgstr "போக்குவரத்து ஓட்டுநர்கள் இன்னும் பதிவு செய்யப்படவில்லை."
+
+msgid ""
+"Track vegetable, wastage feed, and manure deliveries in one unified place."
+msgstr ""
+"காய்கறி, தீவனம் மற்றும் இயற்கை உர விநியோகங்களை ஒரே இடத்தில் கண்காணிக்கவும்."
+
+msgid "Add Vehicle"
+msgstr "வாகனம் சேர்"
+
+msgid "Vehicle number (demo)"
+msgstr "வாகன எண் (மாதிரி)"
+
+msgid "Live Map"
+msgstr "நேரடி வரைபடம்"
+
+msgid "Assign Transport"
+msgstr "போக்குவரத்து ஒதுக்கு"
+
+msgid "Assign Transporter & Vehicle"
+msgstr "ஓட்டுநர் மற்றும் வாகனத்தை ஒதுக்கு"
+
+msgid "Select an active vehicle and transporter to dispatch this delivery."
+msgstr ""
+"இந்த விநியோகத்தை அனுப்ப ஒரு வாகனத்தையும் ஓட்டுநரையும் தேர்ந்தெடுக்கவும்."
+
+msgid "No active vehicles available."
+msgstr "செயலில் உள்ள வாகனங்கள் இல்லை."
+
+msgid "Confirm Assignment"
+msgstr "ஒதுக்கீட்டை உறுதி செய்"
+
+msgid "Send Live GPS"
+msgstr "நேரடி ஜிபிஎஸ் அனுப்பு"
+
+msgid "Simulate trip"
+msgstr "பயணத்தை ஒத்திகை பார்"
+
+msgid "Contact Details"
+msgstr "தொடர்பு விவரங்கள்"
+
+msgid "Driver Phone"
+msgstr "ஓட்டுநர் எண்"
+
+msgid "Sender"
+msgstr "அனுப்புநர்"
+
+msgid "Sender Phone"
+msgstr "அனுப்புநர் எண்"
+
+msgid "Receiver"
+msgstr "பெறுநர்"
+
+msgid "Receiver Phone"
+msgstr "பெறுநர் எண்"
+
+msgid "Update Trip Status"
+msgstr "பயண நிலையைப் புதுப்பி"
+
+msgid "Mark Picked up"
+msgstr "எடுத்ததாகக் குறி"
+
+msgid "Start Transit"
+msgstr "பயணத்தைத் தொடங்கு"
+
+msgid "Mark Delivered"
+msgstr "விநியோகித்ததாகக் குறி"
+
+msgid "Farmer Phone"
+msgstr "விவசாயி எண்"
+
+msgid "Buyer Phone"
+msgstr "வாங்குபவர் எண்"
+
+msgid "Track Live Transport Map"
+msgstr "நேரடி போக்குவரத்து வரைபடத்தைப் பார்"
+
+msgid "Assign Transporter"
+msgstr "ஓட்டுநரை ஒதுக்கு"
+
+msgid "Royal Animal Farm & Manure Market"
+msgstr "அரச விலங்குப் பண்ணை மற்றும் இயற்கை உர சந்தை"
+
+msgid ""
+"Organic cattle, goat, poultry, duck manure and vermicompost sold directly by"
+" farms at their own price."
+msgstr ""
+"மாட்டு, ஆட்டு, கோழி, வாத்து எரு மற்றும் மண்புழு உரம் பண்ணைகளிலிருந்து "
+"நேரடியாக விற்கப்படுகிறது."
+
+msgid "Direct Farm-to-Buyer Ecosystem"
+msgstr "நேரடி விவசாயி-வாங்குபவர் அமைப்பு"
+
+msgid ""
+"Sell fresh vegetables at your own price, route unsold stock safely to animal"
+" farms, trade natural manure, and track transport live."
+msgstr ""
+"புதிய காய்கறிகளை உங்கள் சொந்த விலையில் விற்று, விற்கப்படாததைப் பாதுகாப்பாக "
+"விலங்குப் பண்ணைகளுக்கு அனுப்பி, இயற்கை உர வர்த்தகம் மற்றும் நேரடி "
+"போக்குவரத்தைக் கண்காணியுங்கள்."
+
+msgid "Welcome back"
+msgstr "மீண்டும் வரவேற்கிறோம்"
+
+msgid "Quick-fill demo username"
+msgstr "மாதிரி பயனர் பெயரை விரைவாக நிரப்பு"
+
+msgid "Animal Farm"
+msgstr "விலங்குப் பண்ணை"
+
+msgid "Wastage Mgr"
+msgstr "கழிவு மேலாளர்"
+
+msgid ""
+"Demo platform only: enter a village or pickup point name and optional demo "
+"contact number."
+msgstr ""
+"மாதிரி தளம் மட்டும்: கிராமம் அல்லது எடுப்பிடப் பெயர் மற்றும் விருப்பமான "
+"மாதிரி தொடர்பு எண்ணை உள்ளிடவும்."
+
+msgid "Already have an account?"
+msgstr "ஏற்கனவே கணக்கு உள்ளதா?"
+
+msgid "Only the listing farmer can assign transport for this order."
+msgstr ""
+"பட்டியல் விவசாயி மட்டுமே இந்த ஆர்டருக்கு போக்குவரத்து ஒதுக்க முடியும்."
+
+msgid "Order must be Accepted before assigning transport."
+msgstr "போக்குவரத்து ஒதுக்கும் முன் ஆர்டர் ஏற்கப்பட்டிருக்க வேண்டும்."
+
+msgid "Only Wastage Managers can assign transport for feed requests."
+msgstr ""
+"கழிவு மேலாளர்கள் மட்டுமே தீவனக் கோரிக்கைகளுக்கு போக்குவரத்து ஒதுக்க "
+"முடியும்."
+
+msgid "Feed request must be Approved before assigning transport."
+msgstr ""
+"போக்குவரத்து ஒதுக்கும் முன் தீவனக் கோரிக்கை அனுமதிக்கப்பட்டிருக்க வேண்டும்."
+
+msgid "Only the farm owner can assign transport for this manure order."
+msgstr ""
+"பண்ணை உரிமையாளர் மட்டுமே இந்த உர ஆர்டருக்கு போக்குவரத்து ஒதுக்க முடியும்."
+
+msgid "Manure order must be Accepted before assigning transport."
+msgstr "போக்குவரத்து ஒதுக்கும் முன் உர ஆர்டர் ஏற்கப்பட்டிருக்க வேண்டும்."
+
+msgid "Invalid trip service type."
+msgstr "தவறான பயண சேவை வகை."
+
+msgid "Only the assigned transporter can update this trip."
+msgstr "ஒதுக்கப்பட்ட ஓட்டுநர் மட்டுமே இந்தப் பயணத்தைப் புதுப்பிக்க முடியும்."
+
+msgid "This trip status change is not allowed."
+msgstr "இந்தப் பயண நிலை மாற்றத்திற்கு அனுமதி இல்லை."
+
+msgid "Only the assigned transporter can send location pings."
+msgstr "ஒதுக்கப்பட்ட ஓட்டுநர் மட்டுமே இருப்பிடத்தை அனுப்ப முடியும்."
+
+msgid "Invalid map coordinates."
+msgstr "தவறான வரைபட ஆயத்தொலைவுகள்."
+
+msgid "Enter a valid vehicle number and capacity."
+msgstr "சரியான வாகன எண் மற்றும் கொள்ளளவை உள்ளிடவும்."
+
+msgid "Vehicle added!"
+msgstr "வாகனம் சேர்க்கப்பட்டது!"
+
+#, python-format
+msgid "Trip %(ref)s assigned!"
+msgstr "பயணம் %(ref)s ஒதுக்கப்பட்டது!"
+
+msgid "You do not have permission to view this trip."
+msgstr "இந்தப் பயணத்தைப் பார்க்க உங்களுக்கு அனுமதி இல்லை."
+
+# Voice Command Assistant Strings
+msgid "Voice command"
+msgstr "குரல் கட்டளை"
+
+msgid "Voice command (Tamil / English)"
+msgstr "குரல் கட்டளை (தமிழ் / ஆங்கிலம்)"
+
+msgid "Voice Command"
+msgstr "குரல் கட்டளை"
+
+msgid "Close"
+msgstr "மூடு"
+
+msgid "Start listening"
+msgstr "கேட்கத் தொடங்கு"
+
+msgid "Tap the mic and speak in Tamil or English."
+msgstr "மைக்கத் தட்டி தமிழ் அல்லது ஆங்கிலத்தில் பேசுங்கள்."
+
+msgid "Tomato"
+msgstr "தக்காளி"
+
+# Mini-AI Assistant Strings
+msgid "Uzhavan Mini AI"
+msgstr "உழவன் மினி AI"
+
+msgid "Live data analyst & voice navigator"
+msgstr "நேரடி தரவு பகுப்பாய்வி மற்றும் குரல் வழிகாட்டி"
+
+msgid "Toggle voice reply"
+msgstr "குரல் பதிலை மாற்று"
+
+msgid "Ask live price, stock, wastage, transport, or say a page to open."
+msgstr ""
+"விலை, இருப்பு, கழிவு, போக்குவரத்து பற்றி கேளுங்கள் அல்லது பக்கத்தைத் "
+"திறக்கச் சொல்லுங்கள்."
+
+msgid "Ask in Tamil or English..."
+msgstr "தமிழ் அல்லது ஆங்கிலத்தில் கேளுங்கள்..."
+
+msgid "Ask"
+msgstr "கேள்"
+
+msgid "Tomato price"
+msgstr "தக்காளி விலை"
+
+msgid "Cheapest"
+msgstr "குறைந்த விலை"
+
+msgid "Wastage stock"
+msgstr "கழிவு இருப்பு"
+
+msgid "Manure price"
+msgstr "உரம் விலை"
+
+msgid "Summary"
+msgstr "சுருக்கம்"
+
+# Green Waste & Tanglish Mini-AI Strings
+msgid "Green Wastage"
+msgstr "பசுமைக் கழிவு"
+
+msgid "Green Wastage & Sorting"
+msgstr "பசுமைக் கழிவு மற்றும் பிரிப்பு"
+
+msgid "Open Green Wastage"
+msgstr "பசுமைக் கழிவைத் திற"
+
+msgid "Green Wastage & Animal Feed"
+msgstr "பசுமைக் கழிவு மற்றும் விலங்குத் தீவனம்"
+
+msgid "Green Wastage Dashboard"
+msgstr "பசுமைக் கழிவு பலகை"
+
+msgid ""
+"Ask in Tamil, English, or Tanglish — click the button below when ready to "
+"open a page."
+msgstr ""
+"தமிழ், ஆங்கிலம் அல்லது தங்கிலீஷில் கேளுங்கள் — பக்கத்தைத் திறக்க கீழே உள்ள "
+"பொத்தானைத் தட்டவும்."
+
+# Google Maps Integration Strings
+msgid "Google Maps"
+msgstr "கூகுள் மேப்ஸ்"
+
+msgid "Open in Google Maps"
+msgstr "கூகுள் மேப்ஸில் திற"
+
+msgid "Google Maps Directions"
+msgstr "கூகுள் மேப்ஸ் வழிகாட்டல்"
+
+# Transport Slideshow & Mini AI Label Strings
+msgid "Transport Photo"
+msgstr "போக்குவரத்துப் படம்"
+
+msgid "Previous slide"
+msgstr "முந்தைய படம்"
+
+msgid "Next slide"
+msgstr "அடுத்த படம்"
+
+msgid "Farm Produce Logistics"
+msgstr "விவசாய விளைபொருள் போக்குவரத்து"
+
+msgid ""
+"Direct village pickup to buyer, Green Wastage, and animal farm deliveries."
+msgstr ""
+"கிராமத்திலிருந்து நேரடியாக வாங்குபவர், பசுமைக் கழிவு மற்றும் விலங்குப் "
+"பண்ணைகளுக்கு விநியோகம்."
+
+# Vehicle Rent per 10 km Strings
+msgid "Transport rent rate for 10 km (₹)."
+msgstr "10 கிமீக்கான போக்குவரத்து வாடகை (₹)."
+
+msgid "Rent for 10 km (₹)"
+msgstr "10 கிமீ வாடகை (₹)"
+
+msgid "Register your vehicle details and set your rent rate for 10 km."
+msgstr "உங்கள் வாகன விவரம் மற்றும் 10 கிமீக்கான வாடகையை உள்ளிடவும்."
+
+msgid ""
+"Set your own charge per 10 km. Shown to farmers, buyers, wastage managers, "
+"and farms."
+msgstr ""
+"உங்கள் சொந்த 10 கிமீ வாடகையை அமைக்கவும். இது அனைவருக்கும் காட்டப்படும்."
+
+msgid "Save Vehicle"
+msgstr "வாகனத்தைச் சேமி"
+
+msgid ""
+"Enter a valid vehicle number, positive capacity, and non-negative rent for "
+"10 km."
+msgstr "சரியான வாகன எண், கொள்ளளவு மற்றும் 10 கிமீ வாடகையை உள்ளிடவும்."
+
+# Tractor & 4-Slide Transport Showcase Strings
+msgid "Tractor"
+msgstr "டிராக்டர்"
+
+msgid "Tractor Haulage"
+msgstr "டிராக்டர் சரக்குப் போக்குவரத்து"
+
+msgid ""
+"Heavy bulk loads of vegetables, feed, and natural manure from farm fields."
+msgstr ""
+"வயல்களிலிருந்து காய்கறி, தீவனம் மற்றும் இயற்கை உரத்தின் பெரிய சுமைப் "
+"போக்குவரத்து."
+
+msgid "Market Drop Delivery"
+msgstr "சந்தை நேரடி விநியோகம்"
+
+msgid "Fast doorstep crates delivery straight to buyers and local hubs."
+msgstr "வாங்குபவர்கள் மற்றும் உள்ளூர் சந்தைகளுக்கு விரைவான நேரடி விநியோகம்."
+
+msgid "Tractor Photo"
+msgstr "டிராக்டர் படம்"
+
+msgid "Van Photo"
+msgstr "வேன் படம்"
+
+# Type-or-Select Combo Box Strings
+msgid "Vegetable (select or type new)"
+msgstr "காய்கறி (தேர்ந்தெடுக்கவும் அல்லது தட்டச்சு செய்யவும்)"
+
+msgid "Select or type e.g. Tomato / தக்காளி / Drumstick"
+msgstr "தேர்ந்தெடுக்கவும் அல்லது தட்டச்சு (எ.கா. தக்காளி / முருங்கை)"
+
+msgid "Village or pickup area (select or type)"
+msgstr "கிராமம் / எடுப்பிடம் (தேர்ந்தெடுக்கவும் அல்லது தட்டச்சு)"
+
+msgid "Please select or type a vegetable name."
+msgstr ""
+"தயவுசெய்து காய்கறி பெயரைத் தேர்ந்தெடுக்கவும் அல்லது தட்டச்சு செய்யவும்."
+
+msgid "Manure type (select or type)"
+msgstr "உர வகை (தேர்ந்தெடுக்கவும் அல்லது தட்டச்சு)"
+
+msgid "Product / Manure type (select or type)"
+msgstr "பொருள் / உர வகை (தேர்ந்தெடுக்கவும் அல்லது தட்டச்சு)"
+
+msgid "Select or type e.g. Cattle manure / Vermicompost"
+msgstr "தேர்ந்தெடுக்கவும் அல்லது தட்டச்சு (எ.கா. மாட்டு எரு / மண்புழு உரம்)"
+
+msgid "Village or farm area (select or type)"
+msgstr "கிராமம் / பண்ணைப் பகுதி (தேர்ந்தெடுக்கவும் அல்லது தட்டச்சு)"
+
+msgid "Please select or type a manure type."
+msgstr "தயவுசெய்து உர வகையைத் தேர்ந்தெடுக்கவும் அல்லது தட்டச்சு செய்யவும்."
+
+msgid "Vehicle type (select or type)"
+msgstr "வாகன வகை (தேர்ந்தெடுக்கவும் அல்லது தட்டச்சு)"
+
+msgid "%(animal)s Farm Owner"
+msgstr "%(animal)s பண்ணை உரிமையாளர்"
+
+msgid "%(name)s has been verified and can now use all vendor features."
+msgstr ""
+"%(name)s சரிபார்க்கப்பட்டுவிட்டார்; இனி அனைத்து விற்பனையாளர் வசதிகளையும் "
+"பயன்படுத்தலாம்."
+
+msgid "%(name)s registration rejected."
+msgstr "%(name)s பதிவு நிராகரிக்கப்பட்டது."
+
+msgid "%(num)s marked as %(state)s."
+msgstr "%(num)s %(state)s எனக் குறிக்கப்பட்டது."
+
+msgid ""
+"100% animal manures & compost only — poultry wastage, goat manure, cattle "
+"manure, duck manure, and vermicompost. (Meat, eggs & live animals are listed"
+" on the Meat & Animals page.)"
+msgstr ""
+"100% விலங்கு எரு மற்றும் இயற்கை உரம் மட்டுமே — கோழி எரு, ஆட்டு எரு, மாட்டு "
+"எரு, வாத்து எரு மற்றும் மண்புழு உரம். (இறைச்சி, முட்டை மற்றும் உயிர் "
+"விலங்குகள் 'இறைச்சி & விலங்குகள்' பக்கத்தில் உள்ளன.)"
+
+msgid "Account Type"
+msgstr "கணக்கு வகை"
+
+msgid "Action"
+msgstr "செயல்"
+
+msgid "Active Role"
+msgstr "தற்போதைய பங்கு"
+
+msgid "Active listings"
+msgstr "செயலில் உள்ள பதிவுகள்"
+
+msgid "Admin Note:"
+msgstr "நிர்வாகக் குறிப்பு:"
+
+msgid "Agricultural & General Transport"
+msgstr "வேளாண் & பொதுப் போக்குவரத்து"
+
+msgid "All Invoices"
+msgstr "அனைத்து ரசீதுகள்"
+
+msgid "All Manure"
+msgstr "அனைத்து உரங்கள்"
+
+msgid "All Marketplace Orders"
+msgstr "அனைத்து சந்தை ஆர்டர்கள்"
+
+msgid "All Orders"
+msgstr "அனைத்து ஆர்டர்கள்"
+
+msgid "All Vehicles"
+msgstr "அனைத்து வாகனங்கள்"
+
+msgid "All Vendors"
+msgstr "அனைத்து விற்பனையாளர்கள்"
+
+msgid "All types"
+msgstr "அனைத்து வகைகள்"
+
+msgid "All vehicles"
+msgstr "அனைத்து வாகனங்கள்"
+
+msgid "Amount"
+msgstr "தொகை"
+
+msgid "Amount in words:"
+msgstr "எழுத்தில் தொகை:"
+
+msgid "Animal / Poultry / Goat / Fish Farm Owner"
+msgstr "விலங்கு / கோழி / ஆடு / மீன் பண்ணை உரிமையாளர்"
+
+msgid "Apply"
+msgstr "பயன்படுத்து"
+
+msgid "Approve & Verify"
+msgstr "ஒப்புதல் & சரிபார்ப்பு"
+
+msgid "Approved / Verified"
+msgstr "ஒப்புதல் / சரிபார்க்கப்பட்டது"
+
+msgid "Avail"
+msgstr "இருப்பு"
+
+msgid "Availability"
+msgstr "கிடைக்கும் நிலை"
+
+msgid "Available Only"
+msgstr "கிடைப்பவை மட்டும்"
+
+msgid "Available Vehicles"
+msgstr "கிடைக்கும் வாகனங்கள்"
+
+msgid "Available only"
+msgstr "கிடைப்பவை மட்டும்"
+
+msgid "Available quantity"
+msgstr "கிடைக்கும் அளவு"
+
+msgid "Back to Record"
+msgstr "பதிவிற்குத் திரும்பு"
+
+msgid "Base fare"
+msgstr "அடிப்படைக் கட்டணம்"
+
+msgid "Base village/hub location of this vehicle."
+msgstr "இந்த வாகனத்தின் அடிப்படை கிராமம் / மைய இடம்."
+
+msgid "Bill To / Buyer"
+msgstr "வாங்குபவர் / ரசீது பெறுநர்"
+
+msgid "Book Transport"
+msgstr "போக்குவரத்து முன்பதிவு"
+
+msgid "Book Vehicle"
+msgstr "வாகனம் முன்பதிவு"
+
+msgid "Booking"
+msgstr "முன்பதிவு"
+
+msgid "Booking ID"
+msgstr "முன்பதிவு எண்"
+
+msgid "Booking date"
+msgstr "முன்பதிவு தேதி"
+
+msgid "Brightness / Theme"
+msgstr "வெளிச்சம் / தீம்"
+
+msgid "Browse Market"
+msgstr "சந்தையைப் பார்"
+
+msgid "Browse Vehicles"
+msgstr "வாகனங்களைப் பார்"
+
+msgid ""
+"Browse verified vehicle owners and book available tractors, trucks, "
+"harvesters, trailers, and pickup vans with instant payment and invoices."
+msgstr ""
+"சரிபார்க்கப்பட்ட வாகன உரிமையாளர்களைப் பார்த்து, டிராக்டர், லாரி, அறுவடை "
+"இயந்திரம், டிரெய்லர் மற்றும் பிக்கப் வேன்களை உடனடி கட்டணம் மற்றும் ரசீதுடன் "
+"முன்பதிவு செய்யுங்கள்."
+
+msgid "Business / Farm Name"
+msgstr "வணிகம் / பண்ணை பெயர்"
+
+msgid "Business / Farm name"
+msgstr "வணிகம் / பண்ணை பெயர்"
+
+msgid "Business / farm name is required for vendor registration."
+msgstr "விற்பனையாளர் பதிவிற்கு வணிகம் / பண்ணை பெயர் கட்டாயம்."
+
+msgid "Business Name"
+msgstr "வணிகப் பெயர்"
+
+msgid "Business Photo & Verification"
+msgstr "வணிகப் புகைப்படம் & சரிபார்ப்பு"
+
+msgid "Busy"
+msgstr "பயன்பாட்டில்"
+
+msgid "Buyer / payer receiving this invoice."
+msgstr "இந்த ரசீதைப் பெறும் வாங்குபவர் / கட்டணம் செலுத்துபவர்."
+
+msgid ""
+"Buyers get instant access. All vendors (Farmers, Poultry, Goat & Fish Farms,"
+" Transporters, Wastage Managers) upload a clean business photo for quick "
+"Admin verification."
+msgstr ""
+"வாங்குபவர்களுக்கு உடனடி அணுகல் கிடைக்கும். அனைத்து விற்பனையாளர்களும் "
+"(விவசாயிகள், கோழி/ஆடு/மீன் பண்ணைகள், போக்குவரத்து, கழிவு மேலாளர்கள்) விரைவான"
+" நிர்வாகச் சரிபார்ப்பிற்குத் தெளிவான வணிகப் புகைப்படத்தைப் பதிவேற்ற "
+"வேண்டும்."
+
+msgid "Capacity"
+msgstr "கொள்ளளவு"
+
+msgid "Capacity:"
+msgstr "கொள்ளளவு:"
+
+msgid "Cargo / purpose"
+msgstr "சரக்கு / நோக்கம்"
+
+msgid "Category"
+msgstr "பிரிவு"
+
+msgid "Cattle & Dairy"
+msgstr "மாடு & பால் பண்ணை"
+
+msgid "Cattle Manure"
+msgstr "மாட்டு எரு"
+
+msgid "Checkout & Payment"
+msgstr "கட்டணம் செலுத்துதல்"
+
+msgid "Chicken Meat"
+msgstr "கோழி இறைச்சி"
+
+msgid "Chicken Wastage / Manure"
+msgstr "கோழி கழிவு / எரு"
+
+msgid "Chicken Wastage / Poultry Manure"
+msgstr "கோழி கழிவு / கோழி எரு"
+
+msgid ""
+"Clean business photo (farm/goats/poultry/fish tank/vehicle) stored safely as"
+" data URI."
+msgstr ""
+"தெளிவான வணிகப் புகைப்படம் (பண்ணை/ஆடு/கோழி/மீன் தொட்டி/வாகனம்) பாதுகாப்பாகச் "
+"சேமிக்கப்படுகிறது."
+
+msgid ""
+"Clean photo of your business (Farm / Goats / Poultry / Fish Tank / Vehicle)"
+msgstr ""
+"உங்கள் வணிகத்தின் தெளிவான புகைப்படம் (பண்ணை / ஆடு / கோழி / மீன் தொட்டி / "
+"வாகனம்)"
+
+msgid "Complete Payment"
+msgstr "கட்டணத்தை முடி"
+
+msgid "Completed"
+msgstr "நிறைவடைந்தது"
+
+msgid "Confirmed"
+msgstr "உறுதிசெய்யப்பட்டது"
+
+msgid "Contact phone number"
+msgstr "தொடர்பு தொலைபேசி எண்"
+
+msgid "Contact phone number is required for vendor registration."
+msgstr "விற்பனையாளர் பதிவிற்குத் தொடர்பு எண் கட்டாயம்."
+
+msgid "Create Listing"
+msgstr "பதிவை உருவாக்கு"
+
+msgid "Credit / Debit Card"
+msgstr "கிரெடிட் / டெபிட் கார்டு"
+
+msgid "Currently Unavailable"
+msgstr "தற்போது கிடைக்கவில்லை"
+
+msgid "Currently busy"
+msgstr "தற்போது பயன்பாட்டில்"
+
+msgid "Date"
+msgstr "தேதி"
+
+msgid "Date:"
+msgstr "தேதி:"
+
+msgid "Direct bookings of tractors, trucks, harvesters, and pickup vans."
+msgstr ""
+"டிராக்டர், லாரி, அறுவடை இயந்திரம் மற்றும் பிக்கப் வேன்களின் நேரடி "
+"முன்பதிவுகள்."
+
+msgid ""
+"Direct from verified poultry, goat, and fish farms — fresh eggs, live "
+"chicken, chicken meat, live goats, mutton, fish meat, and live fish. (Manure"
+" products are listed separately on the Manure page.)"
+msgstr ""
+"சரிபார்க்கப்பட்ட கோழி, ஆடு மற்றும் மீன் பண்ணைகளிலிருந்து நேரடியாக — புதிய "
+"முட்டை, உயிர் கோழி, கோழி இறைச்சி, உயிர் ஆடு, ஆட்டிறைச்சி, மீன் இறைச்சி "
+"மற்றும் உயிர் மீன். (உரப் பொருட்கள் 'உரம்' பக்கத்தில் தனியாக உள்ளன.)"
+
+msgid "Direct village pickup to buyer, Green Wastage, and farm deliveries."
+msgstr ""
+"கிராமத்திலிருந்து வாங்குபவர், பசுமைக் கழிவு மற்றும் பண்ணைகளுக்கு நேரடி "
+"விநியோகம்."
+
+msgid "Discount"
+msgstr "தள்ளுபடி"
+
+msgid "Distance:"
+msgstr "தூரம்:"
+
+msgid "Download"
+msgstr "பதிவிறக்கு"
+
+msgid "Download Invoice"
+msgstr "ரசீதைப் பதிவிறக்கு"
+
+msgid "Download Invoice (PDF)"
+msgstr "ரசீதைப் பதிவிறக்கு (PDF)"
+
+msgid "Download PDF"
+msgstr "PDF பதிவிறக்கு"
+
+msgid "Drop location"
+msgstr "இறக்குமிடம்"
+
+msgid "Duck Farm"
+msgstr "வாத்து பண்ணை"
+
+msgid "Duck Manure"
+msgstr "வாத்து எரு"
+
+msgid "Due:"
+msgstr "நிலுவை:"
+
+msgid "Duration (days)"
+msgstr "கால அளவு (நாட்கள்)"
+
+msgid "Edit Profile Details"
+msgstr "சுயவிவரத்தைத் திருத்து"
+
+msgid "Eggs"
+msgstr "முட்டைகள்"
+
+msgid "Email (optional)"
+msgstr "மின்னஞ்சல் (விருப்பம்)"
+
+msgid "Estimated distance (km)"
+msgstr "மதிப்பிடப்பட்ட தூரம் (கிமீ)"
+
+msgid "Fare"
+msgstr "கட்டணம்"
+
+msgid "Farm Dashboard"
+msgstr "பண்ணை முகப்பு"
+
+msgid "Farm Market"
+msgstr "பண்ணை சந்தை"
+
+msgid "Farm Owner Dashboard"
+msgstr "பண்ணை உரிமையாளர் முகப்பு"
+
+msgid "Farm Products & Manure Market"
+msgstr "பண்ணைப் பொருட்கள் & உரச் சந்தை"
+
+msgid "Farm name, village..."
+msgstr "பண்ணை பெயர், கிராமம்..."
+
+msgid "Farm type (Poultry / Goat / Fish / Cattle / Duck)"
+msgstr "பண்ணை வகை (கோழி / ஆடு / மீன் / மாடு / வாத்து)"
+
+msgid "Farmer (Vegetable Seller)"
+msgstr "விவசாயி (காய்கறி விற்பனையாளர்)"
+
+msgid "Fast Pickup & Market Drop"
+msgstr "விரைவு எடுப்பு & சந்தை இறக்கம்"
+
+msgid "Feed request %(ref)s updated to %(status)s."
+msgstr "தீவனக் கோரிக்கை %(ref)s நிலை %(status)s என மாற்றப்பட்டது."
+
+msgid ""
+"Filter, track, pay, refund, and download invoices for all vegetable orders."
+msgstr ""
+"அனைத்து காய்கறி ஆர்டர்களையும் வடிகட்டி, கண்காணித்து, பணம் செலுத்தி, ரசீது "
+"பதிவிறக்கவும்."
+
+msgid ""
+"Final fare and 5% GST will be securely calculated server-side on the next "
+"checkout step."
+msgstr ""
+"இறுதிக் கட்டணமும் 5% GST வரியும் அடுத்த கட்டணப் பக்கத்தில் பாதுகாப்பாகக் "
+"கணக்கிடப்படும்."
+
+msgid "Fish"
+msgstr "மீன்"
+
+msgid "Fish Farm"
+msgstr "மீன் பண்ணை"
+
+msgid "Fish Meat"
+msgstr "மீன் இறைச்சி"
+
+msgid "Fleet"
+msgstr "வாகனப் படை"
+
+msgid ""
+"Fresh farm-direct vegetables and fruits only. Prices are set directly by "
+"each farmer."
+msgstr ""
+"பண்ணையிலிருந்து நேரடி புதிய காய்கறிகள் & பழங்கள் மட்டுமே. விலையை விவசாயியே "
+"நிர்ணயிக்கிறார்."
+
+msgid "From Date"
+msgstr "தொடக்கத் தேதி"
+
+msgid "Full / Display name"
+msgstr "முழுப் பெயர் / காட்சிப் பெயர்"
+
+msgid "GST / Tax"
+msgstr "GST / வரி"
+
+msgid "GSTIN"
+msgstr "GSTIN எண்"
+
+msgid "Gateway"
+msgstr "கட்டண நுழைவாயில்"
+
+msgid "Gateway / Method"
+msgstr "நுழைவாயில் / முறை"
+
+msgid "Generating"
+msgstr "உருவாக்கப்படுகிறது"
+
+msgid ""
+"Generating PDF invoice in background… This page will refresh automatically "
+"when ready."
+msgstr ""
+"PDF ரசீது உருவாக்கப்படுகிறது… தயாரானதும் இந்தப் பக்கம் தானாகப் "
+"புதுப்பிக்கப்படும்."
+
+msgid "Goat Farm"
+msgstr "ஆடு பண்ணை"
+
+msgid "Goat Wastage / Goat Manure"
+msgstr "ஆட்டு கழிவு / ஆட்டு எரு"
+
+msgid "Goat Wastage / Manure"
+msgstr "ஆட்டு கழிவு / எரு"
+
+msgid "Grand Total"
+msgstr "மொத்தத் தொகை"
+
+msgid "Grand total ALWAYS computed server-side."
+msgstr "மொத்தத் தொகை எப்போதும் சர்வரிலேயே கணக்கிடப்படுகிறது."
+
+msgid "Harvester"
+msgstr "அறுவடை இயந்திரம்"
+
+msgid "Heavy Truck"
+msgstr "கனரக லாரி"
+
+msgid "Heavy bulk loads of produce, feed, and manure from farm fields."
+msgstr ""
+"வயல்களிலிருந்து விளைபொருள், தீவனம் மற்றும் எரு ஆகியவற்றின் பெரிய சுமைப் "
+"போக்குவரத்து."
+
+msgid "Highest Capacity"
+msgstr "அதிக கொள்ளளவு"
+
+msgid "Hub / village"
+msgstr "மையம் / கிராமம்"
+
+msgid "INV-YYYY-XXXX or Order Ref"
+msgstr "INV-YYYY-XXXX அல்லது ஆர்டர் எண்"
+
+msgid "In Progress"
+msgstr "நடைபெறுகிறது"
+
+msgid "Invalid transaction type."
+msgstr "தவறான பரிவர்த்தனை வகை."
+
+msgid "Invoice"
+msgstr "ரசீது"
+
+msgid "Invoice No"
+msgstr "ரசீது எண்"
+
+msgid "Invoice Sequence"
+msgstr "ரசீது தொடர் எண்"
+
+msgid "Invoice Sequences"
+msgstr "ரசீது தொடர் எண்கள்"
+
+msgid "Invoice Type"
+msgstr "ரசீது வகை"
+
+msgid "Invoices"
+msgstr "ரசீதுகள்"
+
+msgid "Invoices Issued"
+msgstr "வழங்கப்பட்ட ரசீதுகள்"
+
+msgid "Invoices issued"
+msgstr "வழங்கப்பட்ட ரசீதுகள்"
+
+msgid "Issue Refund"
+msgstr "பணத்தைத் திருப்பியளி"
+
+msgid "Issued"
+msgstr "வழங்கப்பட்டது"
+
+msgid "Item / Service"
+msgstr "பொருள் / சேவை"
+
+msgid "Line Total"
+msgstr "வரித் தொகை"
+
+msgid "List"
+msgstr "பதிவிடு"
+
+msgid ""
+"List Eggs, Live Chicken, Chicken Meat, Chicken Wastage, Live Goats, Mutton "
+"Meat, Goat Wastage, Fish Meat, Live Fish, or Organic Manure."
+msgstr ""
+"முட்டை, உயிர் கோழி, கோழி இறைச்சி, கோழி கழிவு, உயிர் ஆடு, ஆட்டிறைச்சி, ஆட்டு "
+"கழிவு, மீன் இறைச்சி, உயிர் மீன் அல்லது இயற்கை உரம் பதிவிடுங்கள்."
+
+msgid "List Farm Product"
+msgstr "பண்ணைப் பொருளைப் பதிவிடு"
+
+msgid "List Manure"
+msgstr "உரத்தைப் பதிவிடு"
+
+msgid "List Product"
+msgstr "பொருளைப் பதிவிடு"
+
+msgid "Live Chicken"
+msgstr "உயிர் கோழி"
+
+msgid "Live Fish"
+msgstr "உயிர் மீன்"
+
+msgid "Live Goats"
+msgstr "உயிர் ஆடுகள்"
+
+msgid "Manage Orders"
+msgstr "ஆர்டர்களை நிர்வகி"
+
+msgid "Manure Only"
+msgstr "உரம் மட்டும்"
+
+msgid "Manure Sale"
+msgstr "உர விற்பனை"
+
+msgid "Manure Sale Invoice"
+msgstr "உர விற்பனை ரசீது"
+
+msgid ""
+"Manure order %(ref)s created! Complete payment to confirm and get your "
+"invoice."
+msgstr ""
+"உர ஆர்டர் %(ref)s உருவாக்கப்பட்டது! உறுதிசெய்து ரசீது பெற கட்டணத்தை "
+"முடிக்கவும்."
+
+msgid "Manure order %(ref)s updated to %(status)s."
+msgstr "உர ஆர்டர் %(ref)s நிலை %(status)s என மாற்றப்பட்டது."
+
+msgid "Marketplace rating out of 5."
+msgstr "5-க்கு சந்தை மதிப்பீடு."
+
+msgid "Max ₹ / 10 km"
+msgstr "அதிகபட்சம் ₹ / 10 கிமீ"
+
+msgid "Meat & Animals"
+msgstr "இறைச்சி & விலங்குகள்"
+
+msgid "Meat & Live Animals"
+msgstr "இறைச்சி & உயிர் விலங்குகள்"
+
+msgid "Meat, Eggs & Live Animals"
+msgstr "இறைச்சி, முட்டை & உயிர் விலங்குகள்"
+
+msgid "Min Capacity (kg)"
+msgstr "குறைந்த கொள்ளளவு (கிலோ)"
+
+msgid "Minimum base booking charge (₹)."
+msgstr "குறைந்தபட்ச அடிப்படை முன்பதிவு கட்டணம் (₹)."
+
+msgid "Mutton Meat"
+msgstr "ஆட்டிறைச்சி"
+
+msgid "My Dashboard"
+msgstr "எனது முகப்பு"
+
+msgid "My Invoices"
+msgstr "எனது ரசீதுகள்"
+
+msgid "My Listed Products"
+msgstr "எனது பதிவிட்ட பொருட்கள்"
+
+msgid "My Orders"
+msgstr "எனது ஆர்டர்கள்"
+
+msgid "My Profile"
+msgstr "எனது சுயவிவரம்"
+
+msgid "My Trips & Fleet"
+msgstr "எனது பயணங்கள் & வாகனங்கள்"
+
+msgid "My product listings"
+msgstr "எனது பொருள் பதிவுகள்"
+
+msgid "Net Banking"
+msgstr "நெட் பேங்கிங்"
+
+msgid "Newest"
+msgstr "புதியவை"
+
+msgid "Next"
+msgstr "அடுத்து"
+
+msgid "No bookings match the selected filters."
+msgstr "தேர்ந்தெடுத்த வடிகட்டிகளுக்கு முன்பதிவுகள் இல்லை."
+
+msgid "No business photo"
+msgstr "வணிகப் புகைப்படம் இல்லை"
+
+msgid "No business photo uploaded yet."
+msgstr "இன்னும் வணிகப் புகைப்படம் பதிவேற்றப்படவில்லை."
+
+msgid "No direct vehicle bookings yet."
+msgstr "இன்னும் நேரடி வாகன முன்பதிவுகள் இல்லை."
+
+msgid "No incoming orders match the selected filters."
+msgstr "தேர்ந்தெடுத்த வடிகட்டிகளுக்கு உள்வரும் ஆர்டர்கள் இல்லை."
+
+msgid "No invoices issued yet."
+msgstr "இன்னும் ரசீதுகள் வழங்கப்படவில்லை."
+
+msgid "No invoices yet."
+msgstr "இன்னும் ரசீதுகள் இல்லை."
+
+msgid ""
+"No live Razorpay keys configured. Use the verified sandbox checkout below to"
+" simulate a real HMAC-signed payment and instant invoice generation."
+msgstr ""
+"நேரடி Razorpay விசைகள் அமைக்கப்படவில்லை. கீழே உள்ள சோதனை (Sandbox) "
+"கட்டணத்தைப் பயன்படுத்தி HMAC-கையொப்பமிட்ட கட்டணம் மற்றும் உடனடி ரசீதைச் "
+"சோதிக்கலாம்."
+
+msgid "No meat, egg, or live animal listings match your filters."
+msgstr ""
+"உங்கள் வடிகட்டிக்குப் பொருந்தும் இறைச்சி, முட்டை அல்லது உயிர் விலங்குப் "
+"பதிவுகள் இல்லை."
+
+msgid "No organic manure listings found."
+msgstr "இயற்கை உரப் பதிவுகள் எதுவும் இல்லை."
+
+msgid "No payment transactions yet."
+msgstr "இன்னும் கட்டணப் பரிவர்த்தனைகள் இல்லை."
+
+msgid "No payments found."
+msgstr "கட்டணங்கள் எதுவும் கிடைக்கவில்லை."
+
+msgid ""
+"No products listed yet. Use the quick buttons above to list your farm "
+"products."
+msgstr ""
+"இன்னும் பொருட்கள் பதிவிடப்படவில்லை. மேலே உள்ள பொத்தான்களைப் பயன்படுத்திப் "
+"பதிவிடவும்."
+
+msgid "No vehicle bookings yet."
+msgstr "இன்னும் வாகன முன்பதிவுகள் இல்லை."
+
+msgid "No vehicle owners registered yet."
+msgstr "இன்னும் வாகன உரிமையாளர்கள் பதிவு செய்யவில்லை."
+
+msgid "No vehicles match your current filters."
+msgstr "உங்கள் வடிகட்டிகளுக்குப் பொருந்தும் வாகனங்கள் இல்லை."
+
+msgid "No vendor registrations in this queue."
+msgstr "இந்த வரிசையில் விற்பனையாளர் பதிவுகள் இல்லை."
+
+msgid "Not allowed."
+msgstr "அனுமதி இல்லை."
+
+msgid "Not authorized."
+msgstr "அங்கீகாரம் இல்லை."
+
+msgid "Only successful payments can be refunded."
+msgstr "வெற்றிகரமான கட்டணங்களை மட்டுமே திருப்பியளிக்க முடியும்."
+
+msgid "Only the buyer can initiate payment for this transaction."
+msgstr "இந்தப் பரிவர்த்தனைக்கு வாங்குபவர் மட்டுமே கட்டணம் செலுத்த முடியும்."
+
+msgid "Only the seller or an Admin can issue a refund."
+msgstr ""
+"விற்பனையாளர் அல்லது நிர்வாகி மட்டுமே பணத்தைத் திருப்பியளிக்க முடியும்."
+
+msgid "Optional GSTIN / tax ID (enables B2B tax fields on invoices)."
+msgstr "விருப்ப GSTIN / வரி எண் (ரசீதில் B2B வரி விவரங்களைக் காட்டும்)."
+
+msgid "Optional business/farm name shown on invoices."
+msgstr "ரசீதில் காட்டப்படும் விருப்ப வணிக / பண்ணை பெயர்."
+
+msgid "Optional vehicle title, e.g. Mahindra Bolero Pickup."
+msgstr "விருப்ப வாகனப் பெயர் (எ.கா. Mahindra Bolero Pickup)."
+
+msgid ""
+"Order %(ref)s created! Complete payment to confirm and generate your "
+"invoice."
+msgstr ""
+"ஆர்டர் %(ref)s உருவாக்கப்பட்டது! உறுதிசெய்து ரசீது பெற கட்டணத்தை "
+"முடிக்கவும்."
+
+msgid "Order ID / user / veg"
+msgstr "ஆர்டர் எண் / பயனர் / காய்கறி"
+
+msgid "Order Manure"
+msgstr "உரம் ஆர்டர்"
+
+msgid "Order Ref"
+msgstr "ஆர்டர் எண்"
+
+msgid "Order Ref:"
+msgstr "ஆர்டர் எண்:"
+
+msgid "Orders / Bookings"
+msgstr "ஆர்டர்கள் / முன்பதிவுகள்"
+
+msgid "Organic Manure"
+msgstr "இயற்கை உரம்"
+
+msgid "Organic Manure Market"
+msgstr "இயற்கை உரச் சந்தை"
+
+msgid "Owner, vehicle, number..."
+msgstr "உரிமையாளர், வாகனம், எண்..."
+
+msgid "Owner:"
+msgstr "உரிமையாளர்:"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Pagination"
+msgstr "பக்க எண்கள்"
+
+msgid "Paid"
+msgstr "செலுத்தப்பட்டது"
+
+msgid "Paid / Pending / Refunded"
+msgstr "செலுத்தப்பட்டது / நிலுவை / திரும்பப் பெற்றது"
+
+msgid "Paid earnings"
+msgstr "பெற்ற வருமானம்"
+
+msgid "Paid orders"
+msgstr "கட்டணம் செலுத்திய ஆர்டர்கள்"
+
+msgid "Paid revenue"
+msgstr "பெற்ற வருவாய்"
+
+msgid "Paid sales revenue"
+msgstr "விற்பனை வருவாய்"
+
+msgid "Pay"
+msgstr "செலுத்து"
+
+msgid "Pay & Confirm"
+msgstr "செலுத்தி உறுதிசெய்"
+
+msgid "Pay & Invoice"
+msgstr "கட்டணம் & ரசீது"
+
+msgid "Pay Now"
+msgstr "இப்போது செலுத்து"
+
+msgid "Pay Securely with Razorpay"
+msgstr "Razorpay மூலம் பாதுகாப்பாகச் செலுத்து"
+
+msgid "Payer"
+msgstr "செலுத்துபவர்"
+
+msgid "Payment"
+msgstr "கட்டணம்"
+
+msgid "Payment %(ref)s (₹%(amt)s) refunded successfully."
+msgstr "கட்டணம் %(ref)s (₹%(amt)s) வெற்றிகரமாகத் திருப்பியளிக்கப்பட்டது."
+
+msgid "Payment %(ref)s confirmed! Invoice %(inv)s has been generated."
+msgstr "கட்டணம் %(ref)s உறுதிசெய்யப்பட்டது! ரசீது %(inv)s உருவாக்கப்பட்டது."
+
+msgid "Payment / Order / User"
+msgstr "கட்டணம் / ஆர்டர் / பயனர்"
+
+msgid "Payment Failed"
+msgstr "கட்டணம் தோல்வி"
+
+msgid "Payment ID"
+msgstr "கட்டண எண்"
+
+msgid "Payment Method"
+msgstr "கட்டண முறை"
+
+msgid "Payment Method:"
+msgstr "கட்டண முறை:"
+
+msgid "Payment Pending"
+msgstr "கட்டணம் நிலுவை"
+
+msgid "Payment confirmed for %(ref)s (₹%(amount)s). Invoice ready."
+msgstr "%(ref)s-க்கான கட்டணம் (₹%(amount)s) உறுதிசெய்யப்பட்டது. ரசீது தயார்."
+
+msgid "Payment declined or cancelled by user."
+msgstr "கட்டணம் நிராகரிக்கப்பட்டது அல்லது பயனரால் ரத்துசெய்யப்பட்டது."
+
+msgid "Payment failed for %(ref)s. Please retry."
+msgstr "%(ref)s-க்கான கட்டணம் தோல்வியடைந்தது. மீண்டும் முயற்சிக்கவும்."
+
+msgid "Payment for %(ref)s did not go through. You can safely retry below."
+msgstr ""
+"%(ref)s-க்கான கட்டணம் நிறைவேறவில்லை. கீழே பாதுகாப்பாக மீண்டும் "
+"முயற்சிக்கலாம்."
+
+msgid "Payment for %(ref)s is already completed."
+msgstr "%(ref)s-க்கான கட்டணம் ஏற்கனவே முடிந்துவிட்டது."
+
+msgid "Payment received for %(ref)s (₹%(amount)s)."
+msgstr "%(ref)s-க்கான கட்டணம் (₹%(amount)s) பெறப்பட்டது."
+
+msgid "Payment refunded for %(ref)s (₹%(amount)s)."
+msgstr "%(ref)s-க்கான கட்டணம் (₹%(amount)s) திருப்பியளிக்கப்பட்டது."
+
+msgid "Payment signature verification failed. Please retry."
+msgstr ""
+"கட்டணக் கையொப்பச் சரிபார்ப்பு தோல்வியடைந்தது. மீண்டும் முயற்சிக்கவும்."
+
+msgid "Payments"
+msgstr "கட்டணங்கள்"
+
+msgid "Payments History"
+msgstr "கட்டண வரலாறு"
+
+msgid "Pending"
+msgstr "நிலுவை"
+
+msgid "Pending Admin Approval"
+msgstr "நிர்வாக ஒப்புதல் நிலுவையில்"
+
+msgid "Pending Admin Verification"
+msgstr "நிர்வாகச் சரிபார்ப்பு நிலுவையில்"
+
+msgid "Pending Payment"
+msgstr "கட்டணம் நிலுவையில்"
+
+msgid "Pending orders"
+msgstr "நிலுவை ஆர்டர்கள்"
+
+msgid "Pending payments"
+msgstr "நிலுவை கட்டணங்கள்"
+
+msgid "Phone"
+msgstr "தொலைபேசி"
+
+msgid "Phone:"
+msgstr "தொலைபேசி:"
+
+msgid "Pickup location"
+msgstr "ஏற்றுமிடம்"
+
+msgid ""
+"Platform revenue, orders, verified users, transactions, invoices, and audit "
+"logs."
+msgstr ""
+"தள வருவாய், ஆர்டர்கள், சரிபார்க்கப்பட்ட பயனர்கள், பரிவர்த்தனைகள், ரசீதுகள் "
+"மற்றும் தணிக்கைப் பதிவுகள்."
+
+msgid "Please enter a delivery / pickup point area."
+msgstr "தயவுசெய்து விநியோக / எடுப்பிடப் பகுதியை உள்ளிடவும்."
+
+msgid ""
+"Please provide your business name, contact phone, and a clean photo of your "
+"business (farm, goats, poultry shed, fish growing tanks, or transport "
+"vehicle). Once Admin approves, your account will be marked Verified."
+msgstr ""
+"உங்கள் வணிகப் பெயர், தொலைபேசி எண் மற்றும் தெளிவான வணிகப் புகைப்படத்தை "
+"(பண்ணை, ஆடு, கோழிப் பண்ணை, மீன் தொட்டி அல்லது வாகனம்) பதிவேற்றவும். நிர்வாகி"
+" ஒப்புதலுக்குப் பின் உங்கள் கணக்கு 'சரிபார்க்கப்பட்டது' எனக் குறிக்கப்படும்."
+
+msgid "Please select your farm type (Poultry, Goat, Fish, Cattle, or Duck)."
+msgstr ""
+"தயவுசெய்து உங்கள் பண்ணை வகையைத் தேர்ந்தெடுக்கவும் (கோழி, ஆடு, மீன், மாடு "
+"அல்லது வாத்து)."
+
+msgid ""
+"Please upload a clean photo of your business (farm, goats, poultry, fish "
+"tanks, or vehicle) for admin verification."
+msgstr ""
+"நிர்வாகச் சரிபார்ப்பிற்கு உங்கள் வணிகத்தின் தெளிவான புகைப்படத்தைப் "
+"பதிவேற்றவும்."
+
+msgid "Poultry Farm"
+msgstr "கோழிப் பண்ணை"
+
+msgid "Prev"
+msgstr "முந்தைய"
+
+msgid "Previous attempt failed:"
+msgstr "முந்தைய முயற்சி தோல்வி:"
+
+msgid "Price/kg"
+msgstr "விலை/கிலோ"
+
+msgid "Price: High to Low"
+msgstr "விலை: அதிகம் → குறைவு"
+
+msgid "Price: Low to High"
+msgstr "விலை: குறைவு → அதிகம்"
+
+msgid "Print Invoice"
+msgstr "ரசீதை அச்சிடு"
+
+msgid "Proceed to Payment"
+msgstr "கட்டணத்திற்குச் செல்"
+
+msgid "Product"
+msgstr "பொருள்"
+
+msgid "Product listing %(ref)s published!"
+msgstr "பொருள் பதிவு %(ref)s வெளியிடப்பட்டது!"
+
+msgid "Profile updated successfully."
+msgstr "சுயவிவரம் வெற்றிகரமாகப் புதுப்பிக்கப்பட்டது."
+
+msgid "Qty"
+msgstr "அளவு"
+
+msgid "Qty (kg)"
+msgstr "அளவு (கிலோ)"
+
+msgid "Quick doorstep crate delivery straight to local hubs."
+msgstr "உள்ளூர் மையங்களுக்கு விரைவான நேரடி விநியோகம்."
+
+msgid "Rate"
+msgstr "கட்டண விகிதம்"
+
+msgid "Rate / 10 km"
+msgstr "கட்டணம் / 10 கிமீ"
+
+msgid "Rating"
+msgstr "மதிப்பீடு"
+
+msgid "Razorpay"
+msgstr "Razorpay"
+
+msgid "Recent incoming orders"
+msgstr "சமீபத்திய உள்வரும் ஆர்டர்கள்"
+
+msgid "Recent invoices"
+msgstr "சமீபத்திய ரசீதுகள்"
+
+msgid "Recent invoices issued"
+msgstr "சமீபத்தில் வழங்கிய ரசீதுகள்"
+
+msgid "Recent transactions"
+msgstr "சமீபத்திய பரிவர்த்தனைகள்"
+
+msgid "Recent vehicle bookings"
+msgstr "சமீபத்திய வாகன முன்பதிவுகள்"
+
+msgid "Refund"
+msgstr "திரும்பப்பெறல்"
+
+msgid "Refunded"
+msgstr "திருப்பியளிக்கப்பட்டது"
+
+msgid "Registration Needs Update"
+msgstr "பதிவில் திருத்தம் தேவை"
+
+msgid ""
+"Registration submitted! Your vendor account and business photo are waiting "
+"for Admin verification."
+msgstr ""
+"பதிவு சமர்ப்பிக்கப்பட்டது! உங்கள் விற்பனையாளர் கணக்கும் புகைப்படமும் "
+"நிர்வாகி ஒப்புதலுக்காகக் காத்திருக்கின்றன."
+
+msgid "Renter"
+msgstr "வாடகைதாரர்"
+
+msgid ""
+"Required for all vendor registrations. Admin will inspect this image before "
+"approving."
+msgstr ""
+"அனைத்து விற்பனையாளர் பதிவுகளுக்கும் கட்டாயம். ஒப்புதல் அளிக்கும் முன் "
+"நிர்வாகி இந்தப் படத்தைச் சரிபார்ப்பார்."
+
+msgid "Required for all vendors (e.g. Murugan Poultry Farm, Siva Cargo)."
+msgstr ""
+"அனைத்து விற்பனையாளர்களுக்கும் கட்டாயம் (எ.கா. முருகன் கோழிப் பண்ணை, சிவா "
+"கார்கோ)."
+
+msgid "Required for all vendors so buyers & admin can verify you."
+msgstr "வாங்குபவர்களும் நிர்வாகியும் சரிபார்க்க அனைவருக்கும் கட்டாயம்."
+
+msgid ""
+"Review vendor business details & uploaded photos (poultry farms, goat farms,"
+" fish tanks, vehicles) and approve or reject."
+msgstr ""
+"விற்பனையாளர் வணிக விவரங்களையும் புகைப்படங்களையும் (கோழி, ஆடு, மீன், வாகனம்) "
+"ஆய்வுசெய்து ஒப்புதல் அல்லது நிராகரிப்பு வழங்கவும்."
+
+msgid "Role"
+msgstr "பங்கு"
+
+msgid "Route"
+msgstr "வழித்தடம்"
+
+msgid "Route:"
+msgstr "வழித்தடம்:"
+
+msgid "Sandbox / Test"
+msgstr "சோதனை முறை (Sandbox)"
+
+msgid "Sandbox / Test Payment Mode"
+msgstr "சோதனைக் கட்டண முறை (Sandbox)"
+
+msgid "Sandbox Test"
+msgstr "சோதனை முறை"
+
+msgid "Save Profile"
+msgstr "சுயவிவரத்தைச் சேமி"
+
+msgid "Search farm / location"
+msgstr "பண்ணை / இடம் தேடு"
+
+msgid "Seller"
+msgstr "விற்பனையாளர்"
+
+msgid "Seller / Farmer Dashboard"
+msgstr "விற்பனையாளர் / விவசாயி முகப்பு"
+
+msgid "Seller / Provider"
+msgstr "விற்பனையாளர் / சேவை வழங்குநர்"
+
+msgid "Seller / Vendor"
+msgstr "விற்பனையாளர்"
+
+msgid "Seller / vendor / transporter issuing this invoice."
+msgstr "இந்த ரசீதை வழங்கும் விற்பனையாளர் / போக்குவரத்தாளர்."
+
+msgid ""
+"Sequential GST-ready invoices auto-generated for every paid transaction."
+msgstr ""
+"கட்டணம் செலுத்திய ஒவ்வொரு பரிவர்த்தனைக்கும் தானாக உருவாகும் GST ரசீதுகள்."
+
+msgid "Server-captured rate per 10 km."
+msgstr "10 கிமீ-க்கு சர்வர் பதிவு செய்த கட்டணம்."
+
+msgid "Server-computed fare (before GST)."
+msgstr "சர்வர் கணக்கிட்ட கட்டணம் (GST-க்கு முன்)."
+
+msgid "Shipped / In transit"
+msgstr "அனுப்பப்பட்டது / வழியில்"
+
+msgid "Shipping / Handling"
+msgstr "போக்குவரத்து / கையாளுதல்"
+
+msgid "Shipping / Transport"
+msgstr "போக்குவரத்து / விநியோகம்"
+
+msgid "Show All"
+msgstr "அனைத்தையும் காட்டு"
+
+msgid "Simulate Failure (Test Retry)"
+msgstr "தோல்வியைச் சோதி (மறுமுயற்சி)"
+
+msgid "Sort"
+msgstr "வரிசைப்படுத்து"
+
+msgid "Status:"
+msgstr "நிலை:"
+
+msgid "Submit Registration"
+msgstr "பதிவைச் சமர்ப்பி"
+
+msgid "Submitted Business Photo"
+msgstr "சமர்ப்பித்த வணிகப் புகைப்படம்"
+
+msgid "Subtotal"
+msgstr "உப மொத்தம்"
+
+msgid "Tax"
+msgstr "வரி"
+
+msgid "Tax %"
+msgstr "வரி %"
+
+msgid "Tax Amt"
+msgstr "வரித் தொகை"
+
+msgid "Terms & Conditions:"
+msgstr "விதிமுறைகள் & நிபந்தனைகள்:"
+
+msgid ""
+"Thank you for registering! Our Admin team is reviewing your business details"
+" and uploaded photo. Once approved, you will get full access to your "
+"dashboard and selling tools."
+msgstr ""
+"பதிவு செய்ததற்கு நன்றி! எங்கள் நிர்வாகக் குழு உங்கள் வணிக விவரங்களையும் "
+"புகைப்படத்தையும் ஆய்வு செய்கிறது. ஒப்புதல் கிடைத்ததும் முழு அணுகல் "
+"வழங்கப்படும்."
+
+msgid ""
+"This is a computer-generated invoice issued via Uzhavan Ulagam. Fresh "
+"agricultural produce is GST-exempt under applicable HSN rules. For billing "
+"support contact"
+msgstr ""
+"இது உழவன் உலகம் மூலம் கணினியால் உருவாக்கப்பட்ட ரசீது ஆகும். புதிய வேளாண் "
+"விளைபொருட்களுக்கு HSN விதிகளின்படி GST விலக்கு உண்டு. உதவிக்குத் "
+"தொடர்புகொள்ளவும்:"
+
+msgid "This vehicle is currently unavailable for booking."
+msgstr "இந்த வாகனம் தற்போது முன்பதிவிற்குக் கிடைக்கவில்லை."
+
+msgid "To Date"
+msgstr "முடிவுத் தேதி"
+
+msgid "Toggle Status"
+msgstr "நிலையை மாற்று"
+
+msgid "Total"
+msgstr "மொத்தம்"
+
+msgid "Total Paid"
+msgstr "மொத்தம் செலுத்தியது"
+
+msgid "Total Payable (Server Verified)"
+msgstr "செலுத்த வேண்டிய மொத்தம் (சர்வர் சரிபார்ப்பு)"
+
+msgid "Total Refunded"
+msgstr "மொத்தம் திரும்பப் பெற்றது"
+
+msgid "Total revenue"
+msgstr "மொத்த வருவாய்"
+
+msgid "Total sales orders"
+msgstr "மொத்த விற்பனை ஆர்டர்கள்"
+
+msgid "Total spent"
+msgstr "மொத்த செலவு"
+
+msgid "Tractors, Trailers & Harvesters"
+msgstr "டிராக்டர்கள், டிரெய்லர்கள் & அறுவடை இயந்திரங்கள்"
+
+msgid "Trailer"
+msgstr "டிரெய்லர்"
+
+msgid "Transaction Ref:"
+msgstr "பரிவர்த்தனை எண்:"
+
+msgid "Transaction record not found."
+msgstr "பரிவர்த்தனைப் பதிவு கிடைக்கவில்லை."
+
+msgid "Transport Directory & Vehicles"
+msgstr "போக்குவரத்து விவரம் & வாகனங்கள்"
+
+msgid "Transport Service"
+msgstr "போக்குவரத்துச் சேவை"
+
+msgid "Transport Service Invoice"
+msgstr "போக்குவரத்துச் சேவை ரசீது"
+
+msgid "Transport Vehicle Booking"
+msgstr "போக்குவரத்து வாகன முன்பதிவு"
+
+msgid "Transport Vehicles & Owners Directory"
+msgstr "போக்குவரத்து வாகனங்கள் & உரிமையாளர்கள் பட்டியல்"
+
+msgid "Transporter / Vehicle Owner"
+msgstr "போக்குவரத்தாளர் / வாகன உரிமையாளர்"
+
+msgid "Transporter / Vehicle Owner Dashboard"
+msgstr "போக்குவரத்தாளர் / வாகன உரிமையாளர் முகப்பு"
+
+msgid "Type"
+msgstr "வகை"
+
+msgid "UPI"
+msgstr "UPI"
+
+msgid "Unit"
+msgstr "அலகு"
+
+msgid "Unit Price"
+msgstr "அலகு விலை"
+
+msgid "Unpaid"
+msgstr "செலுத்தப்படாதது"
+
+msgid "Unsupported transaction type."
+msgstr "ஆதரிக்கப்படாத பரிவர்த்தனை வகை."
+
+msgid "Update Profile / Photo"
+msgstr "சுயவிவரம் / புகைப்படத்தைப் புதுப்பி"
+
+msgid "Update business photo (optional)"
+msgstr "வணிகப் புகைப்படத்தைப் புதுப்பி (விருப்பம்)"
+
+msgid "Upload real photo of your product (optional)"
+msgstr "உங்கள் பொருளின் உண்மைப் புகைப்படத்தைப் பதிவேற்று (விருப்பம்)"
+
+msgid "User"
+msgstr "பயனர்"
+
+msgid "Vegetable Order"
+msgstr "காய்கறி ஆர்டர்"
+
+msgid "Vegetable Sale"
+msgstr "காய்கறி விற்பனை"
+
+msgid "Vegetable Sale Invoice"
+msgstr "காய்கறி விற்பனை ரசீது"
+
+msgid "Vegetables & Fruits"
+msgstr "காய்கறிகள் & பழங்கள்"
+
+msgid "Vegetables & Fruits Market"
+msgstr "காய்கறிகள் & பழங்கள் சந்தை"
+
+msgid "Vehicle & Route Details"
+msgstr "வாகனம் & வழித்தட விவரங்கள்"
+
+msgid "Vehicle Booking"
+msgstr "வாகன முன்பதிவு"
+
+msgid "Vehicle Bookings"
+msgstr "வாகன முன்பதிவுகள்"
+
+msgid "Vehicle Owners Directory"
+msgstr "வாகன உரிமையாளர்கள் பட்டியல்"
+
+msgid "Vehicle Type"
+msgstr "வாகன வகை"
+
+msgid ""
+"Vehicle booking %(ref)s created! Complete payment to confirm and generate "
+"your invoice."
+msgstr ""
+"வாகன முன்பதிவு %(ref)s உருவாக்கப்பட்டது! உறுதிசெய்து ரசீது பெற கட்டணத்தை "
+"முடிக்கவும்."
+
+msgid "Vehicle bookings"
+msgstr "வாகன முன்பதிவுகள்"
+
+msgid "Vehicle:"
+msgstr "வாகனம்:"
+
+msgid "Vehicles (available / total)"
+msgstr "வாகனங்கள் (கிடைப்பவை / மொத்தம்)"
+
+msgid "Vendor Approvals"
+msgstr "விற்பனையாளர் ஒப்புதல்கள்"
+
+msgid "Vendor Verification Approvals"
+msgstr "விற்பனையாளர் சரிபார்ப்பு ஒப்புதல்கள்"
+
+msgid "Vendor Verification Queue"
+msgstr "விற்பனையாளர் சரிபார்ப்பு வரிசை"
+
+msgid "Vendor Verification Required:"
+msgstr "விற்பனையாளர் சரிபார்ப்பு தேவை:"
+
+msgid "Verification"
+msgstr "சரிபார்ப்பு"
+
+msgid "Verification Status"
+msgstr "சரிபார்ப்பு நிலை"
+
+msgid "Verified Owner"
+msgstr "சரிபார்க்கப்பட்ட உரிமையாளர்"
+
+msgid ""
+"Verified transactions across market orders, manure, and transport bookings."
+msgstr ""
+"சந்தை ஆர்டர்கள், உரம் மற்றும் போக்குவரத்து முன்பதிவுகளின் சரிபார்க்கப்பட்ட "
+"பரிவர்த்தனைகள்."
+
+msgid "View & Buy"
+msgstr "பார்த்து வாங்கு"
+
+msgid "View Invoice"
+msgstr "ரசீதைப் பார்"
+
+msgid "View Invoices"
+msgstr "ரசீதுகளைப் பார்"
+
+msgid "Village or business location"
+msgstr "கிராமம் அல்லது வணிக இடம்"
+
+msgid "Void"
+msgstr "ரத்து செய்யப்பட்டது"
+
+msgid "Wallet"
+msgstr "வாலட்"
+
+msgid "Wastage Feed"
+msgstr "கழிவுத் தீவனம்"
+
+msgid "Wastage Feed Invoice"
+msgstr "கழிவுத் தீவன ரசீது"
+
+msgid "Wastage Feed Request"
+msgstr "கழிவுத் தீவனக் கோரிக்கை"
+
+msgid "Webhook Event"
+msgstr "வெப்ஹுக் நிகழ்வு"
+
+msgid "Webhook Events"
+msgstr "வெப்ஹுக் நிகழ்வுகள்"
+
+msgid "You cannot book your own vehicle."
+msgstr "உங்கள் சொந்த வாகனத்தை நீங்களே முன்பதிவு செய்ய முடியாது."
+
+msgid "You do not have permission to download this invoice."
+msgstr "இந்த ரசீதைப் பதிவிறக்க உங்களுக்கு அனுமதி இல்லை."
+
+msgid "You do not have permission to pay for this transaction."
+msgstr "இந்தப் பரிவர்த்தனைக்குக் கட்டணம் செலுத்த உங்களுக்கு அனுமதி இல்லை."
+
+msgid "You do not have permission to verify this payment."
+msgstr "இந்தக் கட்டணத்தைச் சரிபார்க்க உங்களுக்கு அனுமதி இல்லை."
+
+msgid "You do not have permission to view this invoice."
+msgstr "இந்த ரசீதைப் பார்க்க உங்களுக்கு அனுமதி இல்லை."
+
+msgid "Your price per unit (₹)"
+msgstr "ஒரு அலகிற்கு உங்கள் விலை (₹)"
+
+msgid "available"
+msgstr "கிடைக்கிறது"
+
+msgid "head / animal"
+msgstr "தலை / விலங்கு"
+
+msgid "piece"
+msgstr "எண்ணிக்கை"
+
+msgid "tray (30 eggs)"
+msgstr "அட்டை (30 முட்டை)"
+
+msgid "Tax %%"
+msgstr "வரி %%"
+
+msgid ""
+"Final fare and 5%% GST will be securely calculated server-side on the next "
+"checkout step."
+msgstr ""
+"இறுதிக் கட்டணமும் 5%% GST வரியும் அடுத்த கட்டணப் பக்கத்தில் பாதுகாப்பாகக் "
+"கணக்கிடப்படும்."
+
+msgid ""
+"100%% animal manures & compost only — poultry wastage, goat manure, cattle "
+"manure, duck manure, and vermicompost. (Meat, eggs & live animals are listed"
+" on the Meat & Animals page.)"
+msgstr ""
+"100%% விலங்கு எரு மற்றும் இயற்கை உரம் மட்டுமே — கோழி எரு, ஆட்டு எரு, மாட்டு "
+"எரு, வாத்து எரு மற்றும் மண்புழு உரம். (இறைச்சி, முட்டை மற்றும் உயிர் "
+"விலங்குகள் 'இறைச்சி & விலங்குகள்' பக்கத்தில் உள்ளன.)"
+
+msgid "Live 5s sync"
+msgstr "நேரடி 5 வினாடி ஒத்திசைவு"
+
+msgid "Voice reply"
+msgstr "குரல் பதில்"
+
+msgid "B2B TAX INVOICE"
+msgstr "B2B வரி ரசீது"
+
+msgid "INVOICE (B2C)"
+msgstr "ரசீது (B2C)"
+
+msgid "min"
+msgstr "குறைந்தபட்சம்"
+
+msgid "e.g. Tractor / Mini Truck / Tipper"
+msgstr "எ.கா. டிராக்டர் / மினி லாரி / டிப்பர்"
+
+msgid "e.g. Tractor / Mini Truck"
+msgstr "எ.கா. டிராக்டர் / மினி லாரி"
+
+msgid "e.g. Lakshmi Poultry Farm"
+msgstr "எ.கா. லட்சுமி கோழிப் பண்ணை"
+
+msgid "Optional GSTIN for B2B invoices"
+msgstr "B2B ரசீதுகளுக்கு விருப்ப GSTIN எண்"
+
+msgid "Select or type village"
+msgstr "கிராமத்தைத் தேர்ந்தெடு அல்லது தட்டச்சு செய்"
+
+msgid "Village / Farm pickup point"
+msgstr "கிராமம் / பண்ணை ஏற்றுமிடம்"
+
+msgid "Market / Delivery point"
+msgstr "சந்தை / இறக்குமிடம்"
+
+msgid "e.g. Fresh tomatoes, manure bags"
+msgstr "எ.கா. புதிய தக்காளி, உர மூட்டைகள்"
+
+msgid "Use letters, digits, or @ . + - _ only (up to 150 characters)."
+msgstr "எழுத்துகள், எண்கள் அல்லது @ . + - _ மட்டுமே (150 எழுத்துகளுக்குள்)."
+
+msgid "Use at least 8 characters and avoid common or numeric-only passwords."
+msgstr "குறைந்தது 8 எழுத்துகள் கொண்ட பாதுகாப்பான கடவுச்சொல்லை உள்ளிடவும்."
+
+msgid "Confirm password"
+msgstr "கடவுச்சொல்லை உறுதிசெய்"
+
+msgid "Enter the same password again to confirm."
+msgstr "உறுதிசெய்ய அதே கடவுச்சொல்லை மீண்டும் உள்ளிடவும்."
+
+msgid "Irrigation"
+msgstr "நீர்ப்பாசனம்"
+
+msgid "Irrigation & Farm Land"
+msgstr "நீர்ப்பாசனம் & விவசாய நிலம்"
+
+msgid "Only logged-in Farmers can access the Irrigation section."
+msgstr ""
+"உள்நுழைந்த விவசாயிகள் மட்டுமே நீர்ப்பாசனப் பகுதியைப் பார்க்க முடியும்."
+
+msgid ""
+"Private farmer workspace — track your land area, water motors, live ON/OFF "
+"status, and active crop cultivations."
+msgstr ""
+"விவசாயிக்கான தனிப்பட்ட பகுதி — உங்கள் நில அளவு, நீர் மோட்டார்கள், நேரடி "
+"ON/OFF நிலை மற்றும் சாகுபடிப் பயிர்களைக் கண்காணிக்கவும்."
+
+msgid "Private — Farmer Only"
+msgstr "தனிப்பட்டது — விவசாயி மட்டும்"
+
+msgid "Water Motors"
+msgstr "நீர் மோட்டார்கள்"
+
+msgid "Drip Irrigation"
+msgstr "சொட்டு நீர்ப்பாசனம்"
+
+msgid "Solar Pump"
+msgstr "சூரிய சக்தி பம்ப்"
+
+msgid "Borewell & Centrifugal Motors"
+msgstr "ஆழ்துளை & மையவிலக்கு மோட்டார்கள்"
+
+msgid ""
+"Monitor how many motors are installed on your land and toggle ON/OFF status "
+"anytime."
+msgstr ""
+"உங்கள் நிலத்தில் உள்ள மோட்டார்களின் எண்ணிக்கையையும் நேரடி ON/OFF நிலையையும் "
+"எப்போதும் கண்காணிக்கலாம்."
+
+msgid "Drip & Sprinkler Cultivations"
+msgstr "சொட்டு & தெளிப்பு நீர்ப்பாசன சாகுபடி"
+
+msgid "Save water and track every growing crop plot across your farm."
+msgstr "நீரைச் சேமித்து உங்கள் பண்ணையின் ஒவ்வொரு பயிரையும் கண்காணிக்கவும்."
+
+msgid "Solar-Powered Farm Pumps"
+msgstr "சூரிய சக்தி விவசாய பம்புகள்"
+
+msgid ""
+"Clean daytime irrigation supporting vegetables, paddy, sugarcane, and banana"
+" plots."
+msgstr ""
+"காய்கறி, நெல், கரும்பு மற்றும் வாழைப் பயிர்களுக்கான சுத்தமான பகல்நேர "
+"நீர்ப்பாசனம்."
+
+msgid "Total Land Area"
+msgstr "மொத்த நிலப் பரப்பு"
+
+msgid "acres"
+msgstr "ஏக்கர்"
+
+msgid "Total Motors"
+msgstr "மொத்த மோட்டார்கள்"
+
+msgid "Motors Running Now"
+msgstr "இப்போது இயங்கும் மோட்டார்கள்"
+
+msgid "Active Cultivations"
+msgstr "தற்போதைய சாகுபடிகள்"
+
+msgid "Irrigation Motors"
+msgstr "நீர்ப்பாசன மோட்டார்கள்"
+
+msgid "Add Motor"
+msgstr "மோட்டார் சேர்"
+
+msgid "Add Land"
+msgstr "நிலம் சேர்"
+
+msgid "Add Cultivation"
+msgstr "சாகுபடி சேர்"
+
+msgid "Running (ON)"
+msgstr "இயங்குகிறது (ON)"
+
+msgid "Stopped (OFF)"
+msgstr "நிறுத்தப்பட்டது (OFF)"
+
+msgid "Running"
+msgstr "இயங்குகிறது"
+
+msgid "Stopped"
+msgstr "நிறுத்தப்பட்டது"
+
+msgid "Motor photo"
+msgstr "மோட்டார் புகைப்படம்"
+
+msgid "Started"
+msgstr "தொடங்கிய நேரம்"
+
+msgid "Last stopped"
+msgstr "கடைசியாக நிறுத்தியது"
+
+msgid "Turn ON"
+msgstr "இயக்கு (ON)"
+
+msgid "Turn OFF"
+msgstr "நிறுத்து (OFF)"
+
+msgid "Remove this motor?"
+msgstr "இந்த மோட்டாரை நீக்கவா?"
+
+msgid "No motors added yet. Click '+ Add Motor' to register your pump motors."
+msgstr ""
+"இன்னும் மோட்டார்கள் சேர்க்கப்படவில்லை. '+ மோட்டார் சேர்' என்பதைக் கிளிக் "
+"செய்து பதிவு செய்யுங்கள்."
+
+msgid "My Farm Land"
+msgstr "எனது விவசாய நிலம்"
+
+msgid "Land / Plot"
+msgstr "நிலம் / பகுதி"
+
+msgid "Area (acres)"
+msgstr "பரப்பு (ஏக்கர்)"
+
+msgid "Water Source"
+msgstr "நீர் ஆதாரம்"
+
+msgid "Soil Type"
+msgstr "மண் வகை"
+
+msgid "Motors"
+msgstr "மோட்டார்கள்"
+
+msgid "Remove this land plot?"
+msgstr "இந்த நிலப் பகுதியை நீக்கவா?"
+
+msgid ""
+"No land plots added yet. Add your first plot to track motors and "
+"cultivations."
+msgstr ""
+"இன்னும் நிலப் பகுதிகள் சேர்க்கப்படவில்லை. மோட்டார் மற்றும் சாகுபடியைக் "
+"கண்காணிக்க முதல் நிலத்தைச் சேர்க்கவும்."
+
+msgid "Cultivations on My Land"
+msgstr "எனது நிலத்தில் உள்ள சாகுபடிகள்"
+
+msgid "Crop"
+msgstr "பயிர்"
+
+msgid "Land Plot"
+msgstr "நிலப் பகுதி"
+
+msgid "Irrigation Method"
+msgstr "நீர்ப்பாசன முறை"
+
+msgid "Planted Date"
+msgstr "நடவு தேதி"
+
+msgid "Remove this cultivation?"
+msgstr "இந்தச் சாகுபடியை நீக்கவா?"
+
+msgid ""
+"No cultivations added yet. Record the crops currently growing on your land."
+msgstr ""
+"இன்னும் சாகுபடிகள் சேர்க்கப்படவில்லை. உங்கள் நிலத்தில் உள்ள பயிர்களைப் பதிவு"
+" செய்யவும்."
+
+msgid "Add Farm Land"
+msgstr "விவசாய நிலம் சேர்"
+
+msgid "Record your plot size, village, water source, and soil type."
+msgstr ""
+"உங்கள் நில அளவு, கிராமம், நீர் ஆதாரம் மற்றும் மண் வகையைப் பதிவு செய்யவும்."
+
+msgid "Save Land Plot"
+msgstr "நிலத்தைப் பதிவு செய்"
+
+msgid ""
+"Register your irrigation water pump/motor and optionally upload its photo."
+msgstr ""
+"உங்கள் நீர் மோட்டாரைப் பதிவு செய்து, விருப்பப்பட்டால் புகைப்படத்தைப் "
+"பதிவேற்றவும்."
+
+msgid "Save Motor"
+msgstr "மோட்டாரைச் சேமி"
+
+msgid ""
+"Track what crops are growing on your land and which irrigation method is "
+"used."
+msgstr ""
+"உங்கள் நிலத்தில் விளையும் பயிர்களையும் நீர்ப்பாசன முறையையும் கண்காணிக்கவும்."
+
+msgid "Save Cultivation"
+msgstr "சாகுபடியைச் சேமி"
+
+msgid "Borewell"
+msgstr "ஆழ்துளைக் கிணறு"
+
+msgid "Open Well"
+msgstr "திறந்த கிணறு"
+
+msgid "Canal"
+msgstr "கால்வாய்"
+
+msgid "River"
+msgstr "ஆறு"
+
+msgid "Farm Pond"
+msgstr "பண்ணைக் குட்டை"
+
+msgid "Submersible Motor"
+msgstr "நீர்மூழ்கி மோட்டார்"
+
+msgid "Centrifugal Pump"
+msgstr "மையவிலக்கு பம்ப்"
+
+msgid "Monoblock Pump"
+msgstr "மோனோபிளாக் பம்ப்"
+
+msgid "Diesel Pump"
+msgstr "டீசல் பம்ப்"
+
+msgid "Sprinkler"
+msgstr "தெளிப்பு நீர்ப்பாசனம்"
+
+msgid "Flood / Furrow"
+msgstr "வாய்க்கால் பாசனம்"
+
+msgid "Canal Flow"
+msgstr "கால்வாய் நீர்"
+
+msgid "Manual Watering"
+msgstr "கைமுறை நீர்ப்பாசனம்"
+
+msgid "Growing"
+msgstr "வளர்கிறது"
+
+msgid "Flowering"
+msgstr "பூக்கும் பருவம்"
+
+msgid "Ready to Harvest"
+msgstr "அறுவடைக்குத் தயார்"
+
+msgid "Harvested"
+msgstr "அறுவடை முடிந்தது"
+
+msgid "Farm Land"
+msgstr "விவசாய நிலம்"
+
+msgid "Farm Lands"
+msgstr "விவசாய நிலங்கள்"
+
+msgid "Irrigation Motor"
+msgstr "நீர்ப்பாசன மோட்டார்"
+
+msgid "Crop Cultivation"
+msgstr "பயிர் சாகுபடி"
+
+msgid "Crop Cultivations"
+msgstr "பயிர் சாகுபடிகள்"
+
+msgid "Land / plot name"
+msgstr "நிலம் / பகுதி பெயர்"
+
+msgid "Land area (acres)"
+msgstr "நில அளவு (ஏக்கர்)"
+
+msgid "Village or area (select or type)"
+msgstr "கிராமம் / பகுதி (தேர்ந்தெடு அல்லது தட்டச்சு)"
+
+msgid "Soil type (select or type)"
+msgstr "மண் வகை (தேர்ந்தெடு அல்லது தட்டச்சு)"
+
+msgid "Water source"
+msgstr "நீர் ஆதாரம்"
+
+msgid "e.g. North Borewell Plot"
+msgstr "எ.கா. வடக்கு ஆழ்துளை நிலம்"
+
+msgid "e.g. Red Loam / Black Soil"
+msgstr "எ.கா. செம்மண் / கரிசல் மண்"
+
+msgid "Upload real photo of your motor (optional)"
+msgstr "உங்கள் மோட்டாரின் உண்மைப் புகைப்படம் (விருப்பம்)"
+
+msgid ""
+"If skipped, our realistic pump motor photo will be shown automatically."
+msgstr "பதிவேற்றாவிட்டால், எங்கள் பம்ப் மோட்டார் படம் தானாகக் காட்டப்படும்."
+
+msgid "Land plot"
+msgstr "நிலப் பகுதி"
+
+msgid "Motor name / number"
+msgstr "மோட்டார் பெயர் / எண்"
+
+msgid "Motor type"
+msgstr "மோட்டார் வகை"
+
+msgid "Power rating (HP)"
+msgstr "திறன் (HP)"
+
+msgid "Currently running ON"
+msgstr "தற்போது இயங்குகிறது (ON)"
+
+msgid "e.g. Borewell Pump #1"
+msgstr "எ.கா. ஆழ்துளை பம்ப் #1"
+
+msgid "Crop / cultivation (select or type)"
+msgstr "பயிர் / சாகுபடி (தேர்ந்தெடு அல்லது தட்டச்சு)"
+
+msgid "Cultivated area (acres)"
+msgstr "சாகுபடிப் பரப்பு (ஏக்கர்)"
+
+msgid "Irrigation method"
+msgstr "நீர்ப்பாசன முறை"
+
+msgid "Planted date"
+msgstr "நடவு தேதி"
+
+msgid "Expected harvest date"
+msgstr "எதிர்பார்க்கப்படும் அறுவடை தேதி"
+
+msgid "Crop status"
+msgstr "பயிர் நிலை"
+
+msgid "Select or type e.g. Tomato / Paddy / Sugarcane"
+msgstr "தேர்ந்தெடு அல்லது தட்டச்சு (எ.கா. தக்காளி / நெல் / கரும்பு)"
+
+msgid "Farm land plot '%(name)s' added!"
+msgstr "'%(name)s' விவசாய நிலம் சேர்க்கப்பட்டது!"
+
+msgid "Removed land plot '%(name)s'."
+msgstr "'%(name)s' நிலப் பகுதி நீக்கப்பட்டது."
+
+msgid "Please add your farm land plot first before adding a motor."
+msgstr "மோட்டார் சேர்க்கும் முன் முதலில் உங்கள் விவசாய நிலத்தைச் சேர்க்கவும்."
+
+msgid "Motor '%(name)s' added!"
+msgstr "'%(name)s' மோட்டார் சேர்க்கப்பட்டது!"
+
+msgid "%(name)s is now RUNNING (ON)."
+msgstr "%(name)s இப்போது இயங்குகிறது (ON)."
+
+msgid "%(name)s is now STOPPED (OFF)."
+msgstr "%(name)s இப்போது நிறுத்தப்பட்டுள்ளது (OFF)."
+
+msgid "Removed motor '%(name)s'."
+msgstr "'%(name)s' மோட்டார் நீக்கப்பட்டது."
+
+msgid "Please add your farm land plot first before adding a cultivation."
+msgstr "சாகுபடி சேர்க்கும் முன் முதலில் உங்கள் விவசாய நிலத்தைச் சேர்க்கவும்."
+
+msgid "Cultivation '%(crop)s' added!"
+msgstr "'%(crop)s' சாகுபடி சேர்க்கப்பட்டது!"
+
+msgid "%(crop)s updated to %(status)s."
+msgstr "%(crop)s நிலை %(status)s என மாற்றப்பட்டது."
+
+msgid "Removed cultivation '%(crop)s'."
+msgstr "'%(crop)s' சாகுபடி நீக்கப்பட்டது."
+
+msgid "From Soil to Home, Zero Waste"
+msgstr "மண்ணிலிருந்து வீடு வரை, பூஜ்ஜியக் கழிவு"
+
+msgid "Smart live analyst • Tamil · English · Tanglish"
+msgstr "ஸ்மார்ட் நேரடி உதவியாளர் • தமிழ் · ஆங்கிலம் · தங்கிலீஷ்"
+
+msgid "Clear chat"
+msgstr "அரட்டையை அழி"
+
+msgid "Clear"
+msgstr "அழி"
+
+msgid "Ready to listen or chat"
+msgstr "கேட்க அல்லது பேசத் தயார்"
+
+msgid "Vanakkam! How can I help?"
+msgstr "வணக்கம்! நான் எப்படி உதவலாம்?"
+
+msgid ""
+"Ask about vegetable prices by village, best deals, meat & eggs, manure, "
+"Green Wastage, transport 10 km rates, orders, invoices, or (for Farmers) "
+"your motors."
+msgstr ""
+"கிராம வாரியான காய்கறி விலை, குறைந்த விலை, இறைச்சி/முட்டை, உரம், பசுமைக் "
+"கழிவு, போக்குவரத்து வாடகை, ஆர்டர்கள், ரசீதுகள் அல்லது விவசாயி மோட்டார் "
+"நிலையை கேளுங்கள்."
+
+msgid "My Motors"
+msgstr "என் மோட்டார்கள்"
+
+msgid "Speak"
+msgstr "பேசு"
+
+msgid "Ask in Tamil, English, or Tanglish..."
+msgstr "தமிழ், ஆங்கிலம் அல்லது தங்கிலீஷில் கேளுங்கள்..."
+
+msgid "Send"
+msgstr "அனுப்பு"
+
+msgid "Ask easily by voice or text"
+msgstr "குரல் அல்லது எழுத்து மூலம் எளிதாகக் கேளுங்கள்"
+
+msgid "Vanakkam! Ask me anything."
+msgstr "வணக்கம்! எது வேண்டுமானாலும் கேளுங்கள்."
+
+msgid "Tap a button below, press the mic, or type your question."
+msgstr ""
+"கீழே உள்ள பொத்தானைத் தட்டவும், மைக் அழுத்தவும் அல்லது தட்டச்சு செய்யவும்."
+
+msgid "Ready"
+msgstr "தயார்"
+
+msgid "Live Farm Weather & Irrigation Advice"
+msgstr "நேரடி பண்ணை வானிலை & நீர்ப்பாசன அறிவுரை"
+
+msgid "Temp"
+msgstr "வெப்பநிலை"
+
+msgid "Humidity"
+msgstr "ஈரப்பதம்"
+
+msgid "Rain Chance"
+msgstr "மழை வாய்ப்பு"
+
+msgid "Wind"
+msgstr "காற்று"
+
+msgid ""
+"Live weather is temporarily unavailable offline. Check local forecast before"
+" turning motors ON."
+msgstr ""
+"ஆஃப்லைன் நிலையில் நேரடி வானிலை கிடைக்கவில்லை. மோட்டார் இயக்கும் முன் உள்ளூர்"
+" வானிலையைச் சரிபார்க்கவும்."
+
+msgid ""
+"Rain expected today — you can keep motors OFF to save water and electricity."
+msgstr ""
+"இன்று மழை வாய்ப்பு உள்ளது — நீர் மற்றும் மின்சாரத்தைச் சேமிக்க மோட்டாரை "
+"நிறுத்தி வைக்கலாம்."
+
+msgid ""
+"Hot weather today — early morning or evening drip irrigation is recommended."
+msgstr "இன்று வெயில் அதிகம் — காலை அல்லது மாலை சொட்டு நீர்ப்பாசனம் சிறந்தது."
+
+msgid "Clear weather — good conditions for scheduled irrigation."
+msgstr "தெளிவான வானிலை — வழக்கமான நீர்ப்பாசனத்திற்கு ஏற்ற நிலை."
+
+msgid "Price Board"
+msgstr "விலை நிலவரம்"
+
+msgid "Daily Market Price Board"
+msgstr "தினசரி சந்தை விலை நிலவரம்"
+
+msgid ""
+"Live Min, Average, and Max prices calculated directly from active farmer "
+"listings. Each farmer sets their own price."
+msgstr ""
+"செயலில் உள்ள விவசாயிப் பதிவுகளிலிருந்து குறைந்த, சராசரி மற்றும் அதிகபட்ச "
+"விலைகள் கணக்கிடப்படுகின்றன. விலையை விவசாயியே நிர்ணயிக்கிறார்."
+
+msgid "Browse Vegetables"
+msgstr "காய்கறிகளைப் பார்"
+
+msgid "Average vs Max Price Chart (₹/kg)"
+msgstr "சராசரி மற்றும் அதிகபட்ச விலை வரைபடம் (₹/கிலோ)"
+
+msgid "Average"
+msgstr "சராசரி"
+
+msgid "Max"
+msgstr "அதிகம்"
+
+msgid "Min"
+msgstr "குறைவு"
+
+msgid "Avg"
+msgstr "சராசரி"
+
+msgid "listings"
+msgstr "பதிவுகள்"
+
+msgid "No active vegetable listings available for price comparison right now."
+msgstr "விலை ஒப்பீட்டிற்குத் தற்போது காய்கறிப் பதிவுகள் இல்லை."
+
+msgid "Review"
+msgstr "மதிப்புரை"
+
+msgid "Reviews"
+msgstr "மதிப்புரைகள்"
+
+msgid "Verified Buyer Review"
+msgstr "சரிபார்க்கப்பட்ட வாங்குபவர் மதிப்புரை"
+
+msgid "Rate this Farmer & Order"
+msgstr "விவசாயி & ஆர்டரை மதிப்பிடவும்"
+
+msgid "Your verified rating updates the seller's live profile score."
+msgstr "உங்கள் மதிப்பீடு விற்பனையாளரின் நேரடி மதிப்பெண்ணைப் புதுப்பிக்கும்."
+
+msgid "Rating (1 to 5 stars)"
+msgstr "மதிப்பீடு (1 முதல் 5 நட்சத்திரங்கள்)"
+
+msgid "Excellent"
+msgstr "மிகச் சிறப்பு"
+
+msgid "Good"
+msgstr "நன்று"
+
+msgid "Below Average"
+msgstr "குறைவு"
+
+msgid "Poor"
+msgstr "மோசம்"
+
+msgid "Short review (optional)"
+msgstr "குறுகிய கருத்து (விருப்பம்)"
+
+msgid "e.g. Fresh quality and on-time delivery"
+msgstr "எ.கா. புதிய தரம் மற்றும் சரியான நேர விநியோகம்"
+
+msgid "Submit Review"
+msgstr "மதிப்புரை சமர்ப்பி"
+
+msgid "Only the buyer of this order can leave a review."
+msgstr "இந்த ஆர்டரின் வாங்குபவர் மட்டுமே மதிப்புரை எழுத முடியும்."
+
+msgid "You can review an order only after it is delivered."
+msgstr "ஆர்டர் விநியோகிக்கப்பட்ட பிறகே மதிப்புரை எழுத முடியும்."
+
+msgid "You have already reviewed this order."
+msgstr "இந்த ஆர்டருக்கு நீங்கள் ஏற்கனவே மதிப்புரை வழங்கிவிட்டீர்கள்."
+
+msgid "Please select a rating between 1 and 5 stars."
+msgstr "தயவுசெய்து 1 முதல் 5 நட்சத்திரங்களுக்குள் தேர்ந்தெடுக்கவும்."
+
+msgid "Thank you! Your %(stars)s-star review has been saved."
+msgstr "நன்றி! உங்கள் %(stars)s நட்சத்திர மதிப்புரை சேமிக்கப்பட்டது."
+
+msgid "Export CSV"
+msgstr "CSV பதிவிறக்கு"
+
+msgid "You do not have permission to download this report."
+msgstr "இந்த அறிக்கையைப் பதிவிறக்க உங்களுக்கு அனுமதி இல்லை."
+
+msgid "Chicken (Poultry)"
+msgstr "கோழிப் பண்ணை"
+
+msgid "Cow (Cattle)"
+msgstr "மாட்டுப் பண்ணை"
+
+msgid "Chicken (Poultry) Farm"
+msgstr "கோழிப் பண்ணை"
+
+msgid "Cow (Cattle) Farm"
+msgstr "மாட்டுப் பண்ணை"
+
+msgid "Cow / Cattle Manure"
+msgstr "மாட்டு எரு"
+
+msgid "Animal / Chicken / Goat / Fish / Cow Farm Owner"
+msgstr "விலங்கு / கோழி / ஆடு / மீன் / மாட்டுப் பண்ணை உரிமையாளர்"
+
+msgid "Farm type (Chicken / Goat / Fish / Cow / Duck)"
+msgstr "பண்ணை வகை (கோழி / ஆடு / மீன் / மாடு / வாத்து)"
+
+msgid "-- Select Farm Type --"
+msgstr "-- பண்ணை வகையைத் தேர்ந்தெடுக்கவும் --"
+
+msgid "You will only see details, dashboard, and products for your selected farm type."
+msgstr "நீங்கள் தேர்ந்தெடுத்த பண்ணை வகைக்கான விவரங்கள், டாஷ்போர்டு மற்றும் பொருட்கள் மட்டுமே காண்பிக்கப்படும்."
+
+msgid "Please select your farm type (Chicken, Goat, Fish, Cow, or Duck)."
+msgstr "தயவுசெய்து உங்கள் பண்ணை வகையைத் (கோழி, ஆடு, மீன், மாடு, அல்லது வாத்து) தேர்ந்தெடுக்கவும்."
+
+msgid "Select or type e.g. %(examples)s"
+msgstr "தேர்ந்தெடுக்கவும் அல்லது தட்டச்சு செய்யவும் எ.கா. %(examples)s"
+
+msgid "Please select or type a product type."
+msgstr "தயவுசெய்து ஒரு பொருள் வகையைத் தேர்ந்தெடுக்கவும் அல்லது தட்டச்சு செய்யவும்."
+
+msgid "This product does not belong to your registered farm type. Please list only your own farm's products."
+msgstr "இந்தப் பொருள் நீங்கள் பதிவு செய்த பண்ணை வகைக்கு உரியதல்ல. உங்கள் பண்ணையின் பொருட்களை மட்டுமே பட்டியலிடவும்."
+
+msgid "Allowed products for your farm"
+msgstr "உங்கள் பண்ணைக்கு அனுமதிக்கப்பட்ட பொருட்கள்"
+
+msgid "List your farm's own products and organic manure."
+msgstr "உங்கள் பண்ணையின் சொந்தப் பொருட்கள் மற்றும் இயற்கை உரத்தை மட்டும் பட்டியலிடவும்."
+
+msgid "Showing products only for your registered farm type"
+msgstr "நீங்கள் பதிவு செய்த பண்ணை வகைக்கான பொருட்கள் மட்டுமே காண்பிக்கப்படுகின்றன"
+
+msgid "Showing manure products only for your registered farm type"
+msgstr "நீங்கள் பதிவு செய்த பண்ணை வகைக்கான உரப் பொருட்கள் மட்டுமே காண்பிக்கப்படுகின்றன"
+
+msgid "Manure Market"
+msgstr "உரச் சந்தை"
+
+msgid "Chicken Farm"
+msgstr "கோழிப் பண்ணை"
+
+msgid "Cow Farm"
+msgstr "மாட்டுப் பண்ணை"
+
+msgid "Products"
+msgstr "பொருட்கள்"
+
+msgid "Chicken / Goat / Fish / Cow / Duck Farm Owner"
+msgstr "கோழி / ஆடு / மீன் / மாடு / வாத்துப் பண்ணை உரிமையாளர்"
+
+msgid "Duck Eggs"
+msgstr "வாத்து முட்டை"
+
+msgid "Live Duck"
+msgstr "உயிர் வாத்து"
+
+msgid "Duck Meat"
+msgstr "வாத்து இறைச்சி"
+
+msgid "Farm Operations Management"
+msgstr "பண்ணை செயல்பாட்டு மேலாண்மை"
+
+msgid "My Farm"
+msgstr "என் பண்ணை"
+
+msgid "Only logged-in Animal Farm Owners can access Farm Management."
+msgstr "உள்நுழைந்த விலங்கு பண்ணை உரிமையாளர்கள் மட்டுமே பண்ணை மேலாண்மையைப் பார்க்க முடியும்."
+
+msgid "Shed / House"
+msgstr "கொட்டகை / வீடு"
+
+msgid "Poultry Coop"
+msgstr "கோழிப் பண்ணைக் கொட்டகை"
+
+msgid "Raised Pen"
+msgstr "உயர்த்தப்பட்ட ஆட்டுத் தொழுவம்"
+
+msgid "Pond / Tank"
+msgstr "குளம் / தொட்டி"
+
+msgid "Dairy Barn"
+msgstr "மாட்டுப் பண்ணை / தொழுவம்"
+
+msgid "Free-Range Yard"
+msgstr "திறந்தவெளி மேய்ச்சல் இடம்"
+
+msgid "Auto Food Distributor"
+msgstr "தானியங்கி தீவன விநியோகிப்பான்"
+
+msgid "Auto Water Drinker"
+msgstr "தானியங்கி தண்ணீர் வழங்கி"
+
+msgid "Pond Aerator"
+msgstr "குளக் காற்றோட்டி (ஏரேட்டர்)"
+
+msgid "Milking Machine"
+msgstr "பால் கறவை இயந்திரம்"
+
+msgid "Cooling Fan / Fogger"
+msgstr "குளிரூட்டும் விசிறி / ஃபாகர்"
+
+msgid "Egg Incubator"
+msgstr "முட்டை அடைகாப்பான்"
+
+msgid "Chaff Cutter"
+msgstr "தீவன வெட்டும் இயந்திரம்"
+
+msgid "Water Pump"
+msgstr "தண்ணீர் பம்ப்"
+
+msgid "Healthy"
+msgstr "ஆரோக்கியமானது"
+
+msgid "Under Care"
+msgstr "பராமரிப்பில்"
+
+msgid "My Chicken Farm Management"
+msgstr "என் கோழிப் பண்ணை மேலாண்மை"
+
+msgid "Track your sheds, hens & chicks count, auto food distributors, water drinkers, and live ON/OFF equipment status."
+msgstr "உங்கள் கொட்டகைகள், கோழிகள் எண்ணிக்கை, தானியங்கி தீவன விநியோகிப்பான்கள், தண்ணீர் வழங்கிகள் மற்றும் ON/OFF நிலையை நிர்வகிக்கவும்."
+
+msgid "Total Sheds"
+msgstr "மொத்த கொட்டகைகள்"
+
+msgid "Total Hens / Birds"
+msgstr "மொத்த கோழிகள் / பறவைகள்"
+
+msgid "Auto Feeders & Equip"
+msgstr "தானியங்கி தீவன & உபகரணங்கள்"
+
+msgid "Shed"
+msgstr "கொட்டகை"
+
+msgid "Birds / Hens"
+msgstr "பறவைகள் / கோழிகள்"
+
+msgid "Auto Food Distributors"
+msgstr "தானியங்கி தீவன விநியோகிப்பான்கள்"
+
+msgid "Automated poultry feeders keep hens fed evenly with less wastage."
+msgstr "தானியங்கி தீவன இயந்திரங்கள் வீணின்றி சீராகத் தீவனம் வழங்கும்."
+
+msgid "Live Chicken & Hens"
+msgstr "உயிர் கோழிகள் & தாய்க் கோழிகள்"
+
+msgid "Monitor total bird counts, shed capacity, and health status."
+msgstr "மொத்த கோழி எண்ணிக்கை, கொட்டகைத் திறன் மற்றும் ஆரோக்கியத்தைக் கண்காணிக்கவும்."
+
+msgid "Fresh Egg Collection"
+msgstr "புதிய முட்டை சேகரிப்பு"
+
+msgid "Track laying hen batches and daily feed consumption."
+msgstr "முட்டையிடும் கோழித் தொகுதிகள் மற்றும் தினசரி தீவனத்தைக் கண்காணிக்கவும்."
+
+msgid "My Goat Farm Management"
+msgstr "என் ஆட்டுப் பண்ணை மேலாண்மை"
+
+msgid "Track your raised pens, goat herd counts, auto feeders, chaff cutters, and live ON/OFF equipment status."
+msgstr "உங்கள் ஆட்டுத் தொழுவங்கள், ஆடுகளின் எண்ணிக்கை, தீவன இயந்திரங்கள் மற்றும் ON/OFF நிலையை நிர்வகிக்கவும்."
+
+msgid "Total Pens / Sheds"
+msgstr "மொத்த தொழுவங்கள் / கொட்டகைகள்"
+
+msgid "Total Goats"
+msgstr "மொத்த ஆடுகள்"
+
+msgid "Feeders & Equipment"
+msgstr "தீவன இயந்திரங்கள் & உபகரணங்கள்"
+
+msgid "Pen / Shed"
+msgstr "தொழுவம் / கொட்டகை"
+
+msgid "Goats"
+msgstr "ஆடுகள்"
+
+msgid "Raised Goat Sheds"
+msgstr "உயர்த்தப்பட்ட ஆட்டுத் தொழுவங்கள்"
+
+msgid "Clean slatted-floor goat pens with feeding troughs and airflow."
+msgstr "சுத்தமான பலகைத் தள ஆட்டுத் தொழுவங்கள் மற்றும் காற்றோட்டம்."
+
+msgid "Live Goat Herd"
+msgstr "உயிர் ஆட்டு மந்தை"
+
+msgid "Track every goat batch count, kids, and health status."
+msgstr "ஒவ்வொரு ஆட்டுத் தொகுதி, குட்டிகள் மற்றும் ஆரோக்கியத்தைக் கண்காணிக்கவும்."
+
+msgid "Zero-Waste Manure"
+msgstr "பூஜ்ஜியக் கழிவு எரு"
+
+msgid "Turn daily shed waste into high-value organic goat manure."
+msgstr "தினசரி தொழுவக் கழிவை மதிப்புமிக்க இயற்கை ஆட்டு எருவாக மாற்றவும்."
+
+msgid "My Fish Farm Management"
+msgstr "என் மீன் பண்ணை மேலாண்மை"
+
+msgid "Track your ponds, fish stock counts, paddlewheel aerators, auto fish feeders, and live ON/OFF status."
+msgstr "உங்கள் குளங்கள், மீன் இருப்பு, காற்றோட்டிகள், தானியங்கி தீவன இயந்திரங்கள் மற்றும் ON/OFF நிலையை நிர்வகிக்கவும்."
+
+msgid "Total Ponds / Tanks"
+msgstr "மொத்த குளங்கள் / தொட்டிகள்"
+
+msgid "Total Fish Stock"
+msgstr "மொத்த மீன் இருப்பு"
+
+msgid "Aerators & Feeders"
+msgstr "காற்றோட்டிகள் & தீவன இயந்திரங்கள்"
+
+msgid "Pond Aerators"
+msgstr "குளக் காற்றோட்டிகள்"
+
+msgid "Keep oxygen levels optimal and toggle aerators ON/OFF anytime."
+msgstr "ஆக்ஸிஜன் அளவைச் சீராக வைத்து காற்றோட்டிகளை எப்போது வேண்டுமானாலும் ON/OFF செய்யவும்."
+
+msgid "Live Fish Ponds"
+msgstr "உயிர் மீன் குளங்கள்"
+
+msgid "Track fish counts, pond capacity, and daily feed requirement."
+msgstr "மீன் எண்ணிக்கை, குளக் கொள்ளளவு மற்றும் தினசரி தீவனத்தைக் கண்காணிக்கவும்."
+
+msgid "Fresh Pond Harvest"
+msgstr "புதிய குள அறுவடை"
+
+msgid "Monitor stock batches ready for harvest and direct sale."
+msgstr "நேரடி விற்பனைக்குத் தயாராக உள்ள மீன் தொகுதிகளைக் கண்காணிக்கவும்."
+
+msgid "My Cow Farm Management"
+msgstr "என் மாட்டுப் பண்ணை மேலாண்மை"
+
+msgid "Track your dairy barns, cow & calf counts, milking machines, auto feeders, chaff cutters, and live ON/OFF status."
+msgstr "உங்கள் மாட்டுத் தொழுவங்கள், மாடுகள் & கன்றுகள், கறவை இயந்திரங்கள் மற்றும் ON/OFF நிலையை நிர்வகிக்கவும்."
+
+msgid "Total Barns / Sheds"
+msgstr "மொத்த மாட்டுத் தொழுவங்கள்"
+
+msgid "Total Cows & Calves"
+msgstr "மொத்த மாடுகள் & கன்றுகள்"
+
+msgid "Milking & Feed Equip"
+msgstr "கறவை & தீவன உபகரணங்கள்"
+
+msgid "Barn / Shed"
+msgstr "தொழுவம் / கொட்டகை"
+
+msgid "Cows"
+msgstr "மாடுகள்"
+
+msgid "Dairy Barn & Milking"
+msgstr "பால் பண்ணை & கறவை"
+
+msgid "Clean cow stalls equipped with stainless steel milking machines."
+msgstr "எஃகு பால் கறவை இயந்திரங்களுடன் கூடிய சுத்தமான மாட்டுத் தொழுவம்."
+
+msgid "Water & Cooling Systems"
+msgstr "தண்ணீர் & குளிரூட்டும் அமைப்புகள்"
+
+msgid "Manage barn pumps, foggers, and daily water supply."
+msgstr "தொழுவ பம்புகள், ஃபாகர்கள் மற்றும் தினசரி நீரை நிர்வகிக்கவும்."
+
+msgid "Cow Manure & Vermicompost"
+msgstr "மாட்டு எரு & மண்புழு உரம்"
+
+msgid "Convert dairy farm waste into rich organic manure for farmers."
+msgstr "மாட்டுப் பண்ணைக் கழிவை விவசாயிகளுக்கு வளமான இயற்கை உரமாக மாற்றவும்."
+
+msgid "My Duck Farm Management"
+msgstr "என் வாத்துப் பண்ணை மேலாண்மை"
+
+msgid "Track your duck ponds & sheds, duck flock counts, auto feeders, egg incubators, and live ON/OFF status."
+msgstr "உங்கள் வாத்துக் குளங்கள், வாத்து எண்ணிக்கை, தானியங்கி தீவன இயந்திரங்கள் மற்றும் ON/OFF நிலையை நிர்வகிக்கவும்."
+
+msgid "Total Ducks"
+msgstr "மொத்த வாத்துகள்"
+
+msgid "Ducks"
+msgstr "வாத்துகள்"
+
+msgid "Live Duck Flock"
+msgstr "உயிர் வாத்து மந்தை"
+
+msgid "Monitor healthy white and Khaki Campbell ducks by the pond."
+msgstr "குளக்கரையில் உள்ள ஆரோக்கியமான வாத்துகளைக் கண்காணிக்கவும்."
+
+msgid "Duck Egg Production"
+msgstr "வாத்து முட்டை உற்பத்தி"
+
+msgid "Track laying flock counts and daily feed intake."
+msgstr "முட்டையிடும் வாத்துகளின் எண்ணிக்கை மற்றும் தினசரி தீவனத்தைக் கண்காணிக்கவும்."
+
+msgid "Fresh Duck Harvest"
+msgstr "புதிய வாத்து விற்பனை"
+
+msgid "Manage batches ready for direct farm-to-buyer sale."
+msgstr "நேரடி விற்பனைக்குத் தயாரான தொகுதிகளை நிர்வகிக்கவும்."
+
+msgid "Add Equipment"
+msgstr "உபகரணம் சேர்க்க"
+
+msgid "Save Equipment"
+msgstr "உபகரணத்தைச் சேமிக்கவும்"
+
+msgid "Save Count"
+msgstr "எண்ணிக்கையைச் சேமிக்கவும்"
+
+msgid "Running Now"
+msgstr "இயங்கும் உபகரணங்கள்"
+
+msgid "Daily feed"
+msgstr "தினசரி தீவனம்"
+
+msgid "Batch"
+msgstr "தொகுதி"
+
+msgid "Count"
+msgstr "எண்ணிக்கை"
+
+msgid "Daily Feed (kg)"
+msgstr "தினசரி தீவனம் (கிலோ)"
+
+msgid "Health Status"
+msgstr "ஆரோக்கிய நிலை"
+
+msgid "Area (sq.ft)"
+msgstr "பரப்பளவு (ச.அடி)"
+
+msgid "Private"
+msgstr "தனிப்பட்டது"
+
+msgid "Unit / Shed / Pond Name"
+msgstr "கொட்டகை / தொழுவம் / குளம் பெயர்"
+
+msgid "Unit Type"
+msgstr "பிரிவு வகை"
+
+msgid "Capacity (animals / birds / fish)"
+msgstr "கொள்ளளவு (விலங்குகள் / பறவைகள் / மீன்கள்)"
+
+msgid "Village / Farm Location"
+msgstr "கிராமம் / பண்ணை இடம்"
+
+msgid "Unit / Shed / Pond"
+msgstr "கொட்டகை / தொழுவம் / குளம்"
+
+msgid "Animal / Bird / Fish Batch Name"
+msgstr "விலங்கு / பறவை / மீன் தொகுதி பெயர்"
+
+msgid "Total Count"
+msgstr "மொத்த எண்ணிக்கை"
+
+msgid "Equipment photo (optional)"
+msgstr "உபகரணப் படம் (விருப்பம்)"
+
+msgid "Installed Unit / Shed / Pond"
+msgstr "பொருத்தப்பட்ட கொட்டகை / குளம்"
+
+msgid "Equipment Name"
+msgstr "உபகரணத்தின் பெயர்"
+
+msgid "Equipment Type"
+msgstr "உபகரண வகை"
+
+msgid "Quantity (how many units)"
+msgstr "எண்ணிக்கை (எத்தனை)"
+
+msgid "Capacity / Power (e.g. 50 kg hopper, 2 HP)"
+msgstr "கொள்ளளவு / திறன் (எ.கா. 50 கிலோ, 2 HP)"
+
+msgid "Currently Running (ON)"
+msgstr "தற்போது இயங்குகிறது (ON)"
+
+msgid "Remove this equipment?"
+msgstr "இந்த உபகரணத்தை நீக்கவா?"
+
+msgid "Remove this unit?"
+msgstr "இந்தப் பிரிவை நீக்கவா?"
+
+msgid "Remove this batch?"
+msgstr "இந்தத் தொகுதியை நீக்கவா?"
+
+msgid "No equipment added yet. Click '+ Add Equipment' to add auto food distributors, drinkers, aerators, or milking machines."
+msgstr "இன்னும் உபகரணங்கள் சேர்க்கப்படவில்லை. '+ உபகரணம் சேர்க்க' என்பதைக் கிளிக் செய்யவும்."
+
+msgid "No sheds, pens, or ponds added yet."
+msgstr "இன்னும் கொட்டகைகள், தொழுவங்கள் அல்லது குளங்கள் சேர்க்கப்படவில்லை."
+
+msgid "No animal/bird/fish counts recorded yet."
+msgstr "இன்னும் எண்ணிக்கைகள் பதிவு செய்யப்படவில்லை."
+
+msgid "Please add a shed / pen / pond first before adding equipment."
+msgstr "உபகரணம் சேர்க்கும் முன் கொட்டகை / தொழுவம் / குளத்தைச் சேர்க்கவும்."
+
+msgid "Please add a shed / pen / pond first before adding livestock count."
+msgstr "எண்ணிக்கை சேர்க்கும் முன் கொட்டகை / தொழுவம் / குளத்தைச் சேர்க்கவும்."
+
+msgid "Complete Direct Farm Ecosystem"
+msgstr "முழுமையான நேரடி விவசாயத் தளம்"
+
+msgid "One platform connecting farmers, buyers, animal farms, wastage sorting, and transport with full Tamil & English support."
+msgstr "விவசாயிகள், வாங்குபவர்கள், விலங்குப் பண்ணைகள், கழிவுப் பிரிப்பு மற்றும் போக்குவரத்தை இணைக்கும் தமிழ் & ஆங்கிலத் தளம்."
+
+msgid "Buyers get instant access. Vendors upload a clean business photo for quick Admin verification."
+msgstr "வாங்குபவர்கள் உடனே பயன்படுத்தலாம். விற்பனையாளர்கள் வணிகப் புகைப்படத்தைப் பதிவேற்றி நிர்வாகி ஒப்புதல் பெறலாம்."
+
+msgid "Farmer-set prices, Grade A/B/C, live price chart & verified reviews."
+msgstr "விவசாயி நிர்ணயித்த விலை, தரம் A/B/C, விலை வரைபடம் & உண்மையான மதிப்புரைகள்."
+
+msgid "Separate Animal & Fish Farms"
+msgstr "தனித்தனி விலங்கு & மீன் பண்ணைகள்"
+
+msgid "Chicken, Goat, Fish, Cow & Duck dashboards with sheds, counts & auto feeders."
+msgstr "கோழி, ஆடு, மீன், மாடு & வாத்து பண்ணைகளுக்குத் தனி டாஷ்போர்டு, எண்ணிக்கை & தானியங்கி தீவனக் கட்டுப்பாடு."
+
+msgid "Green Wastage & Organic Manure"
+msgstr "பசுமைக் கழிவு & இயற்கை உரம்"
+
+msgid "Auto expiry sorting, safe feed requests & natural manure trading."
+msgstr "தானியங்கி காலாவதிப் பிரிப்பு, பாதுகாப்பான தீவனக் கோரிக்கை & இயற்கை உர விற்பனை."
+
+msgid "Private Irrigation & Live Weather"
+msgstr "தனிப்பட்ட பாசனம் & நேரடி வானிலை"
+
+msgid "Farmer-only land plots, motor ON/OFF controls & Open-Meteo rain alerts."
+msgstr "விவசாயிகளுக்கு மட்டுமான நில விவரம், மோட்டார் ON/OFF & மழை எச்சரிக்கை."
+
+msgid "Transport, Invoices & Mini AI"
+msgstr "போக்குவரத்து, ரசீதுகள் & மினி AI"
+
+msgid "Vehicle booking, maps, GST PDF invoices & Tamil/English/Tanglish voice AI."
+msgstr "வாகன முன்பதிவு, வரைபடம், GST PDF ரசீது & தமிழ்/ஆங்கிலம்/தங்லிஷ் குரல் AI."
+
+msgid "Who can use:"
+msgstr "யார் பயன்படுத்தலாம்:"
+
+msgid "Buyers, Farmers, Poultry/Goat/Fish/Cow/Duck Farm Owners, Wastage Managers & Transporters."
+msgstr "வாங்குபவர்கள், விவசாயிகள், கோழி/ஆடு/மீன்/மாடு/வாத்துப் பண்ணை உரிமையாளர்கள், கழிவு மேலாளர்கள் & போக்குவரத்தாளர்கள்."

@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras static %}
+
+{% block title %}{% trans "Vegetables & Fruits Market" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div class="uu-banner">
+  <div>
+    <h1>{% trans "Vegetables & Fruits Market" %}</h1>
+    <p>{% trans "Fresh farm-direct vegetables and fruits only. Prices are set directly by each farmer." %}</p>
+  </div>
+  <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+    <a href="{% url 'market:price_board' %}" class="uu-btn uu-btn-ghost-light uu-btn-sm">{% trans "Price Board" %}</a>
+    <a href="{% url 'market:meat_animals' %}" class="uu-btn uu-btn-ghost-light uu-btn-sm">{% trans "Meat & Live Animals" %} &rarr;</a>
+    {% if user_role == "farmer" or user_role == "admin" %}
+      <a href="{% url 'market:listing_create' %}" class="uu-btn uu-btn-light uu-btn-sm">+ {% trans "Create Listing" %}</a>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Horizontal Vegetable Chip Filters + Unit Toggle -->
+<div class="uu-chip-bar">
+  <div class="uu-chip-row">
+    <a href="{% url 'market:browse' %}" class="uu-veg-chip {% if not filters.veg %}is-active{% endif %}">{% trans "All" %}</a>
+    {% for v in vegetables %}
+      <a href="{% url 'market:browse' %}?veg={{ v.code }}&amp;grade={{ filters.grade }}&amp;area={{ filters.area }}&amp;max_price={{ filters.max_price }}&amp;sort={{ filters.sort }}" class="uu-veg-chip {% if filters.veg == v.code %}is-active{% endif %}">{{ v.localized_name }}</a>
+    {% endfor %}
+  </div>
+  <div class="uu-bar-right">
+    <div class="uu-unit-toggle" role="group" aria-label="{% trans 'Price unit' %}">
+      <button type="button" class="uu-unit-btn is-active" data-unit-btn="kg">₹/{% trans "kg" %}</button>
+      <button type="button" class="uu-unit-btn" data-unit-btn="quintal">₹/{% trans "quintal" %}</button>
+    </div>
+  </div>
+</div>
+
+<!-- Search / Grade / Price / Sort Form -->
+<form method="get" class="uu-card uu-filter-bar">
+  {% if filters.veg %}<input type="hidden" name="veg" value="{{ filters.veg }}">{% endif %}
+  <div>
+    <label for="f_area">{% trans "Village / area" %}</label>
+    <input id="f_area" type="text" name="area" value="{{ filters.area }}" class="uu-input" placeholder="{% trans 'Search vegetable, farmer, or village...' %}">
+  </div>
+  <div>
+    <label for="f_grade">{% trans "Quality grade" %}</label>
+    <select id="f_grade" name="grade" class="uu-input">
+      <option value="">{% trans "All grades" %}</option>
+      {% for code, label in grades %}
+        <option value="{{ code }}" {% if filters.grade == code %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label for="f_max">{% trans "Max price (₹/kg)" %}</label>
+    <input id="f_max" type="number" step="1" min="1" name="max_price" value="{{ filters.max_price }}" class="uu-input" placeholder="e.g. 40">
+  </div>
+  <div>
+    <label for="f_sort">{% trans "Sort by" %}</label>
+    <select id="f_sort" name="sort" class="uu-input">
+      <option value="newest" {% if filters.sort == "newest" %}selected{% endif %}>{% trans "Newest first" %}</option>
+      <option value="price_asc" {% if filters.sort == "price_asc" %}selected{% endif %}>{% trans "Price: low to high" %}</option>
+      <option value="price_desc" {% if filters.sort == "price_desc" %}selected{% endif %}>{% trans "Price: high to low" %}</option>
+      <option value="expiring" {% if filters.sort == "expiring" %}selected{% endif %}>{% trans "Expiring soonest" %}</option>
+    </select>
+  </div>
+  <div style="display:flex;gap:0.45rem;">
+    <button type="submit" class="uu-btn uu-btn-primary" style="flex:1;">{% trans "Filter" %}</button>
+    <a href="{% url 'market:browse' %}" class="uu-btn uu-btn-outline">{% trans "Reset" %}</a>
+  </div>
+</form>
+
+<div class="uu-results-meta">
+  {{ listings|length }} {% trans "listings • prices update with the unit toggle • 1 quintal = 100 kg" %}
+</div>
+
+{% if listings %}
+  <div class="uu-grid">
+    {% for item in listings %}
+      <article class="uu-card uu-card-hover uu-listing-card">
+        <a href="{% url 'market:listing_detail' item.pk %}" style="text-decoration:none;color:inherit;">
+          <div class="uu-listing-media">
+            <img src="{{ item.photo_url }}" alt="{{ item.vegetable.localized_name }}" class="{% if not item.uploaded_photo and '.svg' in item.vegetable.image_path %}is-svg{% endif %}">
+            <span class="uu-grade-pill">{{ item.vegetable.localized_name }}</span>
+            <span class="uu-timer-pill" data-expires="{{ item.expires_at|date:'c' }}">&hellip;</span>
+            {% if item.uploaded_photo %}<span class="uu-photo-tag">{% trans "Farmer photo" %}</span>{% endif %}
+          </div>
+        </a>
+        <div class="uu-listing-body">
+          <h3 class="uu-card-title">{{ item.vegetable.localized_name }} &middot; {{ item.get_grade_display }}</h3>
+          <div class="uu-card-by">{% trans "by" %} {{ item.farmer.profile.display_name }}</div>
+          <div class="uu-card-loc">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            {{ item.village_area|ta_text }}
+          </div>
+          <div class="uu-kv-row">
+            <span>{% trans "Available" %}</span>
+            <strong data-qty-kg="{{ item.available_qty_kg }}">{{ item.available_qty_kg }} kg</strong>
+          </div>
+          <div class="uu-kv-row">
+            <span>{% trans "Price" %}</span>
+            <strong style="color:var(--primary);" data-price-kg="{{ item.price_per_kg }}">₹{{ item.price_per_kg }}/kg</strong>
+          </div>
+          <a href="{% url 'market:listing_detail' item.pk %}" class="uu-btn uu-btn-primary uu-btn-block uu-btn-sm" style="margin-top:0.55rem;">
+            {% trans "View & Book" %}
+          </a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  {% include "partials/pagination.html" with page_obj=page_obj %}
+{% else %}
+  <div class="uu-empty">
+    <h3>{% trans "No matching vegetable listings found." %}</h3>
+    <p>{% trans "Try clearing filters or check back once farmers add fresh stock." %}</p>
+  </div>
+{% endif %}
+{% endblock %}

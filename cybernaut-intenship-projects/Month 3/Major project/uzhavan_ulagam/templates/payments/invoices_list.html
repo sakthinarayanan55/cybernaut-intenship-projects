@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Invoices" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div class="uu-section-head">
+  <div>
+    <h1>{% trans "Invoices" %}</h1>
+    <p style="color:var(--text-muted);margin:0;">{% trans "Sequential GST-ready invoices auto-generated for every paid transaction." %}</p>
+  </div>
+  <a href="{% url 'payments:history' %}" class="uu-btn uu-btn-outline">{% trans "Payments History" %}</a>
+</div>
+
+<form method="get" class="uu-card uu-filter-bar" style="margin-bottom:1.25rem;">
+  <div>
+    <label>{% trans "Search" %}</label>
+    <input type="text" name="q" value="{{ q }}" class="uu-input" placeholder="{% trans 'INV-YYYY-XXXX or Order Ref' %}">
+  </div>
+  <div>
+    <label>{% trans "Invoice Type" %}</label>
+    <select name="type" class="uu-input">
+      <option value="">{% trans "All" %}</option>
+      <option value="veg_sale" {% if inv_type == 'veg_sale' %}selected{% endif %}>{% trans "Vegetable Sale" %}</option>
+      <option value="manure_sale" {% if inv_type == 'manure_sale' %}selected{% endif %}>{% trans "Manure Sale" %}</option>
+      <option value="transport_booking" {% if inv_type == 'transport_booking' %}selected{% endif %}>{% trans "Transport Service" %}</option>
+      <option value="waste_feed" {% if inv_type == 'waste_feed' %}selected{% endif %}>{% trans "Wastage Feed" %}</option>
+    </select>
+  </div>
+  <button type="submit" class="uu-btn uu-btn-primary">{% trans "Filter" %}</button>
+</form>
+
+{% if invoices %}
+  <div class="uu-table-wrap">
+    <table class="uu-table">
+      <thead>
+        <tr>
+          <th>{% trans "Invoice No" %}</th>
+          <th>{% trans "Type" %}</th>
+          <th>{% trans "Order Ref" %}</th>
+          <th>{% trans "Buyer" %}</th>
+          <th>{% trans "Seller" %}</th>
+          <th>{% trans "Tax" %}</th>
+          <th>{% trans "Total" %}</th>
+          <th>{% trans "Status" %}</th>
+          <th>{% trans "Actions" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for inv in invoices %}
+          <tr>
+            <td><strong>{{ inv.invoice_no }}</strong></td>
+            <td>{{ inv.get_invoice_type_display }}</td>
+            <td>{{ inv.order_ref }}</td>
+            <td>{{ inv.user.profile.display_name }}</td>
+            <td>{{ inv.seller.profile.display_name|default:"Platform" }}</td>
+            <td>₹{{ inv.tax }}</td>
+            <td><strong>₹{{ inv.total }}</strong></td>
+            <td><span class="uu-badge{% if inv.status == 'refunded' or inv.status == 'failed' %} uu-badge-danger{% elif inv.status == 'generating' %} uu-badge-warn{% endif %}">{{ inv.get_status_display }}</span></td>
+            <td>
+              <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                <a href="{% url 'payments:invoice_detail' inv.pk %}" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "View" %}</a>
+                <a href="{% url 'payments:invoice_pdf' inv.pk %}" class="uu-btn uu-btn-primary uu-btn-sm">{% trans "Download PDF" %}</a>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "partials/pagination.html" with page_obj=page_obj %}
+{% else %}
+  <div class="uu-empty">{% trans "No invoices issued yet." %}</div>
+{% endif %}
+{% endblock %}

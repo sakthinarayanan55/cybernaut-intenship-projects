@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Add Motor" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div style="max-width:590px;margin:0 auto 0.75rem auto;">
+  <a href="{% url 'irrigation:dashboard' %}" class="uu-btn uu-btn-outline uu-btn-sm">&larr; {% trans "Irrigation" %}</a>
+</div>
+
+<div class="uu-card uu-form-card">
+  <h1>{% trans "Add Motor" %}</h1>
+  <p style="color:var(--text-muted);margin-bottom:1.25rem;">
+    {% trans "Register your irrigation water pump/motor and optionally upload its photo." %}
+  </p>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% for field in form %}
+      {% if field.is_hidden %}
+        {{ field }}
+      {% elif field.name == "photo_file" %}
+        <div class="uu-field uu-photo-drop">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<div class="uu-help">{{ field.help_text }}</div>{% endif %}
+          <div class="uu-help" data-photo-status="motor"></div>
+          <img class="uu-photo-preview" data-photo-preview="motor" alt="Preview">
+          {% if field.errors %}<ul class="uu-errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      {% elif field.name == "is_running" %}
+        <div class="uu-field" style="display:flex;align-items:center;gap:0.55rem;">
+          {{ field }}
+          <label for="{{ field.id_for_label }}" style="margin:0;cursor:pointer;">{{ field.label }}</label>
+        </div>
+      {% else %}
+        <div class="uu-field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<ul class="uu-errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+    <button type="submit" class="uu-btn uu-btn-primary uu-btn-block">{% trans "Save Motor" %}</button>
+  </form>
+
+  <datalist id="uu-hp-presets">
+    <option value="2"></option><option value="3"></option><option value="5"></option>
+    <option value="7.5"></option><option value="10"></option><option value="15"></option>
+  </datalist>
+</div>
+{% endblock %}

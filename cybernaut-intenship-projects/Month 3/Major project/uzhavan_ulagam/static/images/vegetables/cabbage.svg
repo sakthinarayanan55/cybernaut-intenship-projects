@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Cabbage">
+  <defs>
+    <radialGradient id="cabGrad" cx="42%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#dcfce7"/>
+      <stop offset="55%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </radialGradient>
+  </defs>
+  <circle cx="60" cy="62" r="40" fill="url(#cabGrad)"/>
+  <path d="M30 48 Q60 24 90 52" stroke="#15803d" stroke-width="3" fill="none" opacity="0.5"/>
+  <path d="M26 70 Q58 50 92 74" stroke="#15803d" stroke-width="3" fill="none" opacity="0.5"/>
+  <path d="M40 92 Q62 72 82 90" stroke="#166534" stroke-width="3" fill="none" opacity="0.45"/>
+  <path d="M60 24 Q52 60 60 100" stroke="#f0fdf4" stroke-width="4" stroke-linecap="round" opacity="0.55" fill="none"/>
+</svg>

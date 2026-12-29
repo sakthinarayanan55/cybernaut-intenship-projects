@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras static %}
+
+{% block title %}உழவன் உலகம் — {% trans "Direct Farm Market" %}{% endblock %}
+
+{% block extra_css %}
+<style>
+  .uu-hero-slides { position: absolute; inset: 0; z-index: 0; }
+  .uu-hero-slide {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+    opacity: 0; transition: opacity 0.85s ease;
+  }
+  .uu-hero-slide.is-active { opacity: 1; }
+  .uu-fs-hero .uu-hero-scrim { z-index: 1; }
+  .uu-fs-hero-inner { z-index: 2; }
+  .uu-hero-dots {
+    position: absolute; right: 1.5rem; bottom: 1.25rem; z-index: 3;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .uu-hero-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    border: none; padding: 0; cursor: pointer;
+    background: rgba(255, 255, 255, 0.42);
+    transition: width 0.25s ease, background-color 0.25s ease;
+  }
+  .uu-hero-dot.is-active {
+    width: 22px; border-radius: 999px; background: #ffffff;
+  }
+  .uu-hero-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(0, 0, 0, 0.35); color: #ffffff;
+    font-size: 1.25rem; line-height: 1; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.2s ease, background-color 0.2s ease;
+  }
+  .uu-fs-hero:hover .uu-hero-arrow { opacity: 1; }
+  .uu-hero-arrow:hover { background: rgba(0, 0, 0, 0.6); }
+  .uu-hero-prev { left: 0.75rem; }
+  .uu-hero-next { right: 0.75rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- FarmSetu-style Hero Banner with 5-Photo Auto Slideshow (5s) + Embedded Search & Inline KPIs -->
+<section class="uu-fs-hero" id="uu-hero-slider">
+  <div class="uu-hero-slides" aria-hidden="true">
+    <img src="{% static 'images/hero-farm.jpg' %}" alt="{% trans 'Fresh farm harvest' %}" class="uu-hero-slide is-active" data-hero-slide="0">
+    <img src="{% static 'images/hero/hero-farmer-basket.jpg' %}" alt="{% trans 'Farmer with fresh harvest' %}" class="uu-hero-slide" data-hero-slide="1" loading="lazy">
+    <img src="{% static 'images/hero/hero-paddy-sunrise.jpg' %}" alt="{% trans 'Emerald paddy sunrise' %}" class="uu-hero-slide" data-hero-slide="2" loading="lazy">
+    <img src="{% static 'images/hero/hero-vegetable-harvest.jpg' %}" alt="{% trans 'Fresh harvested vegetables' %}" class="uu-hero-slide" data-hero-slide="3" loading="lazy">
+    <img src="{% static 'images/hero/hero-organic-grove.jpg' %}" alt="{% trans 'Organic farm grove' %}" class="uu-hero-slide" data-hero-slide="4" loading="lazy">
+  </div>
+  <div class="uu-hero-scrim" aria-hidden="true"></div>
+  <button type="button" class="uu-hero-arrow uu-hero-prev" aria-label="{% trans 'Previous slide' %}" onclick="moveHeroSlide(-1)">&lsaquo;</button>
+  <button type="button" class="uu-hero-arrow uu-hero-next" aria-label="{% trans 'Next slide' %}" onclick="moveHeroSlide(1)">&rsaquo;</button>
+  <div class="uu-hero-dots" role="tablist" aria-label="{% trans 'Hero photos' %}">
+    <button type="button" class="uu-hero-dot is-active" data-hero-dot="0" onclick="setHeroSlide(0)" aria-label="Slide 1"></button>
+    <button type="button" class="uu-hero-dot" data-hero-dot="1" onclick="setHeroSlide(1)" aria-label="Slide 2"></button>
+    <button type="button" class="uu-hero-dot" data-hero-dot="2" onclick="setHeroSlide(2)" aria-label="Slide 3"></button>
+    <button type="button" class="uu-hero-dot" data-hero-dot="3" onclick="setHeroSlide(3)" aria-label="Slide 4"></button>
+    <button type="button" class="uu-hero-dot" data-hero-dot="4" onclick="setHeroSlide(4)" aria-label="Slide 5"></button>
+  </div>
+  <div class="uu-fs-hero-inner">
+    <h1>{% trans "Buy farm produce directly from farmers" %}</h1>
+    <p>{% trans "No middlemen. Browse harvest-fresh vegetables, see each farmer's own price, track wastage-to-feed safety, and buy natural manure." %}</p>
+
+    <form method="get" action="{% url 'market:browse' %}" class="uu-hero-search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" name="area" placeholder="{% trans 'Search vegetable, farmer, or village...' %}">
+      <button type="submit">{% trans "Search" %}</button>
+    </form>
+
+    <div class="uu-hero-kpis">
+      <div>
+        <div class="uu-hero-kpi-num" id="live-market-count">{{ stats.listings }}</div>
+        <div class="uu-hero-kpi-lbl">{% trans "live listings" %}</div>
+      </div>
+      <div>
+        <div class="uu-hero-kpi-num">{{ stats.vegetables }}</div>
+        <div class="uu-hero-kpi-lbl">{% trans "vegetables" %}</div>
+      </div>
+      <div>
+        <div class="uu-hero-kpi-num">{{ stats.farmers }}</div>
+        <div class="uu-hero-kpi-lbl">{% trans "farmers" %}</div>
+      </div>
+      <div>
+        <div class="uu-hero-kpi-num" id="live-waste-count">{{ stats.waste_lots }}</div>
+        <div class="uu-hero-kpi-lbl">{% trans "wastage lots" %}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Horizontal Filter Chip Bar + ₹/kg | ₹/quintal Unit Toggle -->
+<div class="uu-chip-bar">
+  <div class="uu-chip-row">
+    <a href="{% url 'market:browse' %}" class="uu-veg-chip is-active">{% trans "All" %}</a>
+    {% for veg in vegetables %}
+      <a href="{% url 'market:browse' %}?veg={{ veg.code }}" class="uu-veg-chip">{{ veg.localized_name }}</a>
+    {% endfor %}
+  </div>
+  <div class="uu-bar-right">
+    <div class="uu-unit-toggle" role="group" aria-label="{% trans 'Price unit' %}">
+      <button type="button" class="uu-unit-btn is-active" data-unit-btn="kg">₹/{% trans "kg" %}</button>
+      <button type="button" class="uu-unit-btn" data-unit-btn="quintal">₹/{% trans "quintal" %}</button>
+    </div>
+    <form method="get" action="{% url 'market:browse' %}" style="display:inline;">
+      <select name="sort" class="uu-sort-select" onchange="this.form.submit()" aria-label="{% trans 'Sort by' %}">
+        <option value="price_asc">{% trans "Price: low to high" %}</option>
+        <option value="price_desc">{% trans "Price: high to low" %}</option>
+        <option value="newest">{% trans "Newest first" %}</option>
+        <option value="expiring">{% trans "Expiring soonest" %}</option>
+      </select>
+    </form>
+  </div>
+</div>
+<div class="uu-results-meta">
+  {{ featured_listings|length }} {% trans "listings • prices update with the unit toggle • 1 quintal = 100 kg" %}
+</div>
+
+<!-- Clean 4-Column Photo-First Listing Cards -->
+{% if featured_listings %}
+  <section class="uu-grid" style="margin-bottom:2.2rem;">
+    {% for item in featured_listings %}
+      <article class="uu-card uu-card-hover uu-listing-card">
+        <a href="{% url 'market:listing_detail' item.pk %}" style="text-decoration:none;color:inherit;">
+          <div class="uu-listing-media">
+            <img src="{{ item.photo_url }}" alt="{{ item.vegetable.localized_name }}" class="{% if not item.uploaded_photo and '.svg' in item.vegetable.image_path %}is-svg{% endif %}">
+            <span class="uu-grade-pill">{{ item.vegetable.localized_name }}</span>
+            <span class="uu-timer-pill" data-expires="{{ item.expires_at|date:'c' }}">&hellip;</span>
+            {% if item.uploaded_photo %}<span class="uu-photo-tag">{% trans "Farmer photo" %}</span>{% endif %}
+          </div>
+        </a>
+        <div class="uu-listing-body">
+          <h3 class="uu-card-title">{{ item.vegetable.localized_name }} &middot; {{ item.get_grade_display }}</h3>
+          <div class="uu-card-by">{% trans "by" %} {{ item.farmer.profile.display_name }}</div>
+          <div class="uu-card-loc">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            {{ item.village_area|ta_text }}
+          </div>
+          <div class="uu-kv-row">
+            <span>{% trans "Available" %}</span>
+            <strong data-qty-kg="{{ item.available_qty_kg }}">{{ item.available_qty_kg }} kg</strong>
+          </div>
+          <div class="uu-kv-row">
+            <span>{% trans "Price" %}</span>
+            <strong style="color:var(--primary);" data-price-kg="{{ item.price_per_kg }}">₹{{ item.price_per_kg }}/kg</strong>
+          </div>
+          <a href="{% url 'market:listing_detail' item.pk %}" class="uu-btn uu-btn-primary uu-btn-block uu-btn-sm" style="margin-top:0.55rem;">
+            {% trans "View & Book" %}
+          </a>
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+{% else %}
+  <div class="uu-empty" style="margin-bottom:2rem;">{% trans "No listings available yet." %}</div>
+{% endif %}
+
+<!-- Secondary Ecosystem Links Strip -->
+<section class="uu-grid-2">
+  <article class="uu-hub-card uu-hub-waste">
+    <span class="uu-hub-stat">{% trans "Auto-expiry • Wastage-to-Feed" %}</span>
+    <h3>{% trans "Green Wastage & Sorting" %}</h3>
+    <p>{% trans "Unsold expired produce moves automatically here. Browse lots and order Feed-safe stock for poultry, goat, cattle, and duck farms." %}</p>
+    <a href="{% url 'waste:store' %}" class="uu-btn uu-btn-light uu-btn-sm" style="width:fit-content;margin-top:auto;">{% trans "Open Green Wastage" %} &rarr;</a>
+  </article>
+  <article class="uu-hub-card uu-hub-farm">
+    <span class="uu-hub-stat">{% trans "Organic Soil Nutrition" %}</span>
+    <h3>{% trans "Royal Natural Manure Market" %}</h3>
+    <p>{% trans "Animal farms sell cattle, goat, poultry manure and vermicompost directly back to farmers at their own price." %}</p>
+    <a href="{% url 'waste:manure_market' %}" class="uu-btn uu-btn-light uu-btn-sm" style="width:fit-content;margin-top:auto;">{% trans "Browse & Order Manure" %} &rarr;</a>
+  </article>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function () {
+    var current = 0;
+    var slides = document.querySelectorAll("[data-hero-slide]");
+    var dots = document.querySelectorAll("[data-hero-dot]");
+    var total = slides.length;
+    var timer = null;
+    var root = document.getElementById("uu-hero-slider");
+
+    function show(idx) {
+      current = ((idx % total) + total) % total;
+      for (var i = 0; i < total; i++) {
+        slides[i].classList.toggle("is-active", i === current);
+        if (dots[i]) dots[i].classList.toggle("is-active", i === current);
+      }
+    }
+
+    function start() {
+      stop();
+      if (total > 1) {
+        timer = setInterval(function () { show(current + 1); }, 5000);
+      }
+    }
+
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    window.setHeroSlide = function (i) { show(i); start(); };
+    window.moveHeroSlide = function (d) { show(current + d); start(); };
+
+    if (root) {
+      root.addEventListener("mouseenter", stop);
+      root.addEventListener("mouseleave", start);
+    }
+    start();
+  })();
+</script>
+{% endblock %}

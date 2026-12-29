@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras static %}
+
+{% block title %}{{ invoice.invoice_no }} — உழவன் உலகம்{% endblock %}
+
+{% block extra_css %}
+<style>
+  .inv-sheet { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 2rem; max-width: 860px; margin: 0 auto; }
+  .inv-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; border-bottom: 2px solid var(--primary); padding-bottom: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+  .inv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+  .inv-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1rem; font-size: 0.9rem; }
+  .inv-box h4 { margin: 0 0 0.35rem 0; color: var(--primary); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  @media print {
+    .uu-header, .uu-footer, .uu-ai-fab, .inv-actions, .uu-floating-layer { display: none !important; }
+    .inv-sheet { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+    body { background: #fff !important; color: #000 !important; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="inv-actions" style="max-width:860px;margin:0 auto 1rem auto;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+  <a href="{% url 'payments:invoices_list' %}" class="uu-btn uu-btn-outline uu-btn-sm">&larr; {% trans "All Invoices" %}</a>
+  <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+    <button type="button" onclick="window.print()" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "Print Invoice" %}</button>
+    <a href="{% url 'payments:invoice_pdf' invoice.pk %}" class="uu-btn uu-btn-primary uu-btn-sm">
+      &#11015; {% trans "Download Invoice (PDF)" %}
+    </a>
+  </div>
+</div>
+
+{% if invoice.status == "generating" %}
+  <div id="inv-generating-banner" class="uu-alert uu-alert-info" style="max-width:860px;margin:0 auto 1rem auto;">
+    {% trans "Generating PDF invoice in background… This page will refresh automatically when ready." %}
+  </div>
+{% endif %}
+
+<article class="inv-sheet">
+  <div class="inv-head">
+    <div style="display:flex;align-items:center;gap:0.9rem;">
+      <img src="{% static 'images/logo.png' %}" alt="உழவன் உலகம்" style="height:56px;width:auto;max-width:120px;object-fit:contain;border-radius:6px;background:#fff;padding:4px;border:1px solid var(--border);">
+      <div>
+        <h1 style="margin:0;color:var(--primary);">{{ company_name }}</h1>
+        <p style="margin:0.25rem 0 0 0;font-size:0.85rem;color:var(--text-muted);">{{ company_address }}</p>
+        <p style="margin:0.15rem 0 0 0;font-size:0.82rem;color:var(--text-muted);">GSTIN: {{ company_gstin }} &bull; {{ company_phone }}</p>
+      </div>
+    </div>
+    <div style="text-align:right;">
+      <span class="uu-badge{% if invoice.status == 'refunded' %} uu-badge-danger{% endif %}">
+        {% if invoice.is_b2b %}{% trans "B2B TAX INVOICE" %}{% else %}{% trans "INVOICE (B2C)" %}{% endif %}
+      </span>
+      <h2 style="margin:0.35rem 0 0 0;">{{ invoice.invoice_no }}</h2>
+      <div style="font-size:0.85rem;color:var(--text-muted);">
+        {% trans "Date:" %} {{ invoice.invoice_date }} &bull; {% trans "Due:" %} {{ invoice.due_date }}<br>
+        {% trans "Order Ref:" %} <strong>{{ invoice.order_ref }}</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="inv-grid">
+    <div class="inv-box">
+      <h4>{% trans "Seller / Vendor" %}</h4>
+      <strong>{{ invoice.seller_snapshot.business_name|default:invoice.seller_snapshot.name }}</strong><br>
+      {{ invoice.seller_snapshot.address }}<br>
+      {% trans "Phone:" %} {{ invoice.seller_snapshot.phone }}<br>
+      {% if invoice.seller_snapshot.gstin %}<strong>GSTIN: {{ invoice.seller_snapshot.gstin }}</strong>{% endif %}
+    </div>
+    <div class="inv-box">
+      <h4>{% trans "Bill To / Buyer" %}</h4>
+      <strong>{{ invoice.buyer_snapshot.business_name|default:invoice.buyer_snapshot.name }}</strong><br>
+      {{ invoice.buyer_snapshot.address }}<br>
+      {% trans "Phone:" %} {{ invoice.buyer_snapshot.phone }}<br>
+      {% if invoice.buyer_snapshot.gstin %}<strong>GSTIN: {{ invoice.buyer_snapshot.gstin }}</strong>{% endif %}
+    </div>
+  </div>
+
+  {% if invoice.invoice_type == "transport_booking" and invoice.meta %}
+    <div class="inv-box" style="margin-bottom:1.25rem;">
+      <h4>{% trans "Vehicle & Route Details" %}</h4>
+      <div style="display:flex;gap:1.5rem;flex-wrap:wrap;">
+        <span><strong>{% trans "Vehicle:" %}</strong> {{ invoice.meta.vehicle_number }} ({{ invoice.meta.vehicle_type }})</span>
+        <span><strong>{% trans "Capacity:" %}</strong> {{ invoice.meta.capacity_kg }} kg</span>
+        <span><strong>{% trans "Route:" %}</strong> {{ invoice.meta.pickup_location|ta_text }} &rarr; {{ invoice.meta.drop_location|ta_text }}</span>
+        <span><strong>{% trans "Distance:" %}</strong> {{ invoice.meta.distance_km }} km</span>
+        <span><strong>{% trans "Date:" %}</strong> {{ invoice.meta.booking_date }}</span>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="uu-table-wrap" style="margin-bottom:1.25rem;">
+    <table class="uu-table">
+      <thead>
+        <tr>
+          <th>{% trans "Item / Service" %}</th>
+          <th>{% trans "Qty" %}</th>
+          <th>{% trans "Unit Price" %}</th>
+          <th>{% trans "Tax %" %}</th>
+          <th>{% trans "Tax Amt" %}</th>
+          <th>{% trans "Line Total" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in invoice.line_items %}
+          <tr>
+            <td>
+              <strong>{{ item.name }}</strong><br>
+              <span style="font-size:0.8rem;color:var(--text-muted);">{{ item.description }}</span>
+            </td>
+            <td>{{ item.qty }} {{ item.unit }}</td>
+            <td>₹{{ item.unit_price }}</td>
+            <td>{{ item.tax_pct }}%</td>
+            <td>₹{{ item.tax_amount }}</td>
+            <td><strong>₹{{ item.line_total }}</strong></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:flex-end;">
+    <div style="flex:1;min-width:240px;font-size:0.88rem;">
+      <p style="margin:0 0 0.35rem 0;"><strong>{% trans "Amount in words:" %}</strong> {{ invoice.amount_in_words }}</p>
+      <p style="margin:0;color:var(--text-muted);">
+        <strong>{% trans "Payment Method:" %}</strong> {{ invoice.payment_method }} &bull;
+        <strong>{% trans "Transaction Ref:" %}</strong> {{ invoice.payment_ref }} &bull;
+        <strong>{% trans "Status:" %}</strong> {{ invoice.get_status_display }}
+      </p>
+    </div>
+    <div style="min-width:260px;">
+      <div class="uu-kv-row"><span>{% trans "Subtotal" %}</span><strong>₹{{ invoice.subtotal }}</strong></div>
+      <div class="uu-kv-row"><span>{% trans "GST / Tax" %}</span><strong>₹{{ invoice.tax }}</strong></div>
+      <div class="uu-kv-row"><span>{% trans "Shipping / Transport" %}</span><strong>₹{{ invoice.shipping_charges }}</strong></div>
+      <div class="uu-kv-row"><span>{% trans "Discount" %}</span><strong>- ₹{{ invoice.discount }}</strong></div>
+      <div class="uu-kv-row" style="font-size:1.1rem;border-top:2px solid var(--primary);padding-top:0.5rem;">
+        <span><strong>{% trans "Grand Total" %}</strong></span>
+        <strong style="color:var(--primary);">₹{{ invoice.total }}</strong>
+      </div>
+    </div>
+  </div>
+
+  <hr style="border:none;border-top:1px solid var(--border);margin:1.5rem 0 0.75rem 0;">
+  <p style="margin:0;font-size:0.78rem;color:var(--text-muted);">
+    <strong>{% trans "Terms & Conditions:" %}</strong>
+    {% trans "This is a computer-generated invoice issued via Uzhavan Ulagam. Fresh agricultural produce is GST-exempt under applicable HSN rules. For billing support contact" %} {{ company_email }}.
+  </p>
+</article>
+
+{% if invoice.status == "generating" %}
+<script>
+  (function () {
+    var poll = setInterval(function () {
+      fetch("{% url 'payments:invoice_status' invoice.pk %}")
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (data.ready) {
+            clearInterval(poll);
+            window.location.reload();
+          }
+        }).catch(function () {});
+    }, 2000);
+  })();
+</script>
+{% endif %}
+{% endblock %}

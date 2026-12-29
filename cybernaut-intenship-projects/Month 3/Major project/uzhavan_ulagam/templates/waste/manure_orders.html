@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Manure Orders" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div class="uu-section-head">
+  <div>
+    <h1>{% trans "Natural Manure Orders" %}</h1>
+  </div>
+  <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+    <a href="{% url 'payments:invoices_list' %}" class="uu-btn uu-btn-outline">{% trans "Invoices" %}</a>
+    <a href="{% url 'waste:manure_market' %}" class="uu-btn uu-btn-primary">{% trans "Natural Manure Market" %}</a>
+  </div>
+</div>
+
+<h2>{% trans "My Manure Orders" %}</h2>
+{% if my_orders %}
+  <div class="uu-table-wrap" style="margin-bottom:1rem;">
+    <table class="uu-table">
+      <thead>
+        <tr>
+          <th>{% trans "Order ID" %}</th>
+          <th>{% trans "Manure type" %}</th>
+          <th>{% trans "Quantity (kg)" %}</th>
+          <th>{% trans "Total price" %}</th>
+          <th>{% trans "Payment" %}</th>
+          <th>{% trans "Status" %}</th>
+          <th>{% trans "Actions" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ord in my_orders %}
+          <tr>
+            <td><strong>{{ ord.readable_id }}</strong></td>
+            <td>{{ ord.manure_listing.get_manure_type_display }}</td>
+            <td>{{ ord.qty_kg }}</td>
+            <td>₹{{ ord.total_price }}</td>
+            <td><span class="uu-badge{% if ord.payment_status == 'failed' or ord.payment_status == 'refunded' %} uu-badge-danger{% elif ord.payment_status != 'paid' %} uu-badge-warn{% endif %}">{{ ord.get_payment_status_display }}</span></td>
+            <td><span class="uu-badge{% if ord.status == 'rejected' or ord.status == 'cancelled' or ord.status == 'refunded' %} uu-badge-danger{% endif %}">{{ ord.get_status_display }}</span></td>
+            <td>
+              <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                {% if not ord.is_paid and ord.status != 'cancelled' and ord.status != 'rejected' and ord.status != 'refunded' %}
+                  <a href="{% url 'payments:checkout' 'manure_order' ord.pk %}" class="uu-btn uu-btn-primary uu-btn-sm">{% trans "Pay Now" %}</a>
+                {% endif %}
+                {% if ord.invoice_obj %}
+                  <a href="{% url 'payments:invoice_pdf' ord.invoice_obj.pk %}" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "Download Invoice" %}</a>
+                {% endif %}
+                {% if ord.trip %}
+                  <a href="{% url 'transport:trip_detail' ord.trip.pk %}" class="uu-btn uu-btn-primary uu-btn-sm">{% trans "Live Map" %}</a>
+                {% endif %}
+                {% if ord.status == "ordered" or ord.status == "accepted" or ord.status == "paid" %}
+                  <form method="post" action="{% url 'waste:manure_order_action' ord.pk %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="cancelled">
+                    <button type="submit" class="uu-btn uu-btn-danger uu-btn-sm">{% trans "Cancel" %}</button>
+                  </form>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "partials/pagination.html" with page_obj=my_page page_param="page" %}
+{% else %}
+  <div class="uu-empty" style="margin-bottom:2rem;">{% trans "No manure orders placed yet." %}</div>
+{% endif %}
+
+{% if show_incoming %}
+  <h2 style="margin-top:2rem;">{% trans "Incoming Manure Orders" %}</h2>
+  {% if incoming %}
+    <div class="uu-table-wrap">
+      <table class="uu-table">
+        <thead>
+          <tr>
+            <th>{% trans "Order ID" %}</th>
+            <th>{% trans "Buyer" %}</th>
+            <th>{% trans "Quantity (kg)" %}</th>
+            <th>{% trans "Total price" %}</th>
+            <th>{% trans "Payment" %}</th>
+            <th>{% trans "Status" %}</th>
+            <th>{% trans "Actions" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ord in incoming %}
+            <tr>
+              <td><strong>{{ ord.readable_id }}</strong></td>
+              <td>{{ ord.farmer_buyer.profile.display_name }}</td>
+              <td>{{ ord.qty_kg }}</td>
+              <td>₹{{ ord.total_price }}</td>
+              <td><span class="uu-badge{% if ord.payment_status != 'paid' %} uu-badge-warn{% endif %}">{{ ord.get_payment_status_display }}</span></td>
+              <td><span class="uu-badge">{{ ord.get_status_display }}</span></td>
+              <td>
+                <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                  {% if ord.invoice_obj %}
+                    <a href="{% url 'payments:invoice_pdf' ord.invoice_obj.pk %}" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "Invoice" %}</a>
+                  {% endif %}
+                  {% if ord.trip %}
+                    <a href="{% url 'transport:trip_detail' ord.trip.pk %}" class="uu-btn uu-btn-primary uu-btn-sm">{% trans "Live Map" %}</a>
+                  {% elif ord.status == "accepted" %}
+                    <a href="{% url 'transport:assign_trip' 'manure_order' ord.pk %}" class="uu-btn uu-btn-primary uu-btn-sm">{% trans "Assign Transporter" %}</a>
+                  {% elif ord.status == "ordered" or ord.status == "paid" %}
+                    <form method="post" action="{% url 'waste:manure_order_action' ord.pk %}">
+                      {% csrf_token %}
+                      <input type="hidden" name="action" value="accepted">
+                      <button type="submit" class="uu-btn uu-btn-primary uu-btn-sm">{% trans "Accept" %}</button>
+                    </form>
+                    <form method="post" action="{% url 'waste:manure_order_action' ord.pk %}">
+                      {% csrf_token %}
+                      <input type="hidden" name="action" value="rejected">
+                      <button type="submit" class="uu-btn uu-btn-danger uu-btn-sm">{% trans "Reject" %}</button>
+                    </form>
+                  {% endif %}
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include "partials/pagination.html" with page_obj=incoming_page page_param="in_page" %}
+  {% else %}
+    <div class="uu-empty">{% trans "No incoming manure orders yet." %}</div>
+  {% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Payments History" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div class="uu-section-head">
+  <div>
+    <h1>{% trans "Payments History" %}</h1>
+    <p style="color:var(--text-muted);margin:0;">{% trans "Verified transactions across market orders, manure, and transport bookings." %}</p>
+  </div>
+  <a href="{% url 'payments:invoices_list' %}" class="uu-btn uu-btn-outline">{% trans "View Invoices" %}</a>
+</div>
+
+<div class="uu-grid-stats">
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Total Paid" %}</div>
+    <div class="uu-stat-value">₹{{ totals.paid_total|default:"0.00"|floatformat:2 }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Total Refunded" %}</div>
+    <div class="uu-stat-value">₹{{ totals.refunded_total|default:"0.00"|floatformat:2 }}</div>
+  </div>
+</div>
+
+<form method="get" class="uu-card uu-filter-bar" style="margin-bottom:1.25rem;">
+  <div>
+    <label>{% trans "Search" %}</label>
+    <input type="text" name="q" value="{{ q }}" class="uu-input" placeholder="{% trans 'Payment / Order / User' %}">
+  </div>
+  <div>
+    <label>{% trans "Status" %}</label>
+    <select name="status" class="uu-input">
+      <option value="">{% trans "All" %}</option>
+      {% for code, label in statuses %}
+        <option value="{{ code }}" {% if status_filter == code %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button type="submit" class="uu-btn uu-btn-primary">{% trans "Filter" %}</button>
+</form>
+
+{% if payments %}
+  <div class="uu-table-wrap">
+    <table class="uu-table">
+      <thead>
+        <tr>
+          <th>{% trans "Payment ID" %}</th>
+          <th>{% trans "Order Ref" %}</th>
+          <th>{% trans "Type" %}</th>
+          <th>{% trans "Payer" %}</th>
+          <th>{% trans "Amount" %}</th>
+          <th>{% trans "Gateway / Method" %}</th>
+          <th>{% trans "Status" %}</th>
+          <th>{% trans "Date" %}</th>
+          <th>{% trans "Actions" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in payments %}
+          <tr>
+            <td><strong>{{ p.readable_id }}</strong></td>
+            <td>{{ p.order_ref }}</td>
+            <td>{{ p.get_transaction_type_display }}</td>
+            <td>{{ p.user.profile.display_name }}</td>
+            <td><strong>₹{{ p.amount }}</strong></td>
+            <td>{{ p.get_gateway_display }} / {{ p.get_method_display }}</td>
+            <td>
+              <span class="uu-badge{% if p.status == 'failed' or p.status == 'refunded' %} uu-badge-danger{% elif p.status == 'pending' %} uu-badge-warn{% endif %}">
+                {{ p.get_status_display }}
+              </span>
+            </td>
+            <td>{{ p.created_at|date:"Y-m-d H:i" }}</td>
+            <td>
+              <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                {% if p.invoice %}
+                  <a href="{% url 'payments:invoice_detail' p.invoice.pk %}" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "Invoice" %}</a>
+                {% elif p.status == 'pending' or p.status == 'failed' %}
+                  <a href="{% url 'payments:checkout' p.transaction_type p.object_id %}" class="uu-btn uu-btn-primary uu-btn-sm">{% trans "Pay" %}</a>
+                {% endif %}
+                {% if p.status == 'success' and user_role == 'admin' %}
+                  <form method="post" action="{% url 'payments:refund' p.pk %}" style="display:inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button type="submit" class="uu-btn uu-btn-danger uu-btn-sm">{% trans "Refund" %}</button>
+                  </form>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "partials/pagination.html" with page_obj=page_obj %}
+{% else %}
+  <div class="uu-empty">{% trans "No payments found." %}</div>
+{% endif %}
+{% endblock %}

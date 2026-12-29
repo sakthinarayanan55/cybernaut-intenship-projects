@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Admin Dashboard" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div class="uu-section-head">
+  <div>
+    <h1>{% trans "Admin Dashboard" %}</h1>
+    <p style="color:var(--text-muted);margin:0;">{% trans "Platform revenue, orders, verified users, transactions, invoices, and audit logs." %}</p>
+  </div>
+  <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+    <a href="{% url 'core:admin_vendors' %}" class="uu-btn uu-btn-primary">{% trans "Vendor Approvals" %} ({{ stats.unverified_users }})</a>
+    <a href="{% url 'market:orders_list' %}" class="uu-btn uu-btn-outline">{% trans "All Orders" %}</a>
+    <a href="{% url 'payments:history' %}" class="uu-btn uu-btn-outline">{% trans "Payments" %}</a>
+    <a href="{% url 'payments:invoices_list' %}" class="uu-btn uu-btn-outline">{% trans "Invoices" %}</a>
+    <a href="{% url 'core:audit_logs' %}" class="uu-btn uu-btn-outline">{% trans "Audit Logs" %}</a>
+    <a href="{% url 'core:export_csv' 'admin_revenue' %}" class="uu-btn uu-btn-outline">{% trans "Export CSV" %}</a>
+    <a href="/admin/" class="uu-btn uu-btn-outline">{% trans "Django Admin" %}</a>
+  </div>
+</div>
+
+<div class="uu-grid-stats">
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Total revenue" %}</div>
+    <div class="uu-stat-value">₹{{ stats.total_revenue|floatformat:2 }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Paid / Pending / Refunded" %}</div>
+    <div class="uu-stat-value" style="font-size:1.35rem;">{{ stats.payments_success }} / {{ stats.payments_pending }} / {{ stats.payments_refunded }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Total users" %}</div>
+    <div class="uu-stat-value">{{ stats.users_total }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Pending verification" %}</div>
+    <div class="uu-stat-value">{{ stats.unverified_users }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Orders / Bookings" %}</div>
+    <div class="uu-stat-value" style="font-size:1.45rem;">{{ stats.orders_total }} / {{ stats.bookings_total }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Invoices issued" %}</div>
+    <div class="uu-stat-value">{{ stats.invoices_total }}</div>
+  </div>
+</div>
+
+<h2>{% trans "Recent transactions" %}</h2>
+{% if recent_transactions %}
+  <div class="uu-table-wrap" style="margin-bottom:1.5rem;">
+    <table class="uu-table">
+      <thead>
+        <tr>
+          <th>{% trans "Payment ID" %}</th>
+          <th>{% trans "Order Ref" %}</th>
+          <th>{% trans "User" %}</th>
+          <th>{% trans "Type" %}</th>
+          <th>{% trans "Amount" %}</th>
+          <th>{% trans "Status" %}</th>
+          <th>{% trans "Invoice" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in recent_transactions %}
+          <tr>
+            <td><strong>{{ p.readable_id }}</strong></td>
+            <td>{{ p.order_ref }}</td>
+            <td>{{ p.user.profile.display_name }}</td>
+            <td>{{ p.get_transaction_type_display }}</td>
+            <td>₹{{ p.amount }}</td>
+            <td><span class="uu-badge{% if p.status == 'failed' or p.status == 'refunded' %} uu-badge-danger{% elif p.status == 'pending' %} uu-badge-warn{% endif %}">{{ p.get_status_display }}</span></td>
+            <td>
+              {% if p.invoice %}
+                <a href="{% url 'payments:invoice_detail' p.invoice.pk %}" class="uu-btn uu-btn-outline uu-btn-sm">{{ p.invoice.invoice_no }}</a>
+              {% else %}-{% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="uu-empty" style="margin-bottom:1.5rem;">{% trans "No payment transactions yet." %}</div>
+{% endif %}
+
+<h2>{% trans "Recent audit events" %}</h2>
+{% if recent_audit %}
+  <div class="uu-table-wrap">
+    <table class="uu-table">
+      <thead>
+        <tr>
+          <th>{% trans "Time" %}</th>
+          <th>{% trans "Actor" %}</th>
+          <th>{% trans "Entity" %}</th>
+          <th>{% trans "Transition" %}</th>
+          <th>{% trans "Result" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in recent_audit %}
+          <tr>
+            <td>{{ row.created_at|date:"Y-m-d H:i:s" }}</td>
+            <td>{{ row.actor.username|default:"system" }}</td>
+            <td>{{ row.entity_type }} {{ row.readable_ref }}</td>
+            <td>{{ row.old_state }} &rarr; {{ row.new_state }}</td>
+            <td>
+              <span class="uu-badge{% if row.result == 'denied' or row.result == 'failed' %} uu-badge-danger{% endif %}">
+                {{ row.get_result_display }}
+              </span>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="uu-empty">{% trans "No audit records yet." %}</div>
+{% endif %}
+{% endblock %}

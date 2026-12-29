@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras static %}
+
+{% block title %}{% trans "Green Wastage" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div class="uu-banner">
+  <div>
+    <h1>{% trans "Green Wastage & Animal Feed" %}</h1>
+    <p>{% trans "Unsold expired vegetables move here automatically. Everyone can inspect lots and order Feed-safe stock for animal farms. Compost-only lots are strictly blocked from animal feed." %}</p>
+  </div>
+  <a href="{% url 'waste:requests_list' %}" class="uu-btn uu-btn-light">{% trans "Feed Requests" %}</a>
+</div>
+
+<div class="uu-grid-stats">
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Total lots" %}</div>
+    <div class="uu-stat-value">{{ stats.total }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Unsorted lots" %}</div>
+    <div class="uu-stat-value">{{ stats.unsorted }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Feed-safe available" %}</div>
+    <div class="uu-stat-value">{{ stats.feed_safe }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Compost-only lots" %}</div>
+    <div class="uu-stat-value">{{ stats.compost }}</div>
+  </div>
+</div>
+
+<form method="get" class="uu-card uu-filter-bar">
+  <div>
+    <label for="f_disp">{% trans "Disposition" %}</label>
+    <select id="f_disp" name="disposition" class="uu-input">
+      <option value="">{% trans "All lots" %}</option>
+      <option value="feed_safe" {% if disposition_filter == "feed_safe" %}selected{% endif %}>{% trans "Feed-safe" %}</option>
+      <option value="unsorted" {% if disposition_filter == "unsorted" %}selected{% endif %}>{% trans "Unsorted" %}</option>
+      <option value="compost_only" {% if disposition_filter == "compost_only" %}selected{% endif %}>{% trans "Compost only" %}</option>
+    </select>
+  </div>
+  <div>
+    <label for="f_ani">{% trans "Suitable animal" %}</label>
+    <select id="f_ani" name="animal" class="uu-input">
+      <option value="">{% trans "All animals" %}</option>
+      <option value="cattle" {% if animal_filter == "cattle" %}selected{% endif %}>{% trans "Cow (Cattle)" %}</option>
+      <option value="goat" {% if animal_filter == "goat" %}selected{% endif %}>{% trans "Goat" %}</option>
+      <option value="poultry" {% if animal_filter == "poultry" %}selected{% endif %}>{% trans "Chicken (Poultry)" %}</option>
+      <option value="fish" {% if animal_filter == "fish" %}selected{% endif %}>{% trans "Fish" %}</option>
+      <option value="duck" {% if animal_filter == "duck" %}selected{% endif %}>{% trans "Duck" %}</option>
+    </select>
+  </div>
+  <div style="display:flex;gap:0.45rem;">
+    <button type="submit" class="uu-btn uu-btn-primary" style="flex:1;">{% trans "Filter" %}</button>
+    <a href="{% url 'waste:store' %}" class="uu-btn uu-btn-outline">{% trans "Reset" %}</a>
+  </div>
+</form>
+
+{% if lots %}
+  <div class="uu-grid">
+    {% for lot in lots %}
+      <article class="uu-card uu-card-hover uu-listing-card">
+        <div class="uu-listing-media">
+          <img src="{% static lot.vegetable.image_path %}" alt="{{ lot.vegetable.localized_name }}" class="{% if '.svg' in lot.vegetable.image_path %}is-svg{% endif %}">
+          <div class="uu-media-scrim"></div>
+          <span class="uu-grade-pill {% if lot.disposition == 'feed_safe' %}uu-grade-A{% elif lot.disposition == 'unsorted' %}uu-grade-B{% else %}uu-grade-C{% endif %}">
+            {{ lot.get_disposition_display }}
+          </span>
+          <span class="uu-timer-pill">{{ lot.get_status_display }}</span>
+        </div>
+        <div class="uu-listing-body">
+          <h3>{{ lot.vegetable.localized_name }} &mdash; {{ lot.readable_id }}</h3>
+          <div class="uu-price-row">
+            <span class="uu-price">{{ lot.available_qty_kg }} <small>{% trans "kg available" %}</small></span>
+          </div>
+          <div class="uu-meta">
+            <span><strong>{% trans "Store" %}:</strong> {{ lot.village_area|ta_text }}</span>
+            {% if lot.suitable_animals %}
+              <span><strong>{% trans "Animals" %}:</strong> {{ lot.suitable_animals_display }}</span>
+            {% endif %}
+          </div>
+          <a href="{% url 'waste:lot_detail' lot.pk %}" class="uu-btn uu-btn-primary uu-btn-block" style="margin-top:auto;">
+            {% if lot.disposition == "feed_safe" and lot.available_qty_kg > 0 %}
+              {% trans "View & Order Feed" %}
+            {% else %}
+              {% trans "View Lot Details" %}
+            {% endif %}
+          </a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  {% include "partials/pagination.html" with page_obj=page_obj %}
+{% else %}
+  <div class="uu-empty">{% trans "No wastage lots in store yet." %}</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Carrot">
+  <defs>
+    <linearGradient id="carGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="65%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#9a3412"/>
+    </linearGradient>
+  </defs>
+  <path d="M74 28 C82 18 90 14 96 14 C92 22 86 28 79 33 C90 26 98 25 104 28 C96 33 88 35 80 36 C88 38 94 42 98 48 C88 45 81 42 74 37 Z" fill="#16a34a"/>
+  <path d="M62 32 C74 30 88 42 84 56 L30 104 Q22 106 24 96 L56 36 Z" fill="url(#carGrad)"/>
+  <path d="M55 56 L66 61 M45 70 L55 74 M36 83 L44 86" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+</svg>

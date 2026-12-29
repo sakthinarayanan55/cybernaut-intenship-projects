@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras %}
+
+{% block title %}{% trans "Farmer Dashboard" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div class="uu-section-head">
+  <div>
+    <h1>{% trans "Seller / Farmer Dashboard" %}</h1>
+    <p style="color:var(--text-muted);margin:0;">{{ user.profile.display_name }} &bull; {{ user.profile.village_area|ta_text }}</p>
+  </div>
+  {% if user.profile.is_verified %}
+    <span class="uu-badge">{% trans "Verified" %}</span>
+  {% else %}
+    <span class="uu-badge uu-badge-warn">{% trans "Pending admin verification" %}</span>
+  {% endif %}
+</div>
+
+<div class="uu-quick-actions">
+  <a href="{% url 'market:listing_create' %}" class="uu-btn uu-btn-primary">+ {% trans "Create Vegetable Listing" %}</a>
+  <a href="{% url 'irrigation:dashboard' %}" class="uu-btn uu-btn-outline">{% trans "Irrigation" %}</a>
+  <a href="{% url 'market:my_listings' %}" class="uu-btn uu-btn-outline">{% trans "My Listings" %}</a>
+  <a href="{% url 'market:orders_list' %}" class="uu-btn uu-btn-outline">{% trans "Manage Orders" %}</a>
+  <a href="{% url 'payments:invoices_list' %}" class="uu-btn uu-btn-outline">{% trans "Invoices Issued" %}</a>
+  <a href="{% url 'market:price_board' %}" class="uu-btn uu-btn-outline">{% trans "Price Board" %}</a>
+  <a href="{% url 'core:export_csv' 'farmer_sales' %}" class="uu-btn uu-btn-outline">{% trans "Export CSV" %}</a>
+  <a href="{% url 'waste:manure_market' %}" class="uu-btn uu-btn-outline">{% trans "Order Manure" %}</a>
+</div>
+
+<div class="uu-grid-stats">
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Active listings" %}</div>
+    <div class="uu-stat-value">{{ stats.active_listings }} / {{ stats.listings_count }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Total sales orders" %}</div>
+    <div class="uu-stat-value">{{ stats.incoming_orders }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Pending orders" %}</div>
+    <div class="uu-stat-value">{{ stats.pending_orders }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Paid revenue" %}</div>
+    <div class="uu-stat-value">₹{{ stats.sales_revenue|floatformat:2 }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Invoices issued" %}</div>
+    <div class="uu-stat-value">{{ stats.invoices_issued }}</div>
+  </div>
+</div>
+
+<h2>{% trans "Recent incoming orders" %}</h2>
+{% if recent_orders %}
+  <div class="uu-table-wrap" style="margin-bottom:1.5rem;">
+    <table class="uu-table">
+      <thead>
+        <tr>
+          <th>{% trans "Order ID" %}</th>
+          <th>{% trans "Vegetable" %}</th>
+          <th>{% trans "Buyer" %}</th>
+          <th>{% trans "Total" %}</th>
+          <th>{% trans "Payment" %}</th>
+          <th>{% trans "Status" %}</th>
+          <th>{% trans "Actions" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ord in recent_orders %}
+          <tr>
+            <td><strong>{{ ord.readable_id }}</strong></td>
+            <td>{{ ord.listing.vegetable.localized_name }}</td>
+            <td>{{ ord.buyer.profile.display_name }}</td>
+            <td>₹{{ ord.total_price }}</td>
+            <td><span class="uu-badge{% if ord.payment_status != 'paid' %} uu-badge-warn{% endif %}">{{ ord.get_payment_status_display }}</span></td>
+            <td><span class="uu-badge">{{ ord.get_status_display }}</span></td>
+            <td><a href="{% url 'market:order_detail' ord.pk %}" class="uu-btn uu-btn-primary uu-btn-sm">{% trans "Manage" %}</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="uu-empty" style="margin-bottom:1.5rem;">{% trans "No incoming orders yet." %}</div>
+{% endif %}
+
+<div class="uu-grid-2" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.25rem;">
+  <div>
+    <h2>{% trans "Recent listings" %}</h2>
+    {% if recent_listings %}
+      <div class="uu-table-wrap">
+        <table class="uu-table">
+          <thead><tr><th>{% trans "ID" %}</th><th>{% trans "Vegetable" %}</th><th>{% trans "Price/kg" %}</th><th>{% trans "Avail" %}</th></tr></thead>
+          <tbody>
+            {% for item in recent_listings %}
+              <tr>
+                <td>{{ item.readable_id }}</td>
+                <td>{{ item.vegetable.localized_name }}</td>
+                <td>₹{{ item.price_per_kg }}</td>
+                <td>{{ item.available_qty_kg }} kg</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="uu-empty">{% trans "No listings created yet." %}</div>
+    {% endif %}
+  </div>
+  <div>
+    <h2>{% trans "Recent invoices issued" %}</h2>
+    {% if recent_invoices %}
+      <div class="uu-table-wrap">
+        <table class="uu-table">
+          <thead><tr><th>{% trans "Invoice" %}</th><th>{% trans "Buyer" %}</th><th>{% trans "Total" %}</th><th>{% trans "PDF" %}</th></tr></thead>
+          <tbody>
+            {% for inv in recent_invoices %}
+              <tr>
+                <td><a href="{% url 'payments:invoice_detail' inv.pk %}"><strong>{{ inv.invoice_no }}</strong></a></td>
+                <td>{{ inv.user.profile.display_name }}</td>
+                <td>₹{{ inv.total }}</td>
+                <td><a href="{% url 'payments:invoice_pdf' inv.pk %}" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "PDF" %}</a></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="uu-empty">{% trans "No invoices issued yet." %}</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

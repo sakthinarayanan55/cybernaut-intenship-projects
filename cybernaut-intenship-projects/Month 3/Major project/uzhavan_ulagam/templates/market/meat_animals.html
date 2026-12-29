@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras static %}
+
+{% block title %}{% trans "Meat, Eggs & Live Animals" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div class="uu-banner">
+  <div>
+    <h1>{% if owner_farm_label %}{{ owner_farm_label }} {% trans "Products" %}{% else %}{% trans "Meat, Eggs & Live Animals" %}{% endif %}</h1>
+    {% if owner_farm_label %}
+      <p>{% trans "Showing products only for your registered farm type" %}: <strong>{{ owner_farm_label }}</strong></p>
+    {% else %}
+      <p>{% trans "Direct from verified poultry, goat, and fish farms — fresh eggs, live chicken, chicken meat, live goats, mutton, fish meat, and live fish. (Manure products are listed separately on the Manure page.)" %}</p>
+    {% endif %}
+  </div>
+  <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+    <a href="{% url 'market:browse' %}" class="uu-btn uu-btn-ghost-light uu-btn-sm">{% trans "Vegetables & Fruits" %}</a>
+    <a href="{% url 'waste:manure_market' %}" class="uu-btn uu-btn-ghost-light uu-btn-sm">{% trans "Manure Only" %}</a>
+    {% if user_role == "farm_owner" or user_role == "admin" %}
+      <a href="{% url 'waste:manure_create' %}" class="uu-btn uu-btn-light uu-btn-sm">+ {% trans "List Product" %}</a>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Category Filter Chips (strictly scoped for Farm Owners; all visible to Buyers/Farmers/Guests/Admin) -->
+{% if meat_categories or meat_types %}
+<div class="uu-chip-bar" style="margin-bottom:0.65rem;">
+  <div class="uu-chip-row">
+    {% if not owner_farm_type %}
+      <a href="{% url 'market:meat_animals' %}" class="uu-veg-chip {% if not category and not product_type %}is-active{% endif %}">{% trans "All" %}</a>
+    {% endif %}
+    {% for code, label in meat_categories %}
+      <a href="{% url 'market:meat_animals' %}?category={{ code }}" class="uu-veg-chip {% if category == code %}is-active{% endif %}">{{ label }}</a>
+    {% endfor %}
+  </div>
+  <div class="uu-chip-row">
+    {% for code, label in meat_types %}
+      <a href="{% url 'market:meat_animals' %}?type={{ code }}" class="uu-veg-chip {% if product_type == code %}is-active{% endif %}">{{ label }}</a>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<form method="get" class="uu-card uu-filter-bar" style="margin-bottom:1.25rem;">
+  {% if category %}<input type="hidden" name="category" value="{{ category }}">{% endif %}
+  {% if product_type %}<input type="hidden" name="type" value="{{ product_type }}">{% endif %}
+  <div>
+    <label>{% trans "Search farm / location" %}</label>
+    <input type="text" name="q" value="{{ q }}" class="uu-input" placeholder="{% trans 'Farm name, village...' %}">
+  </div>
+  <div>
+    <label>{% trans "Sort by" %}</label>
+    <select name="sort" class="uu-input">
+      <option value="newest" {% if sort_by == 'newest' %}selected{% endif %}>{% trans "Newest first" %}</option>
+      <option value="price_asc" {% if sort_by == 'price_asc' %}selected{% endif %}>{% trans "Price: low to high" %}</option>
+      <option value="price_desc" {% if sort_by == 'price_desc' %}selected{% endif %}>{% trans "Price: high to low" %}</option>
+    </select>
+  </div>
+  <button type="submit" class="uu-btn uu-btn-primary">{% trans "Apply" %}</button>
+  {% if category or product_type or q %}
+    <a href="{% url 'market:meat_animals' %}" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "Reset" %}</a>
+  {% endif %}
+</form>
+
+{% if products %}
+  <div class="uu-grid">
+    {% for item in products %}
+      <article class="uu-card uu-card-hover uu-listing-card">
+        <a href="{% url 'waste:manure_detail' item.pk %}" style="text-decoration:none;color:inherit;">
+          <div class="uu-listing-media">
+            <img src="{{ item.photo_url }}" alt="{{ item.get_manure_type_display }}" loading="lazy">
+            <span class="uu-grade-pill">{{ item.get_category_display }}</span>
+            {% if item.uploaded_photo %}<span class="uu-photo-tag">{% trans "Farm photo" %}</span>{% endif %}
+          </div>
+        </a>
+        <div class="uu-listing-body">
+          <h3 class="uu-card-title">{{ item.get_manure_type_display }}</h3>
+          <div class="uu-card-by">{% trans "by" %} {{ item.farm_owner.profile.display_name }}</div>
+          <div class="uu-card-loc">{{ item.village_area|ta_text }}</div>
+          <div class="uu-kv-row"><span>{% trans "Available" %}</span><strong>{{ item.available_qty_kg }} {{ item.get_unit_display }}</strong></div>
+          <div class="uu-kv-row"><span>{% trans "Price" %}</span><strong style="color:var(--primary);">₹{{ item.price_per_kg }} / {{ item.get_unit_display }}</strong></div>
+          <a href="{% url 'waste:manure_detail' item.pk %}" class="uu-btn uu-btn-primary uu-btn-block uu-btn-sm" style="margin-top:0.55rem;">{% trans "View & Buy" %}</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  {% include "partials/pagination.html" with page_obj=page_obj %}
+{% else %}
+  <div class="uu-empty">{% trans "No meat, egg, or live animal listings match your filters." %}</div>
+{% endif %}
+{% endblock %}

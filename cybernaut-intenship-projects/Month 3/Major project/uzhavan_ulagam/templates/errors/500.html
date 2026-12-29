@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}500 — {% trans "Server error" %}{% endblock %}
+
+{% block content %}
+<div class="uu-card uu-form-card" style="text-align:center;">
+  <h1 style="font-size:3rem;color:var(--danger);">500</h1>
+  <h2>{% trans "Something went wrong" %}</h2>
+  <p style="color:var(--text-muted);">{% trans "Please try again in a moment." %}</p>
+  <a href="{% url 'core:landing' %}" class="uu-btn uu-btn-primary">{% trans "Back to home" %}</a>
+</div>
+{% endblock %}

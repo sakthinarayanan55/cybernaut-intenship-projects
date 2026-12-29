@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras %}
+
+{% block title %}{% trans "Vendor Verification Queue" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div class="uu-banner">
+  <div>
+    <h1>{% trans "Vendor Verification Approvals" %}</h1>
+    <p>{% trans "Review vendor business details & uploaded photos (poultry farms, goat farms, fish tanks, vehicles) and approve or reject." %}</p>
+  </div>
+  <a href="{% url 'core:admin_home' %}" class="uu-btn uu-btn-light uu-btn-sm">&larr; {% trans "Admin Dashboard" %}</a>
+</div>
+
+<div class="uu-chip-row" style="margin-bottom:1.25rem;">
+  <a href="?status=pending" class="uu-veg-chip {% if status_filter == 'pending' %}is-active{% endif %}">{% trans "Pending" %} ({{ counts.pending }})</a>
+  <a href="?status=approved" class="uu-veg-chip {% if status_filter == 'approved' %}is-active{% endif %}">{% trans "Approved" %} ({{ counts.approved }})</a>
+  <a href="?status=rejected" class="uu-veg-chip {% if status_filter == 'rejected' %}is-active{% endif %}">{% trans "Rejected" %} ({{ counts.rejected }})</a>
+  <a href="?status=all" class="uu-veg-chip {% if status_filter == 'all' %}is-active{% endif %}">{% trans "All Vendors" %}</a>
+</div>
+
+{% if vendors %}
+  <div class="uu-grid">
+    {% for v in vendors %}
+      <article class="uu-card uu-listing-card">
+        <div class="uu-listing-media" style="height:200px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;">
+          {% if v.business_photo %}
+            <img src="{{ v.business_photo }}" alt="{{ v.business_name|default:v.display_name }}" style="width:100%;height:100%;object-fit:cover;">
+          {% else %}
+            <span style="color:var(--text-muted);font-size:0.86rem;">{% trans "No business photo" %}</span>
+          {% endif %}
+          <span class="uu-grade-pill">{{ v.role_badge_label }}</span>
+        </div>
+        <div class="uu-listing-body">
+          <h3 class="uu-card-title">{{ v.business_name|default:v.display_name }}</h3>
+          <div class="uu-card-by">{{ v.display_name }} (@{{ v.user.username }})</div>
+          <div class="uu-card-loc">{{ v.village_area|ta_text|default:"-" }} &bull; {{ v.contact_phone|default:"-" }}</div>
+          <div class="uu-kv-row">
+            <span>{% trans "Status" %}</span>
+            <span class="uu-badge{% if v.verification_status == 'rejected' %} uu-badge-danger{% elif v.verification_status == 'pending' %} uu-badge-warn{% endif %}">{{ v.get_verification_status_display }}</span>
+          </div>
+          {% if v.verification_note %}
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.3rem;">{{ v.verification_note }}</div>
+          {% endif %}
+          <div style="display:flex;gap:0.45rem;margin-top:0.75rem;flex-wrap:wrap;">
+            {% if v.verification_status != "approved" %}
+              <form method="post" action="{% url 'core:admin_vendor_action' v.pk %}" style="flex:1;">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="approve">
+                <button type="submit" class="uu-btn uu-btn-primary uu-btn-sm uu-btn-block">&#10003; {% trans "Approve & Verify" %}</button>
+              </form>
+            {% endif %}
+            {% if v.verification_status != "rejected" %}
+              <form method="post" action="{% url 'core:admin_vendor_action' v.pk %}" style="flex:1;">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="reject">
+                <input type="hidden" name="note" value="Please upload a clearer photo of your business and resubmit.">
+                <button type="submit" class="uu-btn uu-btn-danger uu-btn-sm uu-btn-block">{% trans "Reject" %}</button>
+              </form>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  {% include "partials/pagination.html" with page_obj=page_obj %}
+{% else %}
+  <div class="uu-empty">{% trans "No vendor registrations in this queue." %}</div>
+{% endif %}
+{% endblock %}

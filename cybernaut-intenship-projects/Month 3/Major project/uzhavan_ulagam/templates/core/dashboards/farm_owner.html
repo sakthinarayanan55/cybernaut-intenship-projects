@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras %}
+
+{% block title %}{{ farm_type_label }} {% trans "Farm Dashboard" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div class="uu-banner">
+  <div>
+    <h1>
+      {{ farm_type_label }} {% trans "Farm Dashboard" %}
+    </h1>
+    <p>
+      {{ user.profile.display_name }} &bull; {{ user.profile.village_area|ta_text }}
+      {% if user.profile.is_verified %}&bull; {% trans "Verified" %}{% else %}&bull; {% trans "Pending verification" %}{% endif %}
+    </p>
+  </div>
+  <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+    <a href="{% url 'farm_ops:dashboard' %}" class="uu-btn uu-btn-light">{% trans "My Farm" %}</a>
+    <a href="{% url 'waste:manure_create' %}" class="uu-btn uu-btn-ghost-light">+ {% trans "List" %} {{ farm_type_label }} {% trans "Product" %}</a>
+    <a href="{% url 'waste:manure_orders' %}" class="uu-btn uu-btn-ghost-light">{% trans "Orders" %}</a>
+    <a href="{% url 'payments:invoices_list' %}" class="uu-btn uu-btn-ghost-light">{% trans "Invoices" %}</a>
+  </div>
+</div>
+
+<!-- Quick list buttons strictly for this owner's registered farm type -->
+<div class="uu-quick-actions" style="margin-bottom:1.25rem;">
+  {% for code, label in product_shortcuts %}
+    <a href="{% url 'waste:manure_create' %}?type={{ code }}" class="uu-btn uu-btn-primary uu-btn-sm">+ {% trans "List" %} {{ label }}</a>
+  {% endfor %}
+  <a href="{% url 'waste:store' %}?disposition=feed_safe{% if farm_type %}&animal={{ farm_type }}{% endif %}" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "Order Feed-safe Wastage" %}</a>
+  <a href="{{ farm_market_url }}" class="uu-btn uu-btn-outline uu-btn-sm">{{ farm_type_label }} {% trans "Products" %}</a>
+  <a href="{% url 'market:browse' %}" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "Browse Market" %}</a>
+</div>
+
+<div class="uu-grid-stats">
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{{ farm_type_label }} {% trans "listings" %}</div>
+    <div class="uu-stat-value">{{ stats.manure_listings }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Paid sales revenue" %}</div>
+    <div class="uu-stat-value">₹{{ stats.manure_revenue|floatformat:2 }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Feed-safe lots available" %}</div>
+    <div class="uu-stat-value">{{ stats.feed_safe_available }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "My feed requests" %}</div>
+    <div class="uu-stat-value">{{ stats.my_requests }}</div>
+  </div>
+</div>
+
+<h2>{% trans "My Listed Products" %} ({{ farm_type_label }})</h2>
+{% if recent_products %}
+  <div class="uu-table-wrap" style="margin-bottom:1.5rem;">
+    <table class="uu-table">
+      <thead>
+        <tr>
+          <th>{% trans "ID" %}</th>
+          <th>{% trans "Category" %}</th>
+          <th>{% trans "Product" %}</th>
+          <th>{% trans "Available" %}</th>
+          <th>{% trans "Price" %}</th>
+          <th>{% trans "Action" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in recent_products %}
+          <tr>
+            <td><strong>{{ item.readable_id }}</strong></td>
+            <td><span class="uu-badge">{{ item.get_category_display }}</span></td>
+            <td>{{ item.get_manure_type_display }}</td>
+            <td>{{ item.available_qty_kg }} {{ item.unit }}</td>
+            <td>₹{{ item.price_per_kg }} / {{ item.unit }}</td>
+            <td><a href="{% url 'waste:manure_detail' item.pk %}" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "View" %}</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="uu-empty" style="margin-bottom:1.5rem;">{% trans "No products listed yet. Use the quick buttons above to list your farm products." %}</div>
+{% endif %}
+
+<h2>{% trans "Recent feed requests" %}</h2>
+{% if recent_requests %}
+  <div class="uu-table-wrap">
+    <table class="uu-table">
+      <thead>
+        <tr>
+          <th>{% trans "Request ID" %}</th>
+          <th>{% trans "Vegetable" %}</th>
+          <th>{% trans "Quantity (kg)" %}</th>
+          <th>{% trans "Status" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for req in recent_requests %}
+          <tr>
+            <td><strong>{{ req.readable_id }}</strong></td>
+            <td>{{ req.waste_lot.vegetable.localized_name }}</td>
+            <td>{{ req.qty_kg }}</td>
+            <td><span class="uu-badge">{{ req.get_status_display }}</span></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="uu-empty">{% trans "No feed requests submitted yet." %}</div>
+{% endif %}
+{% endblock %}

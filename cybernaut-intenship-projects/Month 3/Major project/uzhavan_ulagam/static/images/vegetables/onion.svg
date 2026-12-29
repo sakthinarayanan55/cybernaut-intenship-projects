@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Onion">
+  <defs>
+    <radialGradient id="oniGrad" cx="40%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#f5d0fe"/>
+      <stop offset="45%" stop-color="#a21caf"/>
+      <stop offset="100%" stop-color="#581c87"/>
+    </radialGradient>
+  </defs>
+  <path d="M60 18 Q62 32 75 44 Q98 62 92 84 Q86 102 60 104 Q34 102 28 84 Q22 62 45 44 Q58 32 60 18 Z" fill="url(#oniGrad)"/>
+  <path d="M60 28 Q50 56 50 98" stroke="#f0abfc" stroke-width="2" opacity="0.45" fill="none"/>
+  <path d="M60 28 Q70 56 70 98" stroke="#f0abfc" stroke-width="2" opacity="0.45" fill="none"/>
+  <path d="M52 103 L50 110 M60 104 L60 111 M68 103 L70 110" stroke="#a16207" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

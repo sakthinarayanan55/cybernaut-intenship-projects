@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Add Cultivation" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div style="max-width:590px;margin:0 auto 0.75rem auto;">
+  <a href="{% url 'irrigation:dashboard' %}" class="uu-btn uu-btn-outline uu-btn-sm">&larr; {% trans "Irrigation" %}</a>
+</div>
+
+<div class="uu-card uu-form-card">
+  <h1>{% trans "Add Cultivation" %}</h1>
+  <p style="color:var(--text-muted);margin-bottom:1.25rem;">
+    {% trans "Track what crops are growing on your land and which irrigation method is used." %}
+  </p>
+
+  <form method="post">
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="uu-field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}<ul class="uu-errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+    {% endfor %}
+    <button type="submit" class="uu-btn uu-btn-primary uu-btn-block">{% trans "Save Cultivation" %}</button>
+  </form>
+
+  <datalist id="uu-crop-options">
+    {% for crop in form.crop_options %}<option value="{{ crop }}"></option>{% endfor %}
+  </datalist>
+  <datalist id="uu-acre-presets">
+    <option value="0.5"></option><option value="1"></option><option value="1.5"></option>
+    <option value="2"></option><option value="3"></option><option value="5"></option>
+  </datalist>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras %}
+
+{% block title %}{% trans "Assign Transport" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div class="uu-card uu-form-card">
+  <h1>{% trans "Assign Transporter & Vehicle" %}</h1>
+  <p style="color:var(--text-muted);margin-bottom:1.25rem;">
+    {% trans "Select an active vehicle and transporter to dispatch this delivery." %}
+  </p>
+
+  <form method="post">
+    {% csrf_token %}
+    <div style="display:grid;gap:0.75rem;margin-bottom:1.25rem;">
+      {% for v in vehicles %}
+        <label class="uu-card" style="display:flex;align-items:center;gap:0.85rem;cursor:pointer;padding:0.95rem;">
+          <input type="radio" name="vehicle_id" value="{{ v.pk }}" required style="width:auto;min-height:auto;">
+          <div style="flex:1;">
+            <strong>{{ v.transporter.profile.display_name }}</strong> &mdash; {{ v.vehicle_number }} ({{ v.get_vehicle_type_display }})
+            <div class="uu-help">
+              {% trans "Contact" %}: {{ v.transporter.profile.contact_phone|default:"-" }} &bull;
+              {{ v.transporter.profile.village_area|ta_text }} &bull;
+              {{ v.capacity_kg|floatformat:0 }} kg &bull;
+              <strong>₹{{ v.rent_per_10km|floatformat:0 }} / 10 km</strong>
+            </div>
+          </div>
+        </label>
+      {% empty %}
+        <div class="uu-empty">{% trans "No active vehicles available." %}</div>
+      {% endfor %}
+    </div>
+
+    {% if vehicles %}
+      <button type="submit" class="uu-btn uu-btn-primary uu-btn-block">{% trans "Confirm Assignment" %}</button>
+    {% endif %}
+  </form>
+</div>
+{% endblock %}

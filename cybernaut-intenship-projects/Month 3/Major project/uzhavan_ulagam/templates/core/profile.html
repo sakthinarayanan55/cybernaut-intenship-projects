@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras %}
+
+{% block title %}{% trans "My Profile" %} ({{ profile.role_badge_label }}) — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div class="uu-banner">
+  <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+    {% if profile.business_photo %}
+      <img src="{{ profile.business_photo }}" alt="Business photo" style="width:76px;height:76px;object-fit:cover;border-radius:14px;border:2px solid rgba(255,255,255,0.65);">
+    {% else %}
+      <div style="width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,0.18);border:2px solid rgba(255,255,255,0.5);display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:800;">
+        {{ profile.display_name|slice:":1"|upper }}
+      </div>
+    {% endif %}
+    <div>
+      <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.2rem;">
+        <span style="padding:0.2rem 0.65rem;border-radius:999px;background:rgba(255,255,255,0.22);font-size:0.76rem;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;">
+          {% trans "Active Role" %}: {{ profile.role_badge_label }}
+        </span>
+        {% if profile.is_verified %}
+          <span style="padding:0.2rem 0.6rem;border-radius:999px;background:#dcfce7;color:#14532d;font-size:0.75rem;font-weight:700;">&#10003; {% trans "Verified" %}</span>
+        {% else %}
+          <span style="padding:0.2rem 0.6rem;border-radius:999px;background:#fef3c7;color:#78350f;font-size:0.75rem;font-weight:700;">&#9203; {{ profile.get_verification_status_display }}</span>
+        {% endif %}
+      </div>
+      <h1 style="margin:0;">{{ profile.display_name }}</h1>
+      <p style="margin:0.15rem 0 0 0;">@{{ user.username }} &bull; {{ profile.village_area|ta_text|default:"-" }} {% if profile.contact_phone %}&bull; {{ profile.contact_phone }}{% endif %}</p>
+    </div>
+  </div>
+  <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+    <a href="{% url 'core:dashboard' %}" class="uu-btn uu-btn-light uu-btn-sm">{% trans "My Dashboard" %}</a>
+    {% if role == "admin" %}
+      <a href="{% url 'core:admin_vendors' %}" class="uu-btn uu-btn-ghost-light uu-btn-sm">{% trans "Vendor Approvals" %}</a>
+    {% elif role == "farmer" %}
+      <a href="{% url 'market:listing_create' %}" class="uu-btn uu-btn-ghost-light uu-btn-sm">+ {% trans "Sell Veg" %}</a>
+    {% elif role == "farm_owner" %}
+      <a href="{% url 'waste:manure_create' %}" class="uu-btn uu-btn-ghost-light uu-btn-sm">+ {% trans "List Product" %}</a>
+    {% elif role == "transporter" %}
+      <a href="{% url 'transport:add_vehicle' %}" class="uu-btn uu-btn-ghost-light uu-btn-sm">+ {% trans "Add Vehicle" %}</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="uu-grid-stats">
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Account Type" %}</div>
+    <div class="uu-stat-value" style="font-size:1.25rem;">{{ profile.role_badge_label }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "My Orders" %}</div>
+    <div class="uu-stat-value">{{ stats.orders }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "My Invoices" %}</div>
+    <div class="uu-stat-value">{{ stats.invoices }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Vehicle Bookings" %}</div>
+    <div class="uu-stat-value">{{ stats.bookings }}</div>
+  </div>
+</div>
+
+<div class="uu-grid-2" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.25rem;">
+  <section class="uu-card">
+    <h2>{% trans "Edit Profile Details" %}</h2>
+    <form method="post" enctype="multipart/form-data" style="margin-top:0.75rem;">
+      {% csrf_token %}
+      {% for field in form %}
+        {% if field.is_hidden %}
+          {{ field }}
+        {% else %}
+          <div class="uu-field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<ul class="uu-errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+      <button type="submit" class="uu-btn uu-btn-primary uu-btn-block">{% trans "Save Profile" %}</button>
+    </form>
+  </section>
+
+  <section class="uu-card">
+    <h2>{% trans "Business Photo & Verification" %}</h2>
+    {% if profile.business_photo %}
+      <img src="{{ profile.business_photo }}" alt="Business photo" style="width:100%;max-height:240px;object-fit:cover;border-radius:12px;border:1px solid var(--border);margin:0.6rem 0;">
+    {% else %}
+      <div class="uu-empty" style="margin:0.6rem 0;">{% trans "No business photo uploaded yet." %}</div>
+    {% endif %}
+    <div class="uu-kv-row"><span>{% trans "Business Name" %}</span><strong>{{ profile.business_name|default:"-" }}</strong></div>
+    <div class="uu-kv-row"><span>{% trans "GSTIN" %}</span><strong>{{ profile.gstin|default:"-" }}</strong></div>
+    <div class="uu-kv-row"><span>{% trans "Rating" %}</span><strong>&#9733; {{ profile.rating }}</strong></div>
+    <div class="uu-kv-row"><span>{% trans "Verification" %}</span><strong>{{ profile.get_verification_status_display }}</strong></div>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:1rem;">
+      <a href="{% url 'market:orders_list' %}" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "My Orders" %}</a>
+      <a href="{% url 'payments:invoices_list' %}" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "Invoices" %}</a>
+      <a href="{% url 'payments:history' %}" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "Payments" %}</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

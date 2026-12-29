@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Add" %} {{ cfg.stock_noun }} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div style="max-width:600px;margin:0 auto 0.75rem auto;">
+  <a href="{% url 'farm_ops:dashboard' %}" class="uu-btn uu-btn-outline uu-btn-sm">&larr; {{ cfg.title }}</a>
+</div>
+<div class="uu-card uu-form-card">
+  <h1>{% trans "Add" %} {{ cfg.stock_noun }}</h1>
+  <form method="post">
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="uu-field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}<ul class="uu-errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+    {% endfor %}
+    <button type="submit" class="uu-btn uu-btn-primary uu-btn-block">{% trans "Save Count" %}</button>
+  </form>
+  <datalist id="uu-batch-options">
+    {% for ex in form.stock_examples %}
+      <option value="{{ ex }}"></option>
+    {% endfor %}
+  </datalist>
+</div>
+{% endblock %}

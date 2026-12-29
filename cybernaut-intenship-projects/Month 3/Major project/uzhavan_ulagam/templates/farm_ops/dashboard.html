@@ -1,0 +1,289 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras static %}
+
+{% block title %}{{ cfg.title }} — உழவன் உலகம்{% endblock %}
+
+{% block extra_css %}
+<style>
+  .uu-slider-card { padding: 0; overflow: hidden; margin-bottom: 1.5rem; border-radius: 18px; }
+  .uu-slider-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 0.6rem; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); background: var(--surface);
+  }
+  .uu-slider-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 580px; min-height: 240px; background: #0b1c13; overflow: hidden; }
+  .uu-slide { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 0.35s ease; }
+  .uu-slide.is-active { opacity: 1; pointer-events: auto; z-index: 2; }
+  .uu-slide img.uu-slide-fg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 52%; display: block; }
+  .uu-slide-scrim { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, transparent 58%, rgba(7,25,16,0.82) 100%); pointer-events: none; }
+  .uu-slide-caption { position: absolute; left: 1.4rem; right: 1.4rem; bottom: 2rem; color: #fff; z-index: 3; }
+  .uu-slide-caption h2 { color: #fff; font-size: clamp(1.2rem, 2.3vw, 1.7rem); margin: 0 0 0.2rem 0; }
+  .uu-slide-caption p { margin: 0; color: rgba(240,250,244,0.9); font-size: 0.9rem; }
+  .uu-slide-nav {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
+    width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.45);
+    background: rgba(8,22,14,0.65); color: #fff; font-size: 1.3rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .uu-slide-prev { left: 0.75rem; }
+  .uu-slide-next { right: 0.75rem; }
+  .uu-slide-dots { position: absolute; bottom: 0.75rem; left: 50%; transform: translateX(-50%); display: flex; gap: 0.4rem; z-index: 4; }
+  .uu-slide-dot { width: 9px; height: 9px; border-radius: 50%; border: none; padding: 0; background: rgba(255,255,255,0.45); cursor: pointer; }
+  .uu-slide-dot.is-active { background: #fff; width: 22px; border-radius: 999px; }
+  .uu-motor-on { background: #166534; color: #ffffff; }
+  .uu-motor-off { background: #4b5563; color: #ffffff; }
+  @media (max-width: 767px) {
+    .uu-slider-stage { height: auto; aspect-ratio: 4 / 3; min-height: 0; }
+    .uu-slide-caption { left: 0.9rem; right: 0.9rem; bottom: 1.7rem; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="uu-banner">
+  <div>
+    <h1>{{ cfg.title }}</h1>
+    <p>{{ cfg.subtitle }}</p>
+  </div>
+  <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+    <a href="{% url 'farm_ops:add_unit' %}" class="uu-btn uu-btn-light">+ {% trans "Add" %} {{ cfg.unit_noun }}</a>
+    <a href="{% url 'farm_ops:add_stock' %}" class="uu-btn uu-btn-ghost-light">+ {% trans "Add" %} {{ cfg.stock_noun }}</a>
+    <a href="{% url 'farm_ops:add_equipment' %}" class="uu-btn uu-btn-ghost-light">+ {% trans "Add Equipment" %}</a>
+  </div>
+</div>
+
+<!-- Irrigation-style 3-Slide Photo Showcase (Auto-slides every 10s, pauses on hover) -->
+<div class="uu-card uu-slider-card" id="uu-farm-slider">
+  <div class="uu-slider-top">
+    <div class="uu-unit-toggle" role="tablist">
+      {% for img_path, title, desc in cfg.slides %}
+        <button type="button" class="uu-unit-btn {% if forloop.first %}is-active{% endif %}" data-fops-slide="{{ forloop.counter0 }}">{{ title }}</button>
+      {% endfor %}
+    </div>
+    <span class="uu-badge">
+      {% trans "Private" %} — {{ farm_type_label }}
+    </span>
+  </div>
+  <div class="uu-slider-stage">
+    {% for img_path, title, desc in cfg.slides %}
+      <div class="uu-slide {% if forloop.first %}is-active{% endif %}" data-fops-panel="{{ forloop.counter0 }}">
+        <img src="{% static img_path %}" alt="{{ title }}" class="uu-slide-fg">
+        <div class="uu-slide-scrim"></div>
+        <div class="uu-slide-caption">
+          <h2>{{ title }}</h2>
+          <p>{{ desc }}</p>
+        </div>
+      </div>
+    {% endfor %}
+    <button type="button" class="uu-slide-nav uu-slide-prev" aria-label="{% trans 'Previous slide' %}" onclick="moveFopsSlide(-1)">&lsaquo;</button>
+    <button type="button" class="uu-slide-nav uu-slide-next" aria-label="{% trans 'Next slide' %}" onclick="moveFopsSlide(1)">&rsaquo;</button>
+    <div class="uu-slide-dots">
+      {% for img_path, title, desc in cfg.slides %}
+        <button type="button" class="uu-slide-dot {% if forloop.first %}is-active{% endif %}" data-fops-dot="{{ forloop.counter0 }}" onclick="setFopsSlide({{ forloop.counter0 }})"></button>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- KPI Summary Cards (Same design & overflow protection as Irrigation) -->
+<div class="uu-grid-stats">
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{{ cfg.unit_label }}</div>
+    <div class="uu-stat-value">{{ stats.units_count }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{{ cfg.stock_label }}</div>
+    <div class="uu-stat-value">{{ stats.total_stock }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{{ cfg.equip_label }}</div>
+    <div class="uu-stat-value">{{ stats.total_equip_units }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Running Now" %}</div>
+    <div class="uu-stat-value">{{ stats.running_equip_units }} <small style="font-size:0.85rem;font-weight:600;color:var(--text-muted);">/ {{ stats.total_equip_units }}</small></div>
+  </div>
+</div>
+
+<!-- Equipment Photo Cards Grid (Auto Food Distributors, Drinkers, Aerators, Milking Machines) -->
+<div class="uu-section-head">
+  <h2>{{ cfg.equip_label }} ({{ stats.total_equip_units }})</h2>
+  <a href="{% url 'farm_ops:add_equipment' %}" class="uu-btn uu-btn-primary uu-btn-sm">+ {% trans "Add Equipment" %}</a>
+</div>
+
+{% if equipment %}
+  <div class="uu-grid" style="margin-bottom:2rem;">
+    {% for eq in equipment %}
+      <article class="uu-card uu-card-hover uu-listing-card">
+        <div class="uu-listing-media">
+          <img src="{{ eq.photo_url }}" alt="{{ eq.name }}" loading="lazy">
+          <span class="uu-grade-pill {% if eq.is_running %}uu-motor-on{% else %}uu-motor-off{% endif %}">
+            {% if eq.is_running %}&#9679; {% trans "Running (ON)" %}{% else %}{% trans "Stopped (OFF)" %}{% endif %}
+          </span>
+          <span class="uu-timer-pill">&times;{{ eq.quantity }}</span>
+        </div>
+        <div class="uu-listing-body">
+          <h3 class="uu-card-title">{{ eq.name }}</h3>
+          <div class="uu-card-by">{{ eq.get_equipment_type_display }}</div>
+          <div class="uu-card-loc">{{ eq.unit.name }}{% if eq.capacity_label %} &bull; {{ eq.capacity_label }}{% endif %}</div>
+          <div class="uu-kv-row">
+            <span>{% trans "Quantity" %}</span>
+            <strong>{{ eq.quantity }}</strong>
+          </div>
+          <div class="uu-kv-row">
+            <span>{% trans "Status" %}</span>
+            <strong>{% if eq.is_running %}{% trans "Running" %}{% else %}{% trans "Stopped" %}{% endif %}</strong>
+          </div>
+          <div style="display:flex;gap:0.45rem;margin-top:0.55rem;">
+            <form method="post" action="{% url 'farm_ops:toggle_equipment' eq.pk %}" style="flex:1;">
+              {% csrf_token %}
+              <button type="submit" class="uu-btn {% if eq.is_running %}uu-btn-danger{% else %}uu-btn-primary{% endif %} uu-btn-sm uu-btn-block">
+                {% if eq.is_running %}{% trans "Turn OFF" %}{% else %}{% trans "Turn ON" %}{% endif %}
+              </button>
+            </form>
+            <form method="post" action="{% url 'farm_ops:delete_equipment' eq.pk %}" onsubmit="return confirm('{% trans "Remove this equipment?" %}');">
+              {% csrf_token %}
+              <button type="submit" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "Delete" %}</button>
+            </form>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="uu-empty" style="margin-bottom:2rem;">{% trans "No equipment added yet. Click '+ Add Equipment' to add auto food distributors, drinkers, aerators, or milking machines." %}</div>
+{% endif %}
+
+<!-- Farm Units / Sheds / Ponds Table -->
+<div class="uu-section-head">
+  <h2>{{ cfg.unit_label }} ({{ stats.units_count }})</h2>
+  <a href="{% url 'farm_ops:add_unit' %}" class="uu-btn uu-btn-outline uu-btn-sm">+ {% trans "Add" %} {{ cfg.unit_noun }}</a>
+</div>
+
+{% if units %}
+  <div class="uu-table-wrap" style="margin-bottom:2rem;">
+    <table class="uu-table">
+      <thead>
+        <tr>
+          <th>{% trans "Name" %}</th>
+          <th>{% trans "Type" %}</th>
+          <th>{% trans "Capacity" %}</th>
+          <th>{% trans "Area (sq.ft)" %}</th>
+          <th>{% trans "Village" %}</th>
+          <th>{% trans "Actions" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in units %}
+          <tr>
+            <td><strong>{{ u.name }}</strong></td>
+            <td>{{ u.get_unit_type_display }}</td>
+            <td>{{ u.capacity }}</td>
+            <td>{{ u.area_sqft|floatformat:0 }}</td>
+            <td>{{ u.village_area|ta_text|default:"-" }}</td>
+            <td>
+              <form method="post" action="{% url 'farm_ops:delete_unit' u.pk %}" onsubmit="return confirm('{% trans "Remove this unit?" %}');">
+                {% csrf_token %}
+                <button type="submit" class="uu-btn uu-btn-danger uu-btn-sm">{% trans "Delete" %}</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="uu-empty" style="margin-bottom:2rem;">{% trans "No sheds, pens, or ponds added yet." %}</div>
+{% endif %}
+
+<!-- Livestock / Birds / Fish Batches Table -->
+<div class="uu-section-head">
+  <h2>{{ cfg.stock_label }} ({{ stats.total_stock }}) &bull; <small style="font-weight:500;color:var(--text-muted);">{% trans "Daily feed" %}: {{ stats.total_feed_kg|floatformat:1 }} kg</small></h2>
+  <a href="{% url 'farm_ops:add_stock' %}" class="uu-btn uu-btn-outline uu-btn-sm">+ {% trans "Add" %} {{ cfg.stock_noun }}</a>
+</div>
+
+{% if batches %}
+  <div class="uu-table-wrap">
+    <table class="uu-table">
+      <thead>
+        <tr>
+          <th>{% trans "Batch" %}</th>
+          <th>{{ cfg.unit_noun }}</th>
+          <th>{% trans "Count" %}</th>
+          <th>{% trans "Daily Feed (kg)" %}</th>
+          <th>{% trans "Health Status" %}</th>
+          <th>{% trans "Actions" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in batches %}
+          <tr>
+            <td><strong>{{ b.batch_name }}</strong></td>
+            <td>{{ b.unit.name }}</td>
+            <td><strong>{{ b.count }}</strong></td>
+            <td>{{ b.daily_feed_kg|floatformat:1 }} kg</td>
+            <td>
+              <form method="post" action="{% url 'farm_ops:update_stock_status' b.pk %}">
+                {% csrf_token %}
+                <select name="health_status" class="uu-input" style="min-height:34px;padding:0.2rem 0.5rem;width:auto;font-size:0.82rem;" onchange="this.form.submit()">
+                  {% for code, lbl in health_statuses %}
+                    <option value="{{ code }}" {% if b.health_status == code %}selected{% endif %}>{{ lbl }}</option>
+                  {% endfor %}
+                </select>
+              </form>
+            </td>
+            <td>
+              <form method="post" action="{% url 'farm_ops:delete_stock' b.pk %}" onsubmit="return confirm('{% trans "Remove this batch?" %}');">
+                {% csrf_token %}
+                <button type="submit" class="uu-btn uu-btn-danger uu-btn-sm">{% trans "Delete" %}</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="uu-empty">{% trans "No animal/bird/fish counts recorded yet." %}</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function () {
+    var current = 0;
+    var panels = document.querySelectorAll("[data-fops-panel]");
+    var total = panels.length || 3;
+    var timer = null;
+    var root = document.getElementById("uu-farm-slider");
+
+    function show(idx) {
+      current = ((idx % total) + total) % total;
+      panels.forEach(function (el) {
+        el.classList.toggle("is-active", Number(el.getAttribute("data-fops-panel")) === current);
+      });
+      document.querySelectorAll("[data-fops-slide]").forEach(function (el) {
+        el.classList.toggle("is-active", Number(el.getAttribute("data-fops-slide")) === current);
+      });
+      document.querySelectorAll("[data-fops-dot]").forEach(function (el) {
+        el.classList.toggle("is-active", Number(el.getAttribute("data-fops-dot")) === current);
+      });
+    }
+
+    function start() { stop(); timer = setInterval(function () { show(current + 1); }, 10000); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+
+    window.setFopsSlide = function (i) { show(i); start(); };
+    window.moveFopsSlide = function (delta) { show(current + delta); start(); };
+
+    document.querySelectorAll("[data-fops-slide]").forEach(function (btn) {
+      btn.addEventListener("click", function () { show(Number(btn.getAttribute("data-fops-slide"))); start(); });
+    });
+
+    if (root) {
+      root.addEventListener("mouseenter", stop);
+      root.addEventListener("mouseleave", start);
+    }
+    start();
+  })();
+</script>
+{% endblock %}

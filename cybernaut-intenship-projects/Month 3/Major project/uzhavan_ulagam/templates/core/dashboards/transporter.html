@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras %}
+
+{% block title %}{% trans "Transporter Dashboard" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div class="uu-section-head">
+  <div>
+    <h1>{% trans "Transporter / Vehicle Owner Dashboard" %}</h1>
+    <p style="color:var(--text-muted);margin:0;">{{ user.profile.display_name }} &bull; {{ user.profile.village_area|ta_text }}</p>
+  </div>
+  {% if user.profile.is_verified %}
+    <span class="uu-badge">{% trans "Verified" %}</span>
+  {% else %}
+    <span class="uu-badge uu-badge-warn">{% trans "Pending admin verification" %}</span>
+  {% endif %}
+</div>
+
+<div class="uu-quick-actions">
+  <a href="{% url 'transport:add_vehicle' %}" class="uu-btn uu-btn-primary">+ {% trans "Add Vehicle" %}</a>
+  <a href="{% url 'transport:bookings_list' %}" class="uu-btn uu-btn-outline">{% trans "Vehicle Bookings" %}</a>
+  <a href="{% url 'transport:my_trips' %}" class="uu-btn uu-btn-outline">{% trans "My Trips & Fleet" %}</a>
+  <a href="{% url 'payments:invoices_list' %}" class="uu-btn uu-btn-outline">{% trans "Invoices" %}</a>
+</div>
+
+<div class="uu-grid-stats">
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Vehicles (available / total)" %}</div>
+    <div class="uu-stat-value">{{ stats.available_vehicles }} / {{ stats.vehicles_count }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Vehicle bookings" %}</div>
+    <div class="uu-stat-value">{{ stats.bookings_count }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Assigned trips" %}</div>
+    <div class="uu-stat-value">{{ stats.assigned_trips }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Paid earnings" %}</div>
+    <div class="uu-stat-value">₹{{ stats.earnings|floatformat:2 }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Invoices issued" %}</div>
+    <div class="uu-stat-value">{{ stats.invoices_count }}</div>
+  </div>
+</div>
+
+<h2>{% trans "Registered vehicles" %}</h2>
+{% if vehicles %}
+  <div class="uu-table-wrap" style="margin-bottom:1.5rem;">
+    <table class="uu-table">
+      <thead>
+        <tr>
+          <th>{% trans "Vehicle" %}</th>
+          <th>{% trans "Type" %}</th>
+          <th>{% trans "Capacity" %}</th>
+          <th>{% trans "Rate / 10 km" %}</th>
+          <th>{% trans "Availability" %}</th>
+          <th>{% trans "Action" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for v in vehicles %}
+          <tr>
+            <td><strong>{{ v.vehicle_number }}</strong><br><span style="font-size:0.8rem;color:var(--text-muted);">{{ v.display_name }}</span></td>
+            <td>{{ v.get_vehicle_type_display }}</td>
+            <td>{{ v.capacity_kg|floatformat:0 }} kg</td>
+            <td>₹{{ v.rent_per_10km|floatformat:0 }}</td>
+            <td><span class="uu-badge{% if not v.is_available %} uu-badge-warn{% endif %}">{% if v.is_available %}{% trans "Available" %}{% else %}{% trans "Busy" %}{% endif %}</span></td>
+            <td>
+              <form method="post" action="{% url 'transport:toggle_vehicle' v.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "Toggle Status" %}</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="uu-empty" style="margin-bottom:1.5rem;">{% trans "No vehicles registered yet." %}</div>
+{% endif %}
+
+<div class="uu-grid-2" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.25rem;">
+  <div>
+    <h2>{% trans "Recent vehicle bookings" %}</h2>
+    {% if recent_bookings %}
+      <div class="uu-table-wrap">
+        <table class="uu-table">
+          <thead><tr><th>{% trans "Booking" %}</th><th>{% trans "Renter" %}</th><th>{% trans "Fare" %}</th><th>{% trans "Status" %}</th></tr></thead>
+          <tbody>
+            {% for b in recent_bookings %}
+              <tr>
+                <td><strong>{{ b.readable_id }}</strong></td>
+                <td>{{ b.renter.profile.display_name }}</td>
+                <td>₹{{ b.total_price }}</td>
+                <td><span class="uu-badge">{{ b.get_status_display }}</span></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="uu-empty">{% trans "No direct vehicle bookings yet." %}</div>
+    {% endif %}
+  </div>
+  <div>
+    <h2>{% trans "Recent trips" %}</h2>
+    {% if recent_trips %}
+      <div class="uu-table-wrap">
+        <table class="uu-table">
+          <thead><tr><th>{% trans "Trip" %}</th><th>{% trans "Route" %}</th><th>{% trans "Status" %}</th></tr></thead>
+          <tbody>
+            {% for t in recent_trips %}
+              <tr>
+                <td><a href="{% url 'transport:trip_detail' t.pk %}"><strong>{{ t.readable_id }}</strong></a></td>
+                <td>{{ t.pickup_area|ta_text }} &rarr; {{ t.drop_area|ta_text }}</td>
+                <td><span class="uu-badge">{{ t.get_status_display }}</span></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="uu-empty">{% trans "No trips assigned yet." %}</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

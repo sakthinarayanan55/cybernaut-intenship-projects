@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Brinjal">
+  <defs>
+    <radialGradient id="briGrad" cx="38%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#9333ea"/>
+      <stop offset="65%" stop-color="#581c87"/>
+      <stop offset="100%" stop-color="#2e1065"/>
+    </radialGradient>
+  </defs>
+  <path d="M55 34 Q42 52 34 74 Q30 96 52 104 Q76 108 86 86 Q92 64 72 34 Z" fill="url(#briGrad)"/>
+  <ellipse cx="48" cy="70" rx="6" ry="16" fill="#e9d5ff" opacity="0.25" transform="rotate(14 48 70)"/>
+  <path d="M46 40 C50 31 58 26 64 26 C70 26 77 32 80 41 C73 38 69 40 66 47 C62 39 56 39 51 45 C49 41 47 40 46 40 Z" fill="#15803d"/>
+  <path d="M64 26 Q66 15 74 12" stroke="#14532d" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg>

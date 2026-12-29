@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Explore All Sections" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div class="uu-banner">
+  <div>
+    <h1>{% trans "Explore All Sections" %}</h1>
+    <p>{% trans "Every user can browse vegetables, wastage lots, animal feed, and natural manure — and place orders directly." %}</p>
+  </div>
+  {% if user.is_authenticated %}
+    <a href="{% url 'core:dashboard' %}" class="uu-btn uu-btn-light">{% trans "Open my dashboard" %}</a>
+  {% endif %}
+</div>
+
+<div class="uu-grid-2" style="margin-bottom:2.2rem;">
+  <article class="uu-hub-card uu-hub-market">
+    <span class="uu-hub-stat">{% blocktrans with n=stats.market_count %}{{ n }} live listings{% endblocktrans %}</span>
+    <h3>{% trans "Direct Vegetable Market" %}</h3>
+    <p>{% trans "Farmers set their own price per kg for Grade A, B, and C produce. Any logged-in role can browse and book fresh vegetables directly." %}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:auto;">
+      <a href="{% url 'market:browse' %}" class="uu-btn uu-btn-light uu-btn-sm">{% trans "Browse Market & Book" %}</a>
+      {% if user_role == "farmer" or user_role == "admin" %}
+        <a href="{% url 'market:listing_create' %}" class="uu-btn uu-btn-ghost-light uu-btn-sm">+ {% trans "Sell Veg" %}</a>
+      {% endif %}
+    </div>
+  </article>
+
+  <article class="uu-hub-card uu-hub-farm">
+    <span class="uu-hub-stat">{% blocktrans with f=stats.farm_count m=stats.manure_count %}{{ f }} farms • {{ m }} manure lots{% endblocktrans %}</span>
+    <h3>{% trans "Royal Animal Farms & Manure" %}</h3>
+    <p>{% trans "Poultry, goat, cattle, and duck farms receive feed-safe expired vegetables and sell rich natural manure back to farmers." %}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:auto;">
+      <a href="{% url 'waste:manure_market' %}" class="uu-btn uu-btn-light uu-btn-sm">{% trans "Browse & Order Manure" %}</a>
+      {% if user_role == "farm_owner" or user_role == "admin" %}
+        <a href="{% url 'waste:manure_create' %}" class="uu-btn uu-btn-ghost-light uu-btn-sm">+ {% trans "Sell Manure" %}</a>
+      {% endif %}
+    </div>
+  </article>
+
+  <article class="uu-hub-card uu-hub-waste">
+    <span class="uu-hub-stat">{% blocktrans with w=stats.waste_total fs=stats.feed_safe_count %}{{ w }} wastage lots • {{ fs }} feed-safe{% endblocktrans %}</span>
+    <h3>{% trans "Green Wastage & Sorting" %}</h3>
+    <p>{% trans "Unsold expired produce automatically arrives here so wastage managers can safely separate feed-safe stock from compost-only lots." %}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:auto;">
+      <a href="{% url 'waste:store' %}" class="uu-btn uu-btn-light uu-btn-sm">{% trans "Open Green Wastage" %}</a>
+      <a href="{% url 'waste:requests_list' %}" class="uu-btn uu-btn-ghost-light uu-btn-sm">{% trans "Feed Requests" %}</a>
+    </div>
+  </article>
+
+  <article class="uu-hub-card uu-hub-transport">
+    <span class="uu-hub-stat">{% blocktrans with v=stats.vehicle_count t=stats.trip_count %}{{ v }} vehicles • {{ t }} trips{% endblocktrans %}</span>
+    <h3>{% trans "Shared Transport & Live Map" %}</h3>
+    <p>{% trans "One unified delivery trip system moves vegetables, animal feed wastage, and natural manure with live OpenStreetMap tracking." %}</p>
+    <div style="margin-top:auto;">
+      {% if user_role == "transporter" or user_role == "admin" %}
+        <a href="{% url 'core:transporter_home' %}" class="uu-btn uu-btn-light uu-btn-sm">{% trans "Transporter Dashboard" %}</a>
+      {% else %}
+        <span class="uu-hub-stat">{% trans "Live map & simulation unlocks in Phase 6" %}</span>
+      {% endif %}
+    </div>
+  </article>
+</div>
+
+{% if market_listings %}
+  <div class="uu-section-head">
+    <h2>{% trans "Quick-book Fresh Vegetables" %}</h2>
+    <a href="{% url 'market:browse' %}" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "View all listings" %} &rarr;</a>
+  </div>
+  <div class="uu-grid">
+    {% for item in market_listings %}
+      <article class="uu-card uu-card-hover uu-listing-card">
+        <div class="uu-listing-media">
+          <img src="{{ item.photo_url }}" alt="{{ item.vegetable.localized_name }}" class="{% if not item.uploaded_photo and '.svg' in item.vegetable.image_path %}is-svg{% endif %}">
+          <div class="uu-media-scrim"></div>
+          <span class="uu-grade-pill uu-grade-{{ item.grade }}">{{ item.get_grade_display }}</span>
+          <span class="uu-timer-pill" data-expires="{{ item.expires_at|date:'c' }}">&hellip;</span>
+        </div>
+        <div class="uu-listing-body">
+          <h3>{{ item.vegetable.localized_name }}</h3>
+          <div class="uu-price-row">
+            <span class="uu-price">₹{{ item.price_per_kg }} <small>/ {% trans "kg" %}</small></span>
+            <span class="uu-badge">{{ item.available_qty_kg }} {% trans "kg" %}</span>
+          </div>
+          <a href="{% url 'market:listing_detail' item.pk %}" class="uu-btn uu-btn-primary uu-btn-block" style="margin-top:auto;">
+            {% trans "View & Book" %}
+          </a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

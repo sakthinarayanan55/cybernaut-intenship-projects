@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "Daily Market Price Board" %} — உழவன் உலகம்{% endblock %}
+
+{% block extra_css %}
+<style>
+  .uu-price-bar-track {
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    position: relative;
+  }
+  .uu-price-bar-max {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    background: var(--border);
+    border-radius: 999px;
+  }
+  .uu-price-bar-avg {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    background: var(--primary);
+    border-radius: 999px;
+  }
+  .uu-price-row-card {
+    display: grid;
+    grid-template-columns: 180px 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.9rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .uu-price-row-card:last-child { border-bottom: none; }
+  @media (max-width: 767px) {
+    .uu-price-row-card {
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="uu-banner">
+  <div>
+    <h1>{% trans "Daily Market Price Board" %}</h1>
+    <p>{% trans "Live Min, Average, and Max prices calculated directly from active farmer listings. Each farmer sets their own price." %}</p>
+  </div>
+  <a href="{% url 'market:browse' %}" class="uu-btn uu-btn-light">&larr; {% trans "Browse Vegetables" %}</a>
+</div>
+
+{% if rows %}
+  <div class="uu-card" style="padding:0;overflow:hidden;margin-bottom:1.5rem;">
+    <div style="padding:0.9rem 1.1rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+      <strong>{% trans "Average vs Max Price Chart (₹/kg)" %}</strong>
+      <span style="font-size:0.8rem;color:var(--text-muted);">
+        <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--primary);margin-right:4px;"></span>{% trans "Average" %}
+        &nbsp;&bull;&nbsp;
+        <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--border);margin-right:4px;"></span>{% trans "Max" %}
+      </span>
+    </div>
+    {% for r in rows %}
+      <div class="uu-price-row-card">
+        <div style="display:flex;align-items:center;gap:0.65rem;">
+          <img src="{% static r.veg.image_path %}" alt="{{ r.veg.localized_name }}" style="width:40px;height:40px;border-radius:8px;object-fit:cover;background:var(--surface-2);">
+          <div>
+            <strong>{{ r.veg.localized_name }}</strong>
+            <div style="font-size:0.78rem;color:var(--text-muted);">{{ r.count }} {% trans "listings" %} &bull; {{ r.total_kg|floatformat:0 }} kg</div>
+          </div>
+        </div>
+        <div>
+          <div class="uu-price-bar-track" aria-hidden="true">
+            <div class="uu-price-bar-max" style="width:{{ r.max_pct }}%;"></div>
+            <div class="uu-price-bar-avg" style="width:{{ r.avg_pct }}%;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--text-muted);margin-top:0.25rem;">
+            <span>{% trans "Min" %}: <strong>₹{{ r.min_price|floatformat:2 }}</strong></span>
+            <span>{% trans "Avg" %}: <strong style="color:var(--text);">₹{{ r.avg_price|floatformat:2 }}</strong></span>
+            <span>{% trans "Max" %}: <strong>₹{{ r.max_price|floatformat:2 }}</strong></span>
+          </div>
+        </div>
+        <a href="{% url 'market:browse' %}?veg={{ r.veg.code }}" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "View" %}</a>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="uu-empty">{% trans "No active vegetable listings available for price comparison right now." %}</div>
+{% endif %}
+{% endblock %}

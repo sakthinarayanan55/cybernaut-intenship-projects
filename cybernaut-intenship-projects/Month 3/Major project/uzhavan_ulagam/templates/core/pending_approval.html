@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras %}
+
+{% block title %}{% trans "Verification Status" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div style="max-width:680px;margin:1.5rem auto;">
+  <div class="uu-card">
+    <div class="uu-section-head">
+      <div>
+        <h1>
+          {% if profile.verification_status == "rejected" %}
+            {% trans "Registration Needs Update" %}
+          {% else %}
+            {% trans "Pending Admin Verification" %}
+          {% endif %}
+        </h1>
+        <p style="color:var(--text-muted);margin:0;">
+          {{ profile.role_badge_label }} &bull; {{ profile.display_name }}
+        </p>
+      </div>
+      <span class="uu-badge{% if profile.verification_status == 'rejected' %} uu-badge-danger{% else %} uu-badge-warn{% endif %}">
+        {{ profile.get_verification_status_display }}
+      </span>
+    </div>
+
+    {% if profile.verification_status == "rejected" %}
+      <div class="uu-alert uu-alert-error" style="margin-bottom:1rem;">
+        <strong>{% trans "Admin Note:" %}</strong> {{ profile.verification_note }}
+      </div>
+    {% else %}
+      <div class="uu-alert uu-alert-info" style="margin-bottom:1rem;">
+        {% trans "Thank you for registering! Our Admin team is reviewing your business details and uploaded photo. Once approved, you will get full access to your dashboard and selling tools." %}
+      </div>
+    {% endif %}
+
+    {% if profile.business_photo %}
+      <div style="margin-bottom:1rem;">
+        <div class="uu-stat-label" style="margin-bottom:0.4rem;">{% trans "Submitted Business Photo" %}</div>
+        <img src="{{ profile.business_photo }}" alt="Business photo" style="width:100%;max-height:280px;object-fit:cover;border-radius:12px;border:1px solid var(--border);">
+      </div>
+    {% endif %}
+
+    <div class="uu-kv-row"><span>{% trans "Business / Farm Name" %}</span><strong>{{ profile.business_name|default:"-" }}</strong></div>
+    <div class="uu-kv-row"><span>{% trans "Role" %}</span><strong>{{ profile.role_badge_label }}</strong></div>
+    <div class="uu-kv-row"><span>{% trans "Phone" %}</span><strong>{{ profile.contact_phone|default:"-" }}</strong></div>
+    <div class="uu-kv-row"><span>{% trans "Location" %}</span><strong>{{ profile.village_area|ta_text|default:"-" }}</strong></div>
+
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1.25rem;">
+      <a href="{% url 'core:profile' %}" class="uu-btn uu-btn-primary">{% trans "Update Profile / Photo" %}</a>
+      <a href="{% url 'market:browse' %}" class="uu-btn uu-btn-outline">{% trans "Browse Market" %}</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

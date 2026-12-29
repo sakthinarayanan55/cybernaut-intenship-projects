@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras static %}
+
+{% block title %}{{ order.readable_id }} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:1rem;">
+  <a href="{% url 'market:orders_list' %}" class="uu-btn uu-btn-outline uu-btn-sm">&larr; {% trans "Orders & Bookings" %}</a>
+</div>
+
+<div class="uu-card">
+  <div class="uu-section-head">
+    <div style="display:flex;align-items:center;gap:0.85rem;">
+      <img src="{% static order.listing.vegetable.image_path %}" alt="" style="width:54px;height:54px;background:var(--surface-2);padding:0.35rem;border-radius:var(--radius-sm);">
+      <div>
+        <h1>{{ order.readable_id }} &mdash; {{ order.listing.vegetable.localized_name }}</h1>
+        <span class="uu-badge uu-grade-{{ order.listing.grade }}">{{ order.listing.get_grade_display }}</span>
+        <span class="uu-badge{% if order.status == 'rejected' or order.status == 'cancelled' or order.status == 'refunded' %} uu-badge-danger{% endif %}">{{ order.get_status_display }}</span>
+        <span class="uu-badge{% if order.payment_status == 'failed' or order.payment_status == 'refunded' %} uu-badge-danger{% elif order.payment_status != 'paid' %} uu-badge-warn{% endif %}">{{ order.get_payment_status_display }}</span>
+      </div>
+    </div>
+    <div class="uu-price">₹{{ order.total_price }}</div>
+  </div>
+
+  <!-- Order state stepper -->
+  <div class="uu-stepper" aria-label="{% trans 'Order progress' %}">
+    <div class="uu-step {% if order.status in 'ordered,paid,accepted,picked_up,in_transit,delivered' %}uu-step-active{% endif %}">{% trans "Ordered" %}</div>
+    <div class="uu-step {% if order.is_paid or order.status in 'paid,accepted,picked_up,in_transit,delivered' %}uu-step-active{% endif %}">{% trans "Paid" %}</div>
+    <div class="uu-step {% if order.status in 'accepted,picked_up,in_transit,delivered' %}uu-step-active{% endif %}">{% trans "Accepted" %}</div>
+    <div class="uu-step {% if order.status in 'picked_up,in_transit,delivered' %}uu-step-active{% endif %}">{% trans "Picked up" %}</div>
+    <div class="uu-step {% if order.status in 'in_transit,delivered' %}uu-step-active{% endif %}">{% trans "In transit" %}</div>
+    <div class="uu-step {% if order.status == 'delivered' %}uu-step-active{% endif %}">{% trans "Delivered" %}</div>
+  </div>
+
+  <div class="uu-table-wrap" style="margin-bottom:1.25rem;">
+    <table class="uu-table">
+      <tbody>
+        <tr><th>{% trans "Listing" %}</th><td><a href="{% url 'market:listing_detail' order.listing.pk %}">{{ order.listing.readable_id }}</a></td></tr>
+        <tr><th>{% trans "Farmer" %}</th><td>{{ order.listing.farmer.profile.display_name }} ({{ order.listing.village_area|ta_text }})</td></tr>
+        <tr><th>{% trans "Farmer Phone" %}</th><td>{% if order.listing.farmer.profile.contact_phone %}<a href="tel:{{ order.listing.farmer.profile.contact_phone }}"><strong>{{ order.listing.farmer.profile.contact_phone }}</strong></a>{% else %}-{% endif %}</td></tr>
+        <tr><th>{% trans "Buyer" %}</th><td>{{ order.buyer.profile.display_name }}</td></tr>
+        <tr><th>{% trans "Buyer Phone" %}</th><td>{% if order.buyer.profile.contact_phone %}<a href="tel:{{ order.buyer.profile.contact_phone }}"><strong>{{ order.buyer.profile.contact_phone }}</strong></a>{% else %}-{% endif %}</td></tr>
+        <tr><th>{% trans "Quantity (kg)" %}</th><td>{{ order.qty_kg }} kg @ ₹{{ order.unit_price }}/kg</td></tr>
+        <tr><th>{% trans "Drop point" %}</th><td>{{ order.drop_area|ta_text }}</td></tr>
+        {% if order.note %}<tr><th>{% trans "Note" %}</th><td>{{ order.note }}</td></tr>{% endif %}
+        <tr><th>{% trans "Created at" %}</th><td>{{ order.created_at|date:"Y-m-d H:i" }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Payment & Invoice Bar -->
+  <div style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem;">
+    {% if can_pay %}
+      <a href="{% url 'payments:checkout' 'veg_order' order.pk %}" class="uu-btn uu-btn-primary">
+        &#128179; {% trans "Pay Now" %} (₹{{ order.total_price }})
+      </a>
+    {% endif %}
+    {% if invoice %}
+      <a href="{% url 'payments:invoice_detail' invoice.pk %}" class="uu-btn uu-btn-outline">
+        {% trans "View Invoice" %} ({{ invoice.invoice_no }})
+      </a>
+      <a href="{% url 'payments:invoice_pdf' invoice.pk %}" class="uu-btn uu-btn-primary">
+        &#11015; {% trans "Download Invoice" %}
+      </a>
+    {% endif %}
+    {% if can_refund %}
+      <form method="post" action="{% url 'payments:refund' latest_payment.pk %}" style="display:inline;">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <input type="hidden" name="reason" value="Order refund initiated from order detail">
+        <button type="submit" class="uu-btn uu-btn-danger">{% trans "Issue Refund" %}</button>
+      </form>
+    {% endif %}
+  </div>
+
+  {% if can_accept_reject or can_cancel %}
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+      {% if can_accept_reject %}
+        <form method="post" action="{% url 'market:order_action' order.pk %}">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="accepted">
+          <button type="submit" class="uu-btn uu-btn-primary">{% trans "Accept Order" %}</button>
+        </form>
+        <form method="post" action="{% url 'market:order_action' order.pk %}">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="rejected">
+          <button type="submit" class="uu-btn uu-btn-danger">{% trans "Reject Order" %}</button>
+        </form>
+      {% endif %}
+      {% if can_cancel %}
+        <form method="post" action="{% url 'market:order_action' order.pk %}">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="cancelled">
+          <button type="submit" class="uu-btn uu-btn-danger">{% trans "Cancel Booking" %}</button>
+        </form>
+      {% endif %}
+    </div>
+  {% endif %}
+  {% if order.trip %}
+    <div style="margin-top:0.75rem;">
+      <a href="{% url 'transport:trip_detail' order.trip.pk %}" class="uu-btn uu-btn-primary">{% trans "Track Live Transport Map" %} &rarr;</a>
+    </div>
+  {% elif order.status == "accepted" and is_farmer or order.status == "accepted" and user_role == "admin" %}
+    <div style="margin-top:0.75rem;">
+      <a href="{% url 'transport:assign_trip' 'veg_order' order.pk %}" class="uu-btn uu-btn-primary">{% trans "Assign Transporter" %} &rarr;</a>
+    </div>
+  {% endif %}
+</div>
+
+{% if existing_review %}
+  <div class="uu-card" style="margin-top:1.25rem;">
+    <h2 style="font-size:1.1rem;margin-bottom:0.4rem;">{% trans "Verified Buyer Review" %}</h2>
+    <div style="margin-bottom:0.3rem;">
+      <span class="uu-badge">★ {{ existing_review.rating }} / 5</span>
+      <span style="font-size:0.82rem;color:var(--text-muted);margin-left:0.4rem;">{{ existing_review.reviewer.profile.display_name }}</span>
+    </div>
+    {% if existing_review.comment %}<p style="margin:0.35rem 0 0 0;">{{ existing_review.comment }}</p>{% endif %}
+  </div>
+{% elif can_review %}
+  <div class="uu-card" style="margin-top:1.25rem;">
+    <h2 style="font-size:1.1rem;margin-bottom:0.25rem;">{% trans "Rate this Farmer & Order" %}</h2>
+    <p style="font-size:0.86rem;color:var(--text-muted);margin:0 0 0.85rem 0;">{% trans "Your verified rating updates the seller's live profile score." %}</p>
+    <form method="post" action="{% url 'market:submit_review' order.pk %}" style="display:grid;gap:0.7rem;max-width:460px;">
+      {% csrf_token %}
+      <div>
+        <label for="id_rating" style="display:block;font-weight:700;font-size:0.86rem;margin-bottom:0.25rem;">{% trans "Rating (1 to 5 stars)" %}</label>
+        <select id="id_rating" name="rating" class="uu-input" required>
+          <option value="5">5 — {% trans "Excellent" %}</option>
+          <option value="4">4 — {% trans "Good" %}</option>
+          <option value="3">3 — {% trans "Average" %}</option>
+          <option value="2">2 — {% trans "Below Average" %}</option>
+          <option value="1">1 — {% trans "Poor" %}</option>
+        </select>
+      </div>
+      <div>
+        <label for="id_comment" style="display:block;font-weight:700;font-size:0.86rem;margin-bottom:0.25rem;">{% trans "Short review (optional)" %}</label>
+        <input id="id_comment" type="text" name="comment" maxlength="300" class="uu-input" placeholder="{% trans 'e.g. Fresh quality and on-time delivery' %}">
+      </div>
+      <button type="submit" class="uu-btn uu-btn-primary" style="width:fit-content;">{% trans "Submit Review" %}</button>
+    </form>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Checkout & Payment" %} — {{ order_ref }} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div style="max-width:680px;margin:0 auto;">
+  <div style="margin-bottom:1rem;">
+    <a href="{{ return_url }}" class="uu-btn uu-btn-outline uu-btn-sm">&larr; {% trans "Back to Record" %}</a>
+  </div>
+
+  <div class="uu-card">
+    <div class="uu-section-head">
+      <div>
+        <h1>{% trans "Complete Payment" %}</h1>
+        <p style="color:var(--text-muted);margin:0;">
+          {{ payment.get_transaction_type_display }} &bull; <strong>{{ order_ref }}</strong> &bull; {{ payment.readable_id }}
+        </p>
+      </div>
+      <span class="uu-badge{% if payment.status == 'failed' %} uu-badge-danger{% else %} uu-badge-warn{% endif %}">
+        {{ payment.get_status_display }}
+      </span>
+    </div>
+
+    {% if payment.failure_reason %}
+      <div class="uu-alert uu-alert-error" style="margin-bottom:1rem;">
+        <strong>{% trans "Previous attempt failed:" %}</strong> {{ payment.failure_reason }}
+      </div>
+    {% endif %}
+
+    <div class="uu-table-wrap" style="margin-bottom:1.25rem;">
+      <table class="uu-table">
+        <tbody>
+          <tr><th>{% trans "Reference" %}</th><td><strong>{{ order_ref }}</strong></td></tr>
+          {% if seller %}
+            <tr><th>{% trans "Seller / Provider" %}</th><td>{{ seller.profile.display_name }}</td></tr>
+          {% endif %}
+          <tr><th>{% trans "Gateway" %}</th><td>{{ payment.get_gateway_display }}</td></tr>
+          <tr><th>{% trans "Subtotal" %}</th><td>₹{{ pricing.subtotal }}</td></tr>
+          <tr><th>{% trans "GST / Tax" %} ({{ pricing.tax_pct }}%)</th><td>₹{{ pricing.tax }}</td></tr>
+          <tr><th>{% trans "Shipping / Handling" %}</th><td>₹{{ pricing.shipping }}</td></tr>
+          <tr><th>{% trans "Discount" %}</th><td>- ₹{{ pricing.discount }}</td></tr>
+          <tr>
+            <th style="font-size:1.05rem;">{% trans "Total Payable (Server Verified)" %}</th>
+            <td class="uu-price" style="font-size:1.35rem;">₹{{ payment.amount }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    {% if payment.gateway == "razorpay" and razorpay_key_id %}
+      <form id="rzp-verify-form" method="post" action="{% url 'payments:verify' payment.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="gateway_payment_id" id="rzp_payment_id">
+        <input type="hidden" name="gateway_signature" id="rzp_signature">
+        <input type="hidden" name="method" value="upi">
+      </form>
+      <button type="button" id="rzp-pay-btn" class="uu-btn uu-btn-primary uu-btn-block">
+        {% trans "Pay Securely with Razorpay" %} (₹{{ payment.amount }})
+      </button>
+      <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+      <script>
+        document.getElementById("rzp-pay-btn").addEventListener("click", function () {
+          var rzp = new Razorpay({
+            key: "{{ razorpay_key_id }}",
+            amount: "{{ payment.amount|floatformat:2 }}".replace(".", ""),
+            currency: "{{ payment.currency }}",
+            name: "உழவன் உலகம்",
+            description: "Payment for {{ order_ref }}",
+            order_id: "{{ payment.gateway_order_id }}",
+            handler: function (res) {
+              document.getElementById("rzp_payment_id").value = res.razorpay_payment_id;
+              document.getElementById("rzp_signature").value = res.razorpay_signature;
+              document.getElementById("rzp-verify-form").submit();
+            }
+          });
+          rzp.open();
+        });
+      </script>
+    {% else %}
+      <div style="padding:1rem;background:var(--surface-2);border-radius:12px;margin-bottom:1rem;border:1px solid var(--border);">
+        <strong style="display:block;margin-bottom:0.35rem;">{% trans "Sandbox / Test Payment Mode" %}</strong>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin:0;">
+          {% trans "No live Razorpay keys configured. Use the verified sandbox checkout below to simulate a real HMAC-signed payment and instant invoice generation." %}
+        </p>
+      </div>
+
+      <form method="post" action="{% url 'payments:verify' payment.pk %}" style="display:grid;gap:0.85rem;">
+        {% csrf_token %}
+        <input type="hidden" name="gateway_payment_id" value="{{ sandbox_pay_id }}">
+        <input type="hidden" name="gateway_signature" value="{{ sandbox_sig }}">
+        <div class="uu-field">
+          <label for="id_method">{% trans "Payment Method" %}</label>
+          <select id="id_method" name="method" class="uu-input">
+            {% for code, label in methods %}
+              <option value="{{ code }}">{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <button type="submit" class="uu-btn uu-btn-primary uu-btn-block">
+          &#10003; {% trans "Pay & Confirm" %} (₹{{ payment.amount }})
+        </button>
+      </form>
+
+      <form method="post" action="{% url 'payments:fail' payment.pk %}" style="margin-top:0.65rem;">
+        {% csrf_token %}
+        <input type="hidden" name="reason" value="Simulated test payment failure">
+        <button type="submit" class="uu-btn uu-btn-outline uu-btn-sm uu-btn-block">
+          {% trans "Simulate Failure (Test Retry)" %}
+        </button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

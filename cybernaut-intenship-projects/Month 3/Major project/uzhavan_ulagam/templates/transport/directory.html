@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras static %}
+
+{% block title %}{% trans "Transport Directory & Vehicles" %} — உழவன் உலகம்{% endblock %}
+
+{% block extra_css %}
+<style>
+  .uu-slider-card { padding: 0; overflow: hidden; margin-bottom: 1.5rem; border-radius: 18px; }
+  .uu-slider-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 0.6rem; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); background: var(--surface);
+  }
+  .uu-slider-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 580px; min-height: 240px; background: #0b1c13; overflow: hidden; }
+  .uu-slide { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 0.35s ease; }
+  .uu-slide.is-active { opacity: 1; pointer-events: auto; z-index: 2; }
+  .uu-slide img.uu-slide-fg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 50%; display: block; }
+  .uu-slide-scrim { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, transparent 58%, rgba(7,25,16,0.82) 100%); pointer-events: none; }
+  .uu-slide-caption { position: absolute; left: 1.4rem; right: 1.4rem; bottom: 2rem; color: #fff; z-index: 3; }
+  .uu-slide-caption h2 { color: #fff; font-size: clamp(1.2rem, 2.3vw, 1.7rem); margin: 0 0 0.2rem 0; }
+  .uu-slide-caption p { margin: 0; color: rgba(240,250,244,0.9); font-size: 0.9rem; }
+  .uu-slide-nav {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
+    width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.45);
+    background: rgba(8,22,14,0.65); color: #fff; font-size: 1.3rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .uu-slide-prev { left: 0.75rem; }
+  .uu-slide-next { right: 0.75rem; }
+  .uu-slide-dots { position: absolute; bottom: 0.75rem; left: 50%; transform: translateX(-50%); display: flex; gap: 0.4rem; z-index: 4; }
+  .uu-slide-dot { width: 9px; height: 9px; border-radius: 50%; border: none; padding: 0; background: rgba(255,255,255,0.45); cursor: pointer; }
+  .uu-slide-dot.is-active { background: #fff; width: 22px; border-radius: 999px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="uu-banner">
+  <div>
+    <h1>{% trans "Transport Vehicles & Owners Directory" %}</h1>
+    <p>{% trans "Browse verified vehicle owners and book available tractors, trucks, harvesters, trailers, and pickup vans with instant payment and invoices." %}</p>
+  </div>
+  {% if user.is_authenticated %}
+    <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+      {% if user_role == "transporter" or user_role == "admin" %}
+        <a href="{% url 'transport:add_vehicle' %}" class="uu-btn uu-btn-light">+ {% trans "Add Vehicle" %}</a>
+      {% endif %}
+      <a href="{% url 'transport:bookings_list' %}" class="uu-btn uu-btn-ghost-light">{% trans "My Bookings" %}</a>
+      <a href="{% url 'transport:my_trips' %}" class="uu-btn uu-btn-ghost-light">{% trans "My Trips & Vehicles" %}</a>
+    </div>
+  {% endif %}
+</div>
+
+<!-- Compact Showcase Slider -->
+<div class="uu-card uu-slider-card" id="uu-dir-slider">
+  <div class="uu-slider-top">
+    <div class="uu-unit-toggle" role="tablist">
+      <button type="button" class="uu-unit-btn is-active" data-dir-slide="0">{% trans "Fleet" %}</button>
+      <button type="button" class="uu-unit-btn" data-dir-slide="1">{% trans "Tractor" %}</button>
+      <button type="button" class="uu-unit-btn" data-dir-slide="2">{% trans "Pickup Van" %}</button>
+      <button type="button" class="uu-unit-btn" data-dir-slide="3">{% trans "Google Maps" %}</button>
+    </div>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=11.016844,76.955832" target="_blank" rel="noopener" class="uu-btn uu-btn-outline uu-btn-sm">
+      {% trans "Open in Google Maps" %} &#8599;
+    </a>
+  </div>
+  <div class="uu-slider-stage">
+    <div class="uu-slide is-active" data-slide-panel="0">
+      <img src="{% static 'images/transport-fleet.jpg' %}" alt="{% trans 'Farm Produce Logistics' %}" class="uu-slide-fg">
+      <div class="uu-slide-scrim"></div>
+      <div class="uu-slide-caption"><h2>{% trans "Agricultural & General Transport" %}</h2><p>{% trans "Direct village pickup to buyer, Green Wastage, and farm deliveries." %}</p></div>
+    </div>
+    <div class="uu-slide" data-slide-panel="1">
+      <img src="{% static 'images/transport-tractor.jpg' %}" alt="{% trans 'Tractor Haulage' %}" class="uu-slide-fg">
+      <div class="uu-slide-scrim"></div>
+      <div class="uu-slide-caption"><h2>{% trans "Tractors, Trailers & Harvesters" %}</h2><p>{% trans "Heavy bulk loads of produce, feed, and manure from farm fields." %}</p></div>
+    </div>
+    <div class="uu-slide" data-slide-panel="2">
+      <img src="{% static 'images/transport-van.jpg' %}" alt="{% trans 'Pickup Van' %}" class="uu-slide-fg">
+      <div class="uu-slide-scrim"></div>
+      <div class="uu-slide-caption"><h2>{% trans "Fast Pickup & Market Drop" %}</h2><p>{% trans "Quick doorstep crate delivery straight to local hubs." %}</p></div>
+    </div>
+    <div class="uu-slide" data-slide-panel="3">
+      <iframe title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:100%;border:0;"
+              src="https://maps.google.com/maps?q=11.016844,76.955832&amp;z=11&amp;output=embed"></iframe>
+    </div>
+    <button type="button" class="uu-slide-nav uu-slide-prev" aria-label="{% trans 'Previous slide' %}" onclick="moveDirSlide(-1)">&lsaquo;</button>
+    <button type="button" class="uu-slide-nav uu-slide-next" aria-label="{% trans 'Next slide' %}" onclick="moveDirSlide(1)">&rsaquo;</button>
+    <div class="uu-slide-dots">
+      <button type="button" class="uu-slide-dot is-active" data-dir-dot="0" onclick="setDirSlide(0)"></button>
+      <button type="button" class="uu-slide-dot" data-dir-dot="1" onclick="setDirSlide(1)"></button>
+      <button type="button" class="uu-slide-dot" data-dir-dot="2" onclick="setDirSlide(2)"></button>
+      <button type="button" class="uu-slide-dot" data-dir-dot="3" onclick="setDirSlide(3)"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Vehicle Filter, Search & Sort Bar -->
+<form method="get" class="uu-card uu-filter-bar" style="margin-bottom:1.25rem;">
+  <div>
+    <label>{% trans "Search" %}</label>
+    <input type="text" name="q" value="{{ filters.q }}" class="uu-input" placeholder="{% trans 'Owner, vehicle, number...' %}">
+  </div>
+  <div>
+    <label>{% trans "Vehicle Type" %}</label>
+    <select name="type" class="uu-input">
+      <option value="">{% trans "All types" %}</option>
+      {% for code, label in vehicle_types %}
+        <option value="{{ code }}" {% if filters.type == code %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label>{% trans "Location" %}</label>
+    <input type="text" name="location" value="{{ filters.location }}" class="uu-input" placeholder="{% trans 'Hub / village' %}">
+  </div>
+  <div>
+    <label>{% trans "Min Capacity (kg)" %}</label>
+    <input type="number" name="min_cap" value="{{ filters.min_cap }}" class="uu-input" min="0" step="100" placeholder="500">
+  </div>
+  <div>
+    <label>{% trans "Max ₹ / 10 km" %}</label>
+    <input type="number" name="max_price" value="{{ filters.max_price }}" class="uu-input" min="0" step="50" placeholder="1000">
+  </div>
+  <div>
+    <label>{% trans "Availability" %}</label>
+    <select name="availability" class="uu-input">
+      <option value="available" {% if filters.availability == 'available' %}selected{% endif %}>{% trans "Available only" %}</option>
+      <option value="all" {% if filters.availability == 'all' %}selected{% endif %}>{% trans "All vehicles" %}</option>
+      <option value="busy" {% if filters.availability == 'busy' %}selected{% endif %}>{% trans "Currently busy" %}</option>
+    </select>
+  </div>
+  <div>
+    <label>{% trans "Sort" %}</label>
+    <select name="sort" class="uu-input">
+      <option value="newest" {% if filters.sort == 'newest' %}selected{% endif %}>{% trans "Newest" %}</option>
+      <option value="price_asc" {% if filters.sort == 'price_asc' %}selected{% endif %}>{% trans "Price: Low to High" %}</option>
+      <option value="price_desc" {% if filters.sort == 'price_desc' %}selected{% endif %}>{% trans "Price: High to Low" %}</option>
+      <option value="capacity_desc" {% if filters.sort == 'capacity_desc' %}selected{% endif %}>{% trans "Highest Capacity" %}</option>
+    </select>
+  </div>
+  <button type="submit" class="uu-btn uu-btn-primary">{% trans "Apply" %}</button>
+  {% if filters.availability == 'available' %}
+    <a href="?availability=all" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "Show All" %}</a>
+  {% else %}
+    <a href="?availability=available" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "Available Only" %}</a>
+  {% endif %}
+</form>
+
+<!-- Available Vehicles Grid -->
+<div class="uu-section-head">
+  <h2>{% if filters.availability == 'all' %}{% trans "All Vehicles" %}{% else %}{% trans "Available Vehicles" %}{% endif %} ({{ page_obj.paginator.count }})</h2>
+</div>
+{% if vehicles %}
+  <div class="uu-grid" style="margin-bottom:1.5rem;">
+    {% for v in vehicles %}
+      <article class="uu-card uu-listing-card uu-card-hover">
+        <div class="uu-listing-media">
+          <img src="{{ v.photo_url }}" alt="{{ v.display_name }}" loading="lazy">
+          <span class="uu-grade-pill">{{ v.get_vehicle_type_display }}</span>
+          <span class="uu-timer-pill" style="{% if v.is_available %}background:rgba(22,101,52,0.88);color:#dcfce7;{% else %}background:rgba(153,27,27,0.88);color:#fee2e2;{% endif %}">
+            {% if v.is_available %}{% trans "Available" %}{% else %}{% trans "Busy" %}{% endif %}
+          </span>
+        </div>
+        <div class="uu-listing-body">
+          <h3 class="uu-card-title">{{ v.display_name }}</h3>
+          <div class="uu-card-by">{{ v.transporter.profile.display_name }} &bull; &#9733; {{ v.transporter.profile.rating }}</div>
+          <div class="uu-card-loc">{{ v.effective_location|ta_text }} &bull; {{ v.vehicle_number }}</div>
+          <div class="uu-kv-row"><span>{% trans "Capacity" %}</span><strong>{{ v.capacity_kg|floatformat:0 }} kg</strong></div>
+          <div class="uu-kv-row"><span>{% trans "Rate" %}</span><strong class="uu-price" style="font-size:1.05rem;">₹{{ v.rent_per_10km|floatformat:0 }} / 10 km</strong></div>
+          <div class="uu-kv-row"><span>{% trans "Base fare" %}</span><strong>₹{{ v.base_fare|floatformat:0 }}</strong></div>
+          <div style="margin-top:0.65rem;">
+            {% if v.is_available %}
+              <a href="{% url 'transport:book_vehicle' v.pk %}" class="uu-btn uu-btn-primary uu-btn-sm uu-btn-block">{% trans "Book Vehicle" %} &rarr;</a>
+            {% else %}
+              <button type="button" class="uu-btn uu-btn-outline uu-btn-sm uu-btn-block" disabled>{% trans "Currently Unavailable" %}</button>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  {% include "partials/pagination.html" with page_obj=page_obj %}
+{% else %}
+  <div class="uu-empty" style="margin-bottom:2rem;">{% trans "No vehicles match your current filters." %}</div>
+{% endif %}
+
+<!-- Vehicle Owners Directory -->
+<h2 style="margin-top:2rem;">{% trans "Vehicle Owners Directory" %}</h2>
+<div class="uu-grid">
+  {% for t in transporters %}
+    <article class="uu-card uu-card-hover">
+      <div class="uu-section-head" style="margin-bottom:0.5rem;">
+        <div>
+          <h3 style="margin:0;">{{ t.profile.display_name }}</h3>
+          <span class="uu-badge">&#9733; {{ t.profile.rating }} &bull; {% trans "Verified Owner" %}</span>
+        </div>
+      </div>
+      <div class="uu-kv-row">
+        <span>{% trans "Contact" %}</span>
+        <strong>{% if t.profile.contact_phone %}<a href="tel:{{ t.profile.contact_phone }}">{{ t.profile.contact_phone }}</a>{% else %}-{% endif %}</strong>
+      </div>
+      <div class="uu-kv-row"><span>{% trans "Location" %}</span><strong>{{ t.profile.village_area|ta_text|default:"-" }}</strong></div>
+      <div class="uu-kv-row"><span>{% trans "Fleet" %}</span><strong>{{ t.avail_vehicles }} / {{ t.total_vehicles }} {% trans "available" %}</strong></div>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query={{ t.profile.base_lat }},{{ t.profile.base_lng }}" target="_blank" rel="noopener" class="uu-btn uu-btn-outline uu-btn-sm uu-btn-block" style="margin-top:0.65rem;">
+        {% trans "Open in Google Maps" %} &#8599;
+      </a>
+    </article>
+  {% empty %}
+    <div class="uu-empty">{% trans "No vehicle owners registered yet." %}</div>
+  {% endfor %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function () {
+    var idx = 0, total = 4, paused = false, timer = null;
+    function resetTimer() {
+      if (timer) clearInterval(timer);
+      timer = setInterval(function () { if (!paused) window.setDirSlide(idx + 1, false); }, 10000);
+    }
+    window.setDirSlide = function (n, userAction) {
+      idx = (n + total) % total;
+      var panels = document.querySelectorAll("[data-slide-panel]");
+      var tabs = document.querySelectorAll("[data-dir-slide]");
+      var dots = document.querySelectorAll("[data-dir-dot]");
+      for (var i = 0; i < total; i++) {
+        if (panels[i]) panels[i].classList.toggle("is-active", i === idx);
+        if (tabs[i]) tabs[i].classList.toggle("is-active", i === idx);
+        if (dots[i]) dots[i].classList.toggle("is-active", i === idx);
+      }
+      if (userAction !== false) resetTimer();
+    };
+    window.moveDirSlide = function (delta) { window.setDirSlide(idx + delta, true); };
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll("[data-dir-slide]").forEach(function (tab) {
+        tab.addEventListener("click", function () { window.setDirSlide(parseInt(this.getAttribute("data-dir-slide"), 10), true); });
+      });
+      var slider = document.getElementById("uu-dir-slider");
+      if (slider) {
+        slider.addEventListener("mouseenter", function () { paused = true; });
+        slider.addEventListener("mouseleave", function () { paused = false; });
+      }
+      resetTimer();
+    });
+  })();
+</script>
+{% endblock %}

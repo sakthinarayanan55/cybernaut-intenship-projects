@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Notifications" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div class="uu-section-head">
+  <h1>{% trans "Notifications" %}</h1>
+  {% if items %}
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="uu-btn uu-btn-outline">{% trans "Mark all as read" %}</button>
+    </form>
+  {% endif %}
+</div>
+
+{% if items %}
+  <div style="display:grid;gap:0.75rem;">
+    {% for entry in items %}
+      <div class="uu-card" style="{% if not entry.obj.is_read %}border-left:3px solid var(--border-hover);{% endif %}">
+        <div style="display:flex;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+          <strong>{{ entry.text }}</strong>
+          <span class="uu-badge{% if not entry.obj.is_read %} uu-badge-warn{% endif %}">
+            {% if entry.obj.is_read %}{% trans "Read" %}{% else %}{% trans "Unread" %}{% endif %}
+          </span>
+        </div>
+        <div class="uu-help">{{ entry.obj.created_at|date:"Y-m-d H:i" }}</div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="uu-empty">{% trans "No notifications yet." %}</div>
+{% endif %}
+{% endblock %}

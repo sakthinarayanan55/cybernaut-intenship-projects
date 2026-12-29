@@ -1,0 +1,46 @@
+/* CSS-only softly floating background SVG icons.
+   Never cover text or block clicks; fewer on mobile; paused for reduced motion. */
+.uu-floating-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.uu-float-icon {
+  position: absolute;
+  opacity: 0.085;
+  color: var(--primary);
+  animation: uuFloat 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+html[data-theme="dark"] .uu-float-icon {
+  opacity: 0.11;
+}
+
+.uu-float-1 { top: 14%; left: 4%; width: 54px; animation-duration: 19s; animation-delay: 0s; }
+.uu-float-2 { top: 28%; right: 5%; width: 48px; animation-duration: 23s; animation-delay: -5s; }
+.uu-float-3 { bottom: 20%; left: 8%; width: 60px; animation-duration: 21s; animation-delay: -9s; }
+.uu-float-4 { bottom: 14%; right: 7%; width: 52px; animation-duration: 25s; animation-delay: -3s; }
+.uu-float-5 { top: 58%; left: 46%; width: 44px; animation-duration: 27s; animation-delay: -11s; }
+.uu-float-6 { top: 72%; right: 24%; width: 46px; animation-duration: 22s; animation-delay: -7s; }
+
+@keyframes uuFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(8deg); }
+}
+
+@media (max-width: 768px) {
+  .uu-float-4, .uu-float-5, .uu-float-6 {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uu-float-icon {
+    animation: none;
+  }
+}

@@ -1,0 +1,252 @@
+{% load i18n static %}<!DOCTYPE html>
+{% get_current_language as CURRENT_LANG %}
+<html lang="{{ CURRENT_LANG }}" data-section="{{ section|default:default_section|default:'market' }}" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}உழவன் உலகம்{% endblock %}</title>
+  <link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Apply saved/system theme BEFORE CSS paints to prevent white flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("uu_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="{% static 'css/themes.css' %}?v=20261228e">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=20261228e">
+  <link rel="stylesheet" href="{% static 'css/floating.css' %}?v=20261228e">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <div id="uu-stale-banner" class="uu-stale-banner" role="alert">
+    {% trans "Connection lost — showing older data. Retrying every 5 seconds." %}
+  </div>
+
+  <!-- Soft CSS-only floating background SVGs -->
+  <div class="uu-floating-layer" aria-hidden="true">
+    {% with sec=section|default:default_section|default:'market' %}
+      {% if sec == 'waste' %}
+        <svg class="uu-float-icon uu-float-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 19H4.8a2 2 0 0 1-1.7-3L5.6 12m11.4 7h2.2a2 2 0 0 0 1.7-3L18.4 12M9 5l1.5-2.6a2 2 0 0 1 3.4 0L16 6"/></svg>
+        <svg class="uu-float-icon uu-float-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>
+      {% elif sec == 'farm' %}
+        <svg class="uu-float-icon uu-float-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2.4 5 5.6.8-4 4 1 5.6L12 14.8 7 17.4l1-5.6-4-4 5.6-.8L12 2Z"/></svg>
+        <svg class="uu-float-icon uu-float-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="7"/></svg>
+      {% else %}
+        <svg class="uu-float-icon uu-float-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>
+        <svg class="uu-float-icon uu-float-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41"/></svg>
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <!-- Minimal Clean Top Header (FarmSetu Reference) -->
+  <header class="uu-header">
+    <div class="uu-nav-wrap">
+      <a class="uu-brand" href="{% url 'core:landing' %}">
+        <div class="uu-brand-icon">
+          <img src="{% static 'images/logo.png' %}" alt="உழவன் உலகம்" style="object-fit:contain;">
+        </div>
+        <div>
+          <div class="uu-brand-title">உழவன் உலகம்</div>
+          <div class="uu-brand-sub" style="font-weight:600;letter-spacing:0.01em;">Uzhavan Ulagam</div>
+        </div>
+      </a>
+
+      <nav class="uu-seg-nav" aria-label="{% trans 'Primary navigation' %}">
+        <a class="uu-seg-link {% if request.resolver_match.url_name == 'landing' or request.resolver_match.namespace == 'market' and request.resolver_match.url_name == 'browse' %}is-active{% endif %}" href="{% url 'market:browse' %}">{% trans "Vegetables" %}</a>
+        <a class="uu-seg-link {% if request.resolver_match.namespace == 'market' and request.resolver_match.url_name == 'meat_animals' %}is-active{% endif %}" href="{% url 'market:meat_animals' %}">{% trans "Meat & Animals" %}</a>
+        <a class="uu-seg-link {% if request.resolver_match.namespace == 'waste' and 'manure' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'waste:manure_market' %}">{% trans "Manure" %}</a>
+        <a class="uu-seg-link {% if request.resolver_match.namespace == 'waste' and request.resolver_match.url_name in 'store,lot_detail,requests_list' %}is-active{% endif %}" href="{% url 'waste:store' %}">{% trans "Green Wastage" %}</a>
+        <a class="uu-seg-link {% if request.resolver_match.namespace == 'transport' %}is-active{% endif %}" href="{% url 'transport:directory' %}">{% trans "Transport" %}</a>
+        {% if user.is_authenticated %}
+          {% if user_role == "farmer" %}
+            <a class="uu-seg-link {% if request.resolver_match.namespace == 'irrigation' %}is-active{% endif %}" href="{% url 'irrigation:dashboard' %}">{% trans "Irrigation" %}</a>
+          {% elif user_role == "farm_owner" %}
+            <a class="uu-seg-link {% if request.resolver_match.namespace == 'farm_ops' %}is-active{% endif %}" href="{% url 'farm_ops:dashboard' %}">{% trans "My Farm" %}</a>
+          {% endif %}
+          <a class="uu-seg-link {% if 'home' in request.resolver_match.url_name or request.resolver_match.url_name == 'dashboard' %}is-active{% endif %}" href="{% url 'core:dashboard' %}">{% trans "Dashboard" %}</a>
+          <a class="uu-seg-link {% if request.resolver_match.url_name == 'orders_list' %}is-active{% endif %}" href="{% url 'market:orders_list' %}">{% trans "Orders" %}</a>
+          <a class="uu-seg-link {% if request.resolver_match.namespace == 'payments' %}is-active{% endif %}" href="{% url 'payments:invoices_list' %}">{% trans "Invoices" %}</a>
+        {% endif %}
+      </nav>
+
+      <!-- Unified Profile & Common Controls Cluster (Profile + Role Indicator + Alerts + Language + Theme + Sign in/out) -->
+      <div class="uu-controls uu-profile-cluster" style="display:flex;align-items:center;gap:0.35rem;flex-wrap:wrap;background:var(--nav-track);padding:0.28rem 0.4rem;border-radius:14px;border:1px solid var(--nav-border);">
+        <span class="uu-status-pill" title="{% trans 'Live 5s sync' %}" style="margin-right:0.1rem;">
+          <span class="uu-live-dot is-ok" id="uu-live-dot"></span>
+          <span id="uu-live-text">{% trans "Live" %}</span>
+        </span>
+
+        {% if user.is_authenticated %}
+          <a class="uu-chip-btn {% if request.resolver_match.url_name == 'profile' %}is-active{% endif %}" href="{% url 'core:profile' %}" title="{% trans 'My Profile' %}"
+             style="display:inline-flex;align-items:center;gap:0.35rem;background:var(--primary);color:var(--primary-text);border-color:var(--border-hover);font-weight:700;">
+            <span>&#128100;</span>
+            <span>{{ active_role_label|default:user.username }}</span>
+          </a>
+          <a class="uu-chip-btn" href="{% url 'core:notifications' %}" aria-label="{% trans 'Alerts' %}" title="{% trans 'Alerts' %}">
+            &#128276;
+            <span class="uu-badge-count" id="live-alerts-count" {% if not unread_notification_count %}style="display:none;"{% endif %}>{{ unread_notification_count }}</span>
+          </a>
+        {% else %}
+          <a class="uu-chip-btn" href="{% url 'core:login' %}" style="background:var(--primary);color:var(--primary-text);border-color:var(--border-hover);font-weight:700;">{% trans "Sign in" %}</a>
+          <a class="uu-chip-btn" href="{% url 'core:register' %}">{% trans "Register" %}</a>
+        {% endif %}
+
+        <!-- Language toggle (near profile) -->
+        <form method="post" action="{% url 'set_language' %}" style="display:inline;">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          {% if CURRENT_LANG|slice:":2" == "ta" %}
+            <input type="hidden" name="language" value="en">
+            <button type="submit" class="uu-chip-btn" aria-label="Switch to English" title="English">EN</button>
+          {% else %}
+            <input type="hidden" name="language" value="ta">
+            <button type="submit" class="uu-chip-btn" aria-label="தமிழிற்கு மாற்றவும்" title="தமிழ்">தமிழ்</button>
+          {% endif %}
+        </form>
+
+        <!-- Brightness / Dark mode toggle (near profile) -->
+        <button type="button" id="uu-theme-toggle" class="uu-chip-btn" aria-label="{% trans 'Toggle dark mode' %}" aria-pressed="false" title="{% trans 'Brightness / Theme' %}">
+          <span class="icon-sun" aria-hidden="true" style="display:none;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </span>
+          <span class="icon-moon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </span>
+        </button>
+
+        {% if user.is_authenticated %}
+          <form method="post" action="{% url 'core:logout' %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="uu-chip-btn" title="{% trans 'Sign out' %}">{% trans "Sign out" %}</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main class="uu-main">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="uu-alert uu-alert-{{ message.tags|default:'info' }}" role="status">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="uu-footer">
+    <strong>உழவன் உலகம்</strong> <span style="opacity:0.85;">(Uzhavan Ulagam)</span> &mdash; {% trans "Direct farm-to-buyer market, wastage sorting, animal farms, and natural manure." %}
+  </footer>
+
+  <!-- Global Village/Area Combo-Box Suggestions (select OR type anywhere) -->
+  <datalist id="uu-village-options">
+    {% for v in village_suggestions %}
+      <option value="{{ v }}"></option>
+    {% endfor %}
+  </datalist>
+
+  <!-- Floating Bottom-Right Uzhavan Mini AI Mic Button -->
+  <button type="button" id="uu-voice-btn" class="uu-ai-fab" aria-label="{% trans 'Uzhavan Mini AI' %}" title="{% trans 'Uzhavan Mini AI' %}"
+          style="position:fixed;right:24px;bottom:24px;z-index:9999;width:62px;height:62px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--primary,#1b5e36);color:var(--primary-text,#ffffff);border:2px solid #ffffff;box-shadow:0 6px 18px rgba(0,0,0,0.28);cursor:pointer;padding:0;">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+      <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+      <line x1="12" y1="19" x2="12" y2="22"/>
+    </svg>
+    <span class="uu-ai-fab-label" style="position:absolute;top:-5px;right:-5px;padding:2px 7px;border-radius:999px;background:#f59e0b;color:#111827;font-size:10px;font-weight:800;line-height:1.2;border:1.5px solid #ffffff;">AI</span>
+  </button>
+
+  <!-- Simple & Clear Uzhavan Mini AI Console with Brand Logo -->
+  <div id="uu-voice-modal" class="uu-voice-modal" aria-hidden="true" role="dialog" aria-label="{% trans 'Voice command' %}">
+    <div class="uu-voice-panel uu-ai-console">
+      <div class="uu-ai-head">
+        <div class="uu-ai-brand">
+          <div class="uu-ai-logo-badge">
+            <img src="{% static 'images/logo.png' %}" alt="உழவன் உலகம்" class="uu-ai-logo-img">
+          </div>
+          <div style="text-align:left;">
+            <h3 id="uu-ai-title" style="margin:0;font-size:1.08rem;">{% trans "Uzhavan Mini AI" %}</h3>
+            <div id="uu-ai-sub" class="uu-ai-sub">{% trans "Ask easily by voice or text" %}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:0.35rem;align-items:center;">
+          <button type="button" id="uu-ai-clear" class="uu-chip-btn" title="{% trans 'Clear chat' %}" style="font-size:0.74rem;padding:0.25rem 0.6rem;min-height:32px;">{% trans "Clear" %}</button>
+          <button type="button" id="uu-voice-tts" class="uu-chip-btn" aria-label="{% trans 'Toggle voice reply' %}" title="{% trans 'Voice reply' %}" style="min-height:32px;padding:0.25rem 0.55rem;">🔊</button>
+          <button type="button" id="uu-voice-close" class="uu-chip-btn" aria-label="{% trans 'Close' %}" style="min-height:32px;padding:0.25rem 0.6rem;">&times;</button>
+        </div>
+      </div>
+
+      <div class="uu-ai-toolbar">
+        <div class="uu-unit-toggle">
+          <button type="button" class="uu-unit-btn" data-voice-lang="ta-IN">தமிழ் (ta-IN)</button>
+          <button type="button" class="uu-unit-btn" data-voice-lang="en-IN">English (en-IN)</button>
+        </div>
+        <div class="uu-ai-wave-wrap">
+          <div id="uu-ai-wave" class="uu-ai-wave" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <span id="uu-voice-status" class="uu-ai-status-text">{% trans "Ready" %}</span>
+        </div>
+      </div>
+
+      <!-- Clean Scrollable Conversation Thread -->
+      <div id="uu-ai-thread" class="uu-ai-thread" aria-live="polite">
+        <div class="uu-ai-welcome">
+          <img src="{% static 'images/logo.png' %}" alt="உழவன் உலகம்" class="uu-ai-welcome-logo">
+          <strong id="uu-ai-welcome-title">{% trans "Vanakkam! Ask me anything." %}</strong>
+          <p id="uu-ai-welcome-body">{% trans "Tap a button below, press the mic, or type your question." %}</p>
+          <div class="uu-ai-starter-grid">
+            {% if user.is_authenticated and user_role == "farmer" %}
+              <button type="button" class="uu-ai-starter" data-chip-key="motors" data-voice-cmd="{% if CURRENT_LANG|slice:':2' == 'ta' %}என் நிலத்தில் எத்தனை மோட்டார்கள் இயங்குகின்றன?{% else %}How many motors are running on my land?{% endif %}">{% trans "My Motors" %}</button>
+            {% endif %}
+            <button type="button" class="uu-ai-starter" data-chip-key="tomato" data-voice-cmd="{% if CURRENT_LANG|slice:':2' == 'ta' %}தக்காளி விலை என்ன?{% else %}Tomato price?{% endif %}">{% trans "Tomato price" %}</button>
+            <button type="button" class="uu-ai-starter" data-chip-key="cheapest" data-voice-cmd="{% if CURRENT_LANG|slice:':2' == 'ta' %}கம்மியான விலை எது?{% else %}Cheapest veg?{% endif %}">{% trans "Cheapest" %}</button>
+            <button type="button" class="uu-ai-starter" data-chip-key="transport" data-voice-cmd="{% if CURRENT_LANG|slice:':2' == 'ta' %}போக்குவரத்து வாடகை எவ்வளவு?{% else %}Transport lowest rate?{% endif %}">{% trans "Transport" %}</button>
+            <button type="button" class="uu-ai-starter" data-chip-key="waste" data-voice-cmd="{% if CURRENT_LANG|slice:':2' == 'ta' %}கழிவு இருப்பு எவ்வளவு?{% else %}Wastage stock?{% endif %}">{% trans "Wastage stock" %}</button>
+            <button type="button" class="uu-ai-starter" data-chip-key="manure" data-voice-cmd="{% if CURRENT_LANG|slice:':2' == 'ta' %}இயற்கை உரம் விலை என்ன?{% else %}Manure price?{% endif %}">{% trans "Manure price" %}</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Input Bar with Integrated Mic Button -->
+      <form id="uu-voice-form" class="uu-ai-composer">
+        <button type="button" id="uu-voice-start" class="uu-ai-mic-btn" aria-label="{% trans 'Start listening' %}" title="{% trans 'Speak' %}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+          </svg>
+        </button>
+        <input type="text" id="uu-voice-input" class="uu-input uu-ai-input" placeholder="{% trans 'Ask in Tamil, English, or Tanglish...' %}" autocomplete="off">
+        <button type="submit" id="uu-ai-send" class="uu-btn uu-btn-primary uu-btn-sm uu-ai-send">{% trans "Send" %}</button>
+      </form>
+      <div id="uu-voice-heard" class="uu-voice-heard-mini"></div>
+    </div>
+  </div>
+
+  <script src="{% static 'js/theme.js' %}" defer></script>
+  <script src="{% static 'js/countdown.js' %}" defer></script>
+  <script src="{% static 'js/idempotency.js' %}" defer></script>
+  <script src="{% static 'js/photo_upload.js' %}" defer></script>
+  <script src="{% static 'js/polling.js' %}" defer></script>
+  <script src="{% static 'js/unit_toggle.js' %}" defer></script>
+  <script src="{% static 'js/voice_command.js' %}?v=20261227k" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

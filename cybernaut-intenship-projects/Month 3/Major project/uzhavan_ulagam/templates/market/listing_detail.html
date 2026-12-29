@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras static %}
+
+{% block title %}{{ listing.vegetable.localized_name }} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:1rem;">
+  <a href="{% url 'market:browse' %}" class="uu-btn uu-btn-outline uu-btn-sm">&larr; {% trans "Back to Market" %}</a>
+</div>
+
+<div class="uu-grid-2">
+  <article class="uu-card">
+    <div class="uu-listing-media" style="height:310px;border-radius:var(--radius-sm);margin-bottom:1.1rem;">
+      <img src="{{ listing.photo_url }}" alt="{{ listing.vegetable.localized_name }}" class="{% if not listing.uploaded_photo and '.svg' in listing.vegetable.image_path %}is-svg{% endif %}">
+      <div class="uu-media-scrim"></div>
+      <span class="uu-grade-pill uu-grade-{{ listing.grade }}">{{ listing.get_grade_display }}</span>
+      <span class="uu-timer-pill" data-expires="{{ listing.expires_at|date:'c' }}">&hellip;</span>
+      {% if listing.uploaded_photo %}<span class="uu-photo-tag">{% trans "Farmer photo" %}</span>{% endif %}
+    </div>
+
+    <div class="uu-section-head">
+      <div>
+        <h1>{{ listing.vegetable.localized_name }}</h1>
+        <span class="uu-badge">{{ listing.readable_id }}</span>
+        <span class="uu-badge{% if listing.status == 'expired' %} uu-badge-danger{% endif %}">{{ listing.get_status_display }}</span>
+      </div>
+      <div class="uu-price">₹{{ listing.price_per_kg }} <small>/ {% trans "kg" %}</small></div>
+    </div>
+
+    <div class="uu-stock-bar" style="margin:0.75rem 0;">
+      {% widthratio listing.available_qty_kg listing.initial_qty_kg 100 as pct %}
+      <div class="uu-stock-fill" style="width:{{ pct }}%;"></div>
+    </div>
+
+    <div class="uu-table-wrap" style="margin-top:1rem;">
+      <table class="uu-table">
+        <tbody>
+          <tr><th>{% trans "Farmer" %}</th><td>{{ listing.farmer.profile.display_name }}</td></tr>
+          <tr>
+            <th>{% trans "Farmer Phone" %}</th>
+            <td>
+              {% if listing.farmer.profile.contact_phone %}
+                <a href="tel:{{ listing.farmer.profile.contact_phone }}"><strong>{{ listing.farmer.profile.contact_phone }}</strong></a>
+              {% else %}-{% endif %}
+            </td>
+          </tr>
+          <tr><th>{% trans "Village / area" %}</th><td>{{ listing.village_area|ta_text }}</td></tr>
+          <tr><th>{% trans "Available (kg)" %}</th><td><strong>{{ listing.available_qty_kg }} / {{ listing.initial_qty_kg }}</strong></td></tr>
+          <tr><th>{% trans "Expires at" %}</th><td>{{ listing.expires_at|date:"Y-m-d H:i" }}</td></tr>
+          {% if listing.notes %}<tr><th>{% trans "Note" %}</th><td>{{ listing.notes }}</td></tr>{% endif %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <aside class="uu-card">
+    {% if is_owner %}
+      <h2>{% trans "Manage your listing" %}</h2>
+      <p style="color:var(--text-muted);">{% trans "You own this listing, so you cannot book your own stock." %}</p>
+      <div style="display:flex;gap:0.65rem;flex-wrap:wrap;margin-top:1rem;">
+        <a href="{% url 'market:listing_edit' listing.pk %}" class="uu-btn uu-btn-primary">{% trans "Edit Listing" %}</a>
+        <a href="{% url 'market:orders_list' %}" class="uu-btn uu-btn-outline">{% trans "Incoming orders" %}</a>
+      </div>
+    {% elif not user.is_authenticated %}
+      <h2>{% trans "Book this produce" %}</h2>
+      <p style="color:var(--text-muted);">{% trans "Sign in to reserve quantity directly from this farmer." %}</p>
+      <a href="{% url 'core:login' %}?next={{ request.path }}" class="uu-btn uu-btn-primary uu-btn-block">{% trans "Sign in to Book" %}</a>
+    {% elif can_book %}
+      <h2>{% trans "Book fresh quantity" %}</h2>
+      <p style="color:var(--text-muted);margin-bottom:1rem;">
+        {% trans "Stock is reserved immediately inside a safe transaction so no two users can buy the same kg." %}
+      </p>
+      <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+          {% if field.is_hidden %}
+            {{ field }}
+          {% else %}
+            <div class="uu-field">
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {% if field.errors %}<ul class="uu-errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+        <button type="submit" class="uu-btn uu-btn-primary uu-btn-block">{% trans "Confirm Booking" %}</button>
+      </form>
+    {% else %}
+      <h2>{% trans "Unavailable for booking" %}</h2>
+      <p style="color:var(--text-muted);">{% trans "This listing is sold out or expired." %}</p>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

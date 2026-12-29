@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% if is_edit %}{% trans "Edit Listing" %}{% else %}{% trans "Create Vegetable Listing" %}{% endif %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div style="max-width:610px;margin:0 auto 0.75rem auto;">
+  <a href="{% url 'market:my_listings' %}" class="uu-btn uu-btn-outline uu-btn-sm">&larr; {% trans "My Listings" %}</a>
+</div>
+
+<div class="uu-card uu-form-card">
+  <h1>{% if is_edit %}{% trans "Edit Listing" %}{% else %}{% trans "Create Vegetable Listing" %}{% endif %}</h1>
+  <p style="color:var(--text-muted);margin-bottom:1.25rem;">
+    {% trans "Upload your own real vegetable photo or let us show our realistic studio photo automatically." %}
+  </p>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <div class="uu-alert uu-alert-error">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    {% for field in form %}
+      {% if field.is_hidden %}
+        {{ field }}
+      {% elif field.name == "photo_file" %}
+        <div class="uu-field uu-photo-drop">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<div class="uu-help">{{ field.help_text }}</div>{% endif %}
+          <div class="uu-help" data-photo-status="listing"></div>
+          <img class="uu-photo-preview" data-photo-preview="listing" alt="Preview" {% if is_edit and listing.uploaded_photo %}src="{{ listing.uploaded_photo }}" style="display:block;"{% endif %}>
+          {% if field.errors %}<ul class="uu-errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      {% else %}
+        <div class="uu-field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<div class="uu-help">{{ field.help_text }}</div>{% endif %}
+          {% if field.errors %}<ul class="uu-errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    <button type="submit" class="uu-btn uu-btn-primary uu-btn-block">
+      {% if is_edit %}{% trans "Save Changes" %}{% else %}{% trans "Publish Listing" %}{% endif %}
+    </button>
+  </form>
+
+  <datalist id="uu-veg-options">
+    {% for v in form.vegetable_options %}
+      <option value="{{ v.name_en }}">{{ v.name_ta }} ({{ v.shelf_life_hours }}h)</option>
+    {% endfor %}
+  </datalist>
+  <datalist id="uu-price-presets">
+    <option value="20"></option><option value="25"></option><option value="30"></option>
+    <option value="40"></option><option value="50"></option><option value="60"></option>
+  </datalist>
+  <datalist id="uu-qty-presets">
+    <option value="10"></option><option value="25"></option><option value="50"></option>
+    <option value="100"></option><option value="200"></option><option value="500"></option>
+  </datalist>
+</div>
+{% endblock %}

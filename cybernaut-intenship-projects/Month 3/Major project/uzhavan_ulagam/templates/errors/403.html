@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}403 — {% trans "Access denied" %}{% endblock %}
+
+{% block content %}
+<div class="uu-card uu-form-card" style="text-align:center;">
+  <h1 style="font-size:3rem;color:var(--danger);">403</h1>
+  <h2>{% trans "Access denied" %}</h2>
+  <p style="color:var(--text-muted);">{% trans "You do not have permission to open this page. This attempt has been logged." %}</p>
+  <a href="{% url 'core:landing' %}" class="uu-btn uu-btn-primary">{% trans "Back to home" %}</a>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Add Vehicle" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div style="max-width:590px;margin:0 auto 0.75rem auto;">
+  <a href="{% url 'transport:directory' %}" class="uu-btn uu-btn-outline uu-btn-sm">&larr; {% trans "Transport Directory" %}</a>
+</div>
+
+<div class="uu-card uu-form-card">
+  <h1>{% trans "Add Vehicle" %}</h1>
+  <p style="color:var(--text-muted);margin-bottom:1.25rem;">
+    {% trans "Register your vehicle details and set your rent rate for 10 km." %}
+  </p>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="uu-field">
+      <label for="id_vnum">{% trans "Vehicle number (demo)" %}</label>
+      <input id="id_vnum" type="text" name="vehicle_number" class="uu-input" placeholder="TN-38-UU-4455" required>
+    </div>
+
+    <div class="uu-field">
+      <label for="id_vtype">{% trans "Vehicle type (select or type)" %}</label>
+      <input id="id_vtype" type="text" name="vehicle_type" list="uu-vehicle-type-options" class="uu-input" placeholder="{% trans 'e.g. Tractor / Mini Truck / Tipper' %}" autocomplete="off" required>
+    </div>
+
+    <div class="uu-field">
+      <label for="id_cap">{% trans "Capacity (kg)" %}</label>
+      <input id="id_cap" type="number" name="capacity_kg" list="uu-capacity-presets" class="uu-input" min="10" step="10" value="800" required>
+    </div>
+
+    <div class="uu-field">
+      <label for="id_rent">{% trans "Rent for 10 km (₹)" %}</label>
+      <input id="id_rent" type="number" name="rent_per_10km" list="uu-rent-presets" class="uu-input" min="0" step="10" placeholder="e.g. 350" required>
+      <div class="uu-help">{% trans "Set your own charge per 10 km. Shown to farmers, buyers, wastage managers, and farms." %}</div>
+    </div>
+
+    <button type="submit" class="uu-btn uu-btn-primary uu-btn-block">{% trans "Save Vehicle" %}</button>
+  </form>
+
+  <datalist id="uu-vehicle-type-options">
+    {% for code, label in vehicle_types %}
+      <option value="{{ label }}"></option>
+    {% endfor %}
+  </datalist>
+  <datalist id="uu-capacity-presets">
+    <option value="500"></option><option value="800"></option><option value="1000"></option>
+    <option value="1200"></option><option value="2000"></option><option value="2500"></option>
+  </datalist>
+  <datalist id="uu-rent-presets">
+    <option value="200"></option><option value="280"></option><option value="350"></option>
+    <option value="450"></option><option value="500"></option><option value="750"></option>
+  </datalist>
+</div>
+{% endblock %}

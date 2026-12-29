@@ -1,0 +1,329 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras static %}
+
+{% block title %}{% trans "Irrigation & Farm Land" %} — உழவன் உலகம்{% endblock %}
+
+{% block extra_css %}
+<style>
+  .uu-slider-card { padding: 0; overflow: hidden; margin-bottom: 1.5rem; border-radius: 18px; }
+  .uu-slider-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 0.6rem; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); background: var(--surface);
+  }
+  .uu-slider-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 580px; min-height: 240px; background: #0b1c13; overflow: hidden; }
+  .uu-slide { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 0.35s ease; }
+  .uu-slide.is-active { opacity: 1; pointer-events: auto; z-index: 2; }
+  .uu-slide img.uu-slide-fg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 50%; display: block; }
+  .uu-slide-scrim { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, transparent 58%, rgba(7,25,16,0.82) 100%); pointer-events: none; }
+  .uu-slide-caption { position: absolute; left: 1.4rem; right: 1.4rem; bottom: 2rem; color: #fff; z-index: 3; }
+  .uu-slide-caption h2 { color: #fff; font-size: clamp(1.2rem, 2.3vw, 1.7rem); margin: 0 0 0.2rem 0; }
+  .uu-slide-caption p { margin: 0; color: rgba(240,250,244,0.9); font-size: 0.9rem; }
+  .uu-slide-nav {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
+    width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.45);
+    background: rgba(8,22,14,0.65); color: #fff; font-size: 1.3rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .uu-slide-prev { left: 0.75rem; }
+  .uu-slide-next { right: 0.75rem; }
+  .uu-slide-dots { position: absolute; bottom: 0.75rem; left: 50%; transform: translateX(-50%); display: flex; gap: 0.4rem; z-index: 4; }
+  .uu-slide-dot { width: 9px; height: 9px; border-radius: 50%; border: none; padding: 0; background: rgba(255,255,255,0.45); cursor: pointer; }
+  .uu-slide-dot.is-active { background: #fff; width: 22px; border-radius: 999px; }
+  .uu-motor-on { background: #166534; color: #ffffff; }
+  .uu-motor-off { background: #4b5563; color: #ffffff; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="uu-banner">
+  <div>
+    <h1>{% trans "Irrigation & Farm Land" %}</h1>
+    <p>{% trans "Private farmer workspace — track your land area, water motors, live ON/OFF status, and active crop cultivations." %}</p>
+  </div>
+  <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+    <a href="{% url 'irrigation:add_land' %}" class="uu-btn uu-btn-light">+ {% trans "Add Land" %}</a>
+    <a href="{% url 'irrigation:add_motor' %}" class="uu-btn uu-btn-ghost-light">+ {% trans "Add Motor" %}</a>
+    <a href="{% url 'irrigation:add_cultivation' %}" class="uu-btn uu-btn-ghost-light">+ {% trans "Add Cultivation" %}</a>
+  </div>
+</div>
+
+<!-- Transport-style 3-Slide Photo Showcase (Auto-slides every 10s, pauses on hover) -->
+<div class="uu-card uu-slider-card" id="uu-irr-slider">
+  <div class="uu-slider-top">
+    <div class="uu-unit-toggle" role="tablist">
+      <button type="button" class="uu-unit-btn is-active" data-irr-slide="0">{% trans "Water Motors" %}</button>
+      <button type="button" class="uu-unit-btn" data-irr-slide="1">{% trans "Drip Irrigation" %}</button>
+      <button type="button" class="uu-unit-btn" data-irr-slide="2">{% trans "Solar Pump" %}</button>
+    </div>
+    <span class="uu-badge">
+      {% trans "Private — Farmer Only" %}
+    </span>
+  </div>
+  <div class="uu-slider-stage">
+    <div class="uu-slide is-active" data-irr-panel="0">
+      <img src="{% static 'images/irrigation/motor-pump.jpg' %}" alt="{% trans 'Water Motors' %}" class="uu-slide-fg">
+      <div class="uu-slide-scrim"></div>
+      <div class="uu-slide-caption">
+        <h2>{% trans "Borewell & Centrifugal Motors" %}</h2>
+        <p>{% trans "Monitor how many motors are installed on your land and toggle ON/OFF status anytime." %}</p>
+      </div>
+    </div>
+    <div class="uu-slide" data-irr-panel="1">
+      <img src="{% static 'images/irrigation/drip-irrigation.jpg' %}" alt="{% trans 'Drip Irrigation' %}" class="uu-slide-fg">
+      <div class="uu-slide-scrim"></div>
+      <div class="uu-slide-caption">
+        <h2>{% trans "Drip & Sprinkler Cultivations" %}</h2>
+        <p>{% trans "Save water and track every growing crop plot across your farm." %}</p>
+      </div>
+    </div>
+    <div class="uu-slide" data-irr-panel="2">
+      <img src="{% static 'images/irrigation/solar-pump.jpg' %}" alt="{% trans 'Solar Pump' %}" class="uu-slide-fg">
+      <div class="uu-slide-scrim"></div>
+      <div class="uu-slide-caption">
+        <h2>{% trans "Solar-Powered Farm Pumps" %}</h2>
+        <p>{% trans "Clean daytime irrigation supporting vegetables, paddy, sugarcane, and banana plots." %}</p>
+      </div>
+    </div>
+    <button type="button" class="uu-slide-nav uu-slide-prev" aria-label="{% trans 'Previous slide' %}" onclick="moveIrrSlide(-1)">&lsaquo;</button>
+    <button type="button" class="uu-slide-nav uu-slide-next" aria-label="{% trans 'Next slide' %}" onclick="moveIrrSlide(1)">&rsaquo;</button>
+    <div class="uu-slide-dots">
+      <button type="button" class="uu-slide-dot is-active" data-irr-dot="0" onclick="setIrrSlide(0)"></button>
+      <button type="button" class="uu-slide-dot" data-irr-dot="1" onclick="setIrrSlide(1)"></button>
+      <button type="button" class="uu-slide-dot" data-irr-dot="2" onclick="setIrrSlide(2)"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Live Weather & Rain Alert Card (Open-Meteo, Farmer-only) -->
+<div class="uu-card" style="margin-bottom:1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+  <div>
+    <div class="uu-stat-label" style="margin-bottom:0.2rem;">{% trans "Live Farm Weather & Irrigation Advice" %}</div>
+    <p style="margin:0;font-weight:600;color:var(--text);">{{ weather.hint_text }}</p>
+  </div>
+  {% if weather.available %}
+    <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;">
+      <div><span style="font-size:0.75rem;color:var(--text-muted);display:block;">{% trans "Temp" %}</span><strong>{{ weather.temp_c }} °C</strong></div>
+      <div><span style="font-size:0.75rem;color:var(--text-muted);display:block;">{% trans "Humidity" %}</span><strong>{{ weather.humidity }}%</strong></div>
+      <div><span style="font-size:0.75rem;color:var(--text-muted);display:block;">{% trans "Rain Chance" %}</span><strong>{{ weather.rain_chance }}%</strong></div>
+      <div><span style="font-size:0.75rem;color:var(--text-muted);display:block;">{% trans "Wind" %}</span><strong>{{ weather.wind_kmh }} km/h</strong></div>
+    </div>
+  {% endif %}
+</div>
+
+<!-- KPI Summary Cards -->
+<div class="uu-grid-stats">
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Total Land Area" %}</div>
+    <div class="uu-stat-value">{{ stats.total_land_acres|floatformat:2 }} <small style="font-size:0.9rem;font-weight:600;color:var(--text-muted);">{% trans "acres" %}</small></div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Total Motors" %}</div>
+    <div class="uu-stat-value">{{ stats.total_motors }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Motors Running Now" %}</div>
+    <div class="uu-stat-value">{{ stats.running_motors }} <small style="font-size:0.85rem;font-weight:600;color:var(--text-muted);">/ {{ stats.total_motors }}</small></div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Active Cultivations" %}</div>
+    <div class="uu-stat-value">{{ stats.active_cultivations }}</div>
+  </div>
+</div>
+
+<!-- Motor Photo Cards Grid -->
+<div class="uu-section-head">
+  <h2>{% trans "Irrigation Motors" %} ({{ stats.total_motors }})</h2>
+  <a href="{% url 'irrigation:add_motor' %}" class="uu-btn uu-btn-primary uu-btn-sm">+ {% trans "Add Motor" %}</a>
+</div>
+
+{% if motors %}
+  <div class="uu-grid" style="margin-bottom:2rem;">
+    {% for m in motors %}
+      <article class="uu-card uu-card-hover uu-listing-card">
+        <div class="uu-listing-media">
+          <img src="{{ m.photo_url }}" alt="{{ m.name }}" loading="lazy">
+          <span class="uu-grade-pill {% if m.is_running %}uu-motor-on{% else %}uu-motor-off{% endif %}">
+            {% if m.is_running %}&#9679; {% trans "Running (ON)" %}{% else %}{% trans "Stopped (OFF)" %}{% endif %}
+          </span>
+          <span class="uu-timer-pill">{{ m.hp_rating|floatformat:1 }} HP</span>
+          {% if m.uploaded_photo %}<span class="uu-photo-tag">{% trans "Motor photo" %}</span>{% endif %}
+        </div>
+        <div class="uu-listing-body">
+          <h3 class="uu-card-title">{{ m.name }}</h3>
+          <div class="uu-card-by">{{ m.get_motor_type_display }}</div>
+          <div class="uu-card-loc">{{ m.land.name }} &bull; {{ m.land.get_water_source_display }}</div>
+          <div class="uu-kv-row">
+            <span>{% trans "Status" %}</span>
+            <strong>{% if m.is_running %}{% trans "Running" %}{% else %}{% trans "Stopped" %}{% endif %}</strong>
+          </div>
+          {% if m.is_running and m.last_started_at %}
+            <div class="uu-kv-row"><span>{% trans "Started" %}</span><strong>{{ m.last_started_at|date:"d M, H:i" }}</strong></div>
+          {% elif m.last_stopped_at %}
+            <div class="uu-kv-row"><span>{% trans "Last stopped" %}</span><strong>{{ m.last_stopped_at|date:"d M, H:i" }}</strong></div>
+          {% endif %}
+          <div style="display:flex;gap:0.45rem;margin-top:0.55rem;">
+            <form method="post" action="{% url 'irrigation:toggle_motor' m.pk %}" style="flex:1;">
+              {% csrf_token %}
+              <button type="submit" class="uu-btn {% if m.is_running %}uu-btn-danger{% else %}uu-btn-primary{% endif %} uu-btn-sm uu-btn-block">
+                {% if m.is_running %}{% trans "Turn OFF" %}{% else %}{% trans "Turn ON" %}{% endif %}
+              </button>
+            </form>
+            <form method="post" action="{% url 'irrigation:delete_motor' m.pk %}" onsubmit="return confirm('{% trans "Remove this motor?" %}');">
+              {% csrf_token %}
+              <button type="submit" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "Delete" %}</button>
+            </form>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="uu-empty" style="margin-bottom:2rem;">{% trans "No motors added yet. Click '+ Add Motor' to register your pump motors." %}</div>
+{% endif %}
+
+<!-- Farm Land Plots Table -->
+<div class="uu-section-head">
+  <h2>{% trans "My Farm Land" %} ({{ stats.lands_count }})</h2>
+  <a href="{% url 'irrigation:add_land' %}" class="uu-btn uu-btn-outline uu-btn-sm">+ {% trans "Add Land" %}</a>
+</div>
+
+{% if lands %}
+  <div class="uu-table-wrap" style="margin-bottom:2rem;">
+    <table class="uu-table">
+      <thead>
+        <tr>
+          <th>{% trans "Land / Plot" %}</th>
+          <th>{% trans "Area (acres)" %}</th>
+          <th>{% trans "Village" %}</th>
+          <th>{% trans "Water Source" %}</th>
+          <th>{% trans "Soil Type" %}</th>
+          <th>{% trans "Motors" %}</th>
+          <th>{% trans "Actions" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for land in lands %}
+          <tr>
+            <td><strong>{{ land.name }}</strong></td>
+            <td>{{ land.area_acres|floatformat:2 }} {% trans "acres" %}</td>
+            <td>{{ land.village_area|ta_text }}</td>
+            <td>{{ land.get_water_source_display }}</td>
+            <td>{{ land.soil_type|default:"-" }}</td>
+            <td><span class="uu-badge">{{ land.motors.count }}</span></td>
+            <td>
+              <form method="post" action="{% url 'irrigation:delete_land' land.pk %}" onsubmit="return confirm('{% trans "Remove this land plot?" %}');">
+                {% csrf_token %}
+                <button type="submit" class="uu-btn uu-btn-danger uu-btn-sm">{% trans "Delete" %}</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="uu-empty" style="margin-bottom:2rem;">{% trans "No land plots added yet. Add your first plot to track motors and cultivations." %}</div>
+{% endif %}
+
+<!-- Active Cultivations Table -->
+<div class="uu-section-head">
+  <h2>{% trans "Cultivations on My Land" %} ({{ cultivations|length }})</h2>
+  <a href="{% url 'irrigation:add_cultivation' %}" class="uu-btn uu-btn-outline uu-btn-sm">+ {% trans "Add Cultivation" %}</a>
+</div>
+
+{% if cultivations %}
+  <div class="uu-table-wrap">
+    <table class="uu-table">
+      <thead>
+        <tr>
+          <th>{% trans "Crop" %}</th>
+          <th>{% trans "Land Plot" %}</th>
+          <th>{% trans "Area (acres)" %}</th>
+          <th>{% trans "Irrigation Method" %}</th>
+          <th>{% trans "Planted Date" %}</th>
+          <th>{% trans "Status" %}</th>
+          <th>{% trans "Actions" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in cultivations %}
+          <tr>
+            <td><strong>{{ c.crop_name }}</strong></td>
+            <td>{{ c.land.name }}</td>
+            <td>{{ c.area_acres|floatformat:2 }} {% trans "acres" %}</td>
+            <td>{{ c.get_irrigation_method_display }}</td>
+            <td>{{ c.planted_date|date:"d M Y"|default:"-" }}</td>
+            <td>
+              <form method="post" action="{% url 'irrigation:update_cultivation_status' c.pk %}" style="display:flex;gap:0.35rem;align-items:center;">
+                {% csrf_token %}
+                <select name="status" class="uu-input" style="min-height:34px;padding:0.2rem 0.5rem;width:auto;font-size:0.82rem;" onchange="this.form.submit()">
+                  {% for code, lbl in cultivation_statuses %}
+                    <option value="{{ code }}" {% if c.status == code %}selected{% endif %}>{{ lbl }}</option>
+                  {% endfor %}
+                </select>
+              </form>
+            </td>
+            <td>
+              <form method="post" action="{% url 'irrigation:delete_cultivation' c.pk %}" onsubmit="return confirm('{% trans "Remove this cultivation?" %}');">
+                {% csrf_token %}
+                <button type="submit" class="uu-btn uu-btn-danger uu-btn-sm">{% trans "Delete" %}</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="uu-empty">{% trans "No cultivations added yet. Record the crops currently growing on your land." %}</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function () {
+    var current = 0;
+    var total = 3;
+    var timer = null;
+    var root = document.getElementById("uu-irr-slider");
+
+    function show(idx) {
+      current = ((idx % total) + total) % total;
+      document.querySelectorAll("[data-irr-panel]").forEach(function (el) {
+        el.classList.toggle("is-active", Number(el.getAttribute("data-irr-panel")) === current);
+      });
+      document.querySelectorAll("[data-irr-slide]").forEach(function (el) {
+        el.classList.toggle("is-active", Number(el.getAttribute("data-irr-slide")) === current);
+      });
+      document.querySelectorAll("[data-irr-dot]").forEach(function (el) {
+        el.classList.toggle("is-active", Number(el.getAttribute("data-irr-dot")) === current);
+      });
+    }
+
+    function start() {
+      stop();
+      timer = setInterval(function () { show(current + 1); }, 10000);
+    }
+
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    window.setIrrSlide = function (i) { show(i); start(); };
+    window.moveIrrSlide = function (delta) { show(current + delta); start(); };
+
+    document.querySelectorAll("[data-irr-slide]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        show(Number(btn.getAttribute("data-irr-slide")));
+        start();
+      });
+    });
+
+    if (root) {
+      root.addEventListener("mouseenter", stop);
+      root.addEventListener("mouseleave", start);
+    }
+    start();
+  })();
+</script>
+{% endblock %}

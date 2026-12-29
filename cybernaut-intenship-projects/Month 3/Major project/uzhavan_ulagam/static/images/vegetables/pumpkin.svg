@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Pumpkin">
+  <defs>
+    <radialGradient id="pmpGrad" cx="42%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#fdba74"/>
+      <stop offset="55%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#9a3412"/>
+    </radialGradient>
+  </defs>
+  <path d="M58 34 Q60 20 69 16" stroke="#15803d" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <ellipse cx="38" cy="68" rx="22" ry="30" fill="#ea580c"/>
+  <ellipse cx="82" cy="68" rx="22" ry="30" fill="#ea580c"/>
+  <ellipse cx="60" cy="68" rx="26" ry="33" fill="url(#pmpGrad)"/>
+  <ellipse cx="60" cy="68" rx="13" ry="32" fill="none" stroke="#c2410c" stroke-width="2" opacity="0.45"/>
+</svg>

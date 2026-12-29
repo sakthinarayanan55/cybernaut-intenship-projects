@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras static %}
+
+{% block title %}{{ lot.readable_id }} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:1rem;">
+  <a href="{% url 'waste:store' %}" class="uu-btn uu-btn-outline uu-btn-sm">&larr; {% trans "Green Wastage" %}</a>
+</div>
+
+<div class="uu-grid-2">
+  <article class="uu-card">
+    <div class="uu-listing-media" style="height:260px;border-radius:var(--radius-sm);margin-bottom:1rem;">
+      <img src="{% static lot.vegetable.image_path %}" alt="{{ lot.vegetable.localized_name }}" class="{% if '.svg' in lot.vegetable.image_path %}is-svg{% endif %}">
+      <div class="uu-media-scrim"></div>
+      <span class="uu-grade-pill {% if lot.disposition == 'feed_safe' %}uu-grade-A{% elif lot.disposition == 'unsorted' %}uu-grade-B{% else %}uu-grade-C{% endif %}">
+        {{ lot.get_disposition_display }}
+      </span>
+      <span class="uu-timer-pill">{{ lot.get_status_display }}</span>
+    </div>
+    <h1>{{ lot.readable_id }} &mdash; {{ lot.vegetable.localized_name }}</h1>
+    <div class="uu-table-wrap" style="margin-top:1rem;">
+      <table class="uu-table">
+        <tbody>
+          <tr><th>{% trans "Disposition" %}</th><td>{{ lot.get_disposition_display }}</td></tr>
+          <tr><th>{% trans "Available (kg)" %}</th><td><strong>{{ lot.available_qty_kg }} / {{ lot.qty_kg }}</strong></td></tr>
+          <tr><th>{% trans "Reserved" %}</th><td>{{ lot.reserved_qty_kg }} kg</td></tr>
+          <tr><th>{% trans "Suitable animals" %}</th><td>{{ lot.suitable_animals|default:"-" }}</td></tr>
+          <tr><th>{% trans "Location" %}</th><td>{{ lot.village_area|ta_text }}</td></tr>
+          {% if lot.notes %}<tr><th>{% trans "Note" %}</th><td>{{ lot.notes }}</td></tr>{% endif %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <aside style="display:grid;gap:1.1rem;align-content:start;">
+    <div class="uu-card">
+      <h2>{% trans "Order Animal Feed" %}</h2>
+      {% if not user.is_authenticated %}
+        <p style="color:var(--text-muted);">{% trans "Sign in to request feed-safe wastage lots." %}</p>
+        <a href="{% url 'core:login' %}?next={{ request.path }}" class="uu-btn uu-btn-primary uu-btn-block">{% trans "Sign in" %}</a>
+      {% elif can_request %}
+        <p style="color:var(--text-muted);margin-bottom:1rem;">
+          {% trans "Verified Feed-safe lot. Submit a request and the Wastage Manager will approve dispatch." %}
+        </p>
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="form_kind" value="request">
+          {% for field in req_form %}
+            {% if field.is_hidden %}
+              {{ field }}
+            {% else %}
+              <div class="uu-field">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}<ul class="uu-errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
+          <button type="submit" class="uu-btn uu-btn-primary uu-btn-block">{% trans "Request Feed Stock" %}</button>
+        </form>
+      {% elif lot.disposition == "compost_only" %}
+        <div class="uu-alert uu-alert-error">
+          {% trans "Compost-only lot — never offered as animal feed for safety." %}
+        </div>
+      {% else %}
+        <div class="uu-alert uu-alert-warning">
+          {% trans "This lot is waiting for Wastage Manager sorting or has no available stock." %}
+        </div>
+      {% endif %}
+    </div>
+
+    {% if is_manager %}
+      <div class="uu-card">
+        <h2>{% trans "Wastage Manager Sorting" %}</h2>
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="form_kind" value="sort">
+          {% for field in sort_form %}
+            <div class="uu-field">
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {% if field.errors %}<ul class="uu-errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+          {% endfor %}
+          <button type="submit" class="uu-btn uu-btn-primary uu-btn-block">{% trans "Save Sorting Decision" %}</button>
+        </form>
+      </div>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

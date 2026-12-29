@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras static %}
+
+{% block title %}{{ trip.readable_id }} — உழவன் உலகம்{% endblock %}
+
+{% block extra_css %}
+<style>
+  .uu-slider-card { padding: 0; overflow: hidden; border-radius: 18px; }
+  .uu-slider-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 0.6rem; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); background: var(--surface);
+  }
+  .uu-slider-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 580px; min-height: 240px; background: #0b1c13; overflow: hidden; }
+  .uu-slide { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 0.35s ease; }
+  .uu-slide.is-active { opacity: 1; pointer-events: auto; z-index: 2; }
+  .uu-slide img.uu-slide-fg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 50%; display: block; }
+  .uu-slide-scrim { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, transparent 58%, rgba(7, 25, 16, 0.82) 100%); pointer-events: none; }
+  .uu-slide-caption { position: absolute; left: 1.4rem; right: 1.4rem; bottom: 2.3rem; color: #fff; z-index: 3; }
+  .uu-slide-caption h2 { color: #fff; margin: 0 0 0.25rem 0; }
+  .uu-slide-caption p { margin: 0; color: rgba(240,250,244,0.9); font-size: 0.92rem; }
+  .uu-slide-nav {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 4;
+    width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.45);
+    background: rgba(8, 22, 14, 0.65); color: #fff; font-size: 1.4rem; line-height: 1;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .uu-slide-prev { left: 0.75rem; }
+  .uu-slide-next { right: 0.75rem; }
+  .uu-slide-dots { position: absolute; bottom: 0.75rem; left: 50%; transform: translateX(-50%); display: flex; gap: 0.45rem; z-index: 4; }
+  .uu-slide-dot { width: 10px; height: 10px; border-radius: 50%; border: none; padding: 0; background: rgba(255,255,255,0.45); cursor: pointer; }
+  .uu-slide-dot.is-active { background: #fff; width: 26px; border-radius: 999px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="uu-section-head">
+  <div>
+    <h1>{{ trip.readable_id }} &mdash; {{ trip.get_service_type_display }}</h1>
+    <span class="uu-badge" id="uu-trip-status-badge">{{ trip.get_status_display }}</span>
+    <span class="uu-badge">{{ trip.vehicle.vehicle_number }} ({{ trip.vehicle.get_vehicle_type_display }})</span>
+  </div>
+  <a href="{% url 'transport:my_trips' %}" class="uu-btn uu-btn-outline uu-btn-sm">&larr; {% trans "My Trips & Vehicles" %}</a>
+</div>
+
+<div class="uu-grid-2">
+  <div class="uu-card uu-slider-card" id="uu-trip-slider">
+    <div class="uu-slider-top">
+      <div class="uu-unit-toggle" role="tablist">
+        <button type="button" class="uu-unit-btn is-active" data-trip-slide="0">{% trans "Transport Photo" %}</button>
+        <button type="button" class="uu-unit-btn" data-trip-slide="1">{% trans "Tractor Photo" %}</button>
+        <button type="button" class="uu-unit-btn" data-trip-slide="2">{% trans "Van Photo" %}</button>
+        <button type="button" class="uu-unit-btn" data-trip-slide="3">{% trans "Google Maps" %}</button>
+      </div>
+      <a href="https://www.google.com/maps/dir/?api=1&amp;origin={{ trip.pickup_lat }},{{ trip.pickup_lng }}&amp;destination={{ trip.drop_lat }},{{ trip.drop_lng }}" target="_blank" rel="noopener" class="uu-btn uu-btn-outline uu-btn-sm">
+        {% trans "Google Maps Directions" %} &#8599;
+      </a>
+    </div>
+
+    <div class="uu-slider-stage">
+      <div class="uu-slide is-active" data-trip-panel="0">
+        <img src="{% static 'images/transport-fleet.jpg' %}" alt="{% trans 'Farm Produce Logistics' %}" class="uu-slide-fg">
+        <div class="uu-slide-scrim"></div>
+        <div class="uu-slide-caption">
+          <h2>{{ trip.pickup_area|ta_text }} &rarr; {{ trip.drop_area|ta_text }}</h2>
+          <p>{{ trip.vehicle.vehicle_number }} &bull; {{ trip.vehicle.get_vehicle_type_display }}</p>
+        </div>
+      </div>
+
+      <div class="uu-slide" data-trip-panel="1">
+        <img src="{% static 'images/transport-tractor.jpg' %}" alt="{% trans 'Tractor Haulage' %}" class="uu-slide-fg">
+        <div class="uu-slide-scrim"></div>
+        <div class="uu-slide-caption">
+          <h2>{% trans "Tractor Haulage" %}</h2>
+          <p>{{ trip.pickup_area|ta_text }} &rarr; {{ trip.drop_area|ta_text }}</p>
+        </div>
+      </div>
+
+      <div class="uu-slide" data-trip-panel="2">
+        <img src="{% static 'images/transport-van.jpg' %}" alt="{% trans 'Market Drop Delivery' %}" class="uu-slide-fg">
+        <div class="uu-slide-scrim"></div>
+        <div class="uu-slide-caption">
+          <h2>{% trans "Market Drop Delivery" %}</h2>
+          <p>{{ trip.pickup_area|ta_text }} &rarr; {{ trip.drop_area|ta_text }}</p>
+        </div>
+      </div>
+
+      <div class="uu-slide" data-trip-panel="3">
+        <iframe title="Google Maps Route" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                style="width:100%;height:100%;border:0;"
+                src="https://maps.google.com/maps?saddr={{ trip.pickup_lat }},{{ trip.pickup_lng }}&amp;daddr={{ trip.drop_lat }},{{ trip.drop_lng }}&amp;output=embed"></iframe>
+      </div>
+
+      <button type="button" class="uu-slide-nav uu-slide-prev" aria-label="{% trans 'Previous slide' %}" onclick="moveTripSlide(-1)">&lsaquo;</button>
+      <button type="button" class="uu-slide-nav uu-slide-next" aria-label="{% trans 'Next slide' %}" onclick="moveTripSlide(1)">&rsaquo;</button>
+      <div class="uu-slide-dots">
+        <button type="button" class="uu-slide-dot is-active" data-trip-dot="0" aria-label="{% trans 'Transport Photo' %}" onclick="setTripSlide(0)"></button>
+        <button type="button" class="uu-slide-dot" data-trip-dot="1" aria-label="{% trans 'Tractor Photo' %}" onclick="setTripSlide(1)"></button>
+        <button type="button" class="uu-slide-dot" data-trip-dot="2" aria-label="{% trans 'Van Photo' %}" onclick="setTripSlide(2)"></button>
+        <button type="button" class="uu-slide-dot" data-trip-dot="3" aria-label="{% trans 'Google Maps' %}" onclick="setTripSlide(3)"></button>
+      </div>
+    </div>
+  </div>
+
+  <aside style="display:grid;gap:1rem;align-content:start;">
+    <div class="uu-card">
+      <h2>{% trans "Contact Details" %}</h2>
+      <div class="uu-kv-row"><span>{% trans "Transporter" %}</span><strong>{{ trip.transporter.profile.display_name }}</strong></div>
+      <div class="uu-kv-row"><span>{% trans "Driver Phone" %}</span><strong>{% if trip.transporter.profile.contact_phone %}<a href="tel:{{ trip.transporter.profile.contact_phone }}">{{ trip.transporter.profile.contact_phone }}</a>{% else %}-{% endif %}</strong></div>
+      {% if sender %}
+        <div class="uu-kv-row"><span>{% trans "Sender" %}</span><strong>{{ sender.profile.display_name }}</strong></div>
+        <div class="uu-kv-row"><span>{% trans "Sender Phone" %}</span><strong>{% if sender.profile.contact_phone %}<a href="tel:{{ sender.profile.contact_phone }}">{{ sender.profile.contact_phone }}</a>{% else %}-{% endif %}</strong></div>
+      {% endif %}
+      {% if receiver %}
+        <div class="uu-kv-row"><span>{% trans "Receiver" %}</span><strong>{{ receiver.profile.display_name }}</strong></div>
+        <div class="uu-kv-row"><span>{% trans "Receiver Phone" %}</span><strong>{% if receiver.profile.contact_phone %}<a href="tel:{{ receiver.profile.contact_phone }}">{{ receiver.profile.contact_phone }}</a>{% else %}-{% endif %}</strong></div>
+      {% endif %}
+      <div class="uu-kv-row"><span>{% trans "Pickup" %}</span><strong>{{ trip.pickup_area|ta_text }}</strong></div>
+      <div class="uu-kv-row"><span>{% trans "Drop" %}</span><strong>{{ trip.drop_area|ta_text }}</strong></div>
+    </div>
+
+    {% if is_driver and trip.status != "delivered" %}
+      <div class="uu-card">
+        <h2>{% trans "Update Trip Status" %}</h2>
+        <div style="display:grid;gap:0.55rem;">
+          {% if trip.status == "assigned" %}
+            <form method="post" action="{% url 'transport:trip_status' trip.pk %}">
+              {% csrf_token %}
+              <input type="hidden" name="status" value="picked_up">
+              <button type="submit" class="uu-btn uu-btn-primary uu-btn-block">{% trans "Mark Picked up" %}</button>
+            </form>
+          {% elif trip.status == "picked_up" %}
+            <form method="post" action="{% url 'transport:trip_status' trip.pk %}">
+              {% csrf_token %}
+              <input type="hidden" name="status" value="in_transit">
+              <button type="submit" class="uu-btn uu-btn-primary uu-btn-block">{% trans "Start Transit" %}</button>
+            </form>
+          {% elif trip.status == "in_transit" %}
+            <form method="post" action="{% url 'transport:trip_status' trip.pk %}">
+              {% csrf_token %}
+              <input type="hidden" name="status" value="delivered">
+              <button type="submit" class="uu-btn uu-btn-primary uu-btn-block">{% trans "Mark Delivered" %}</button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function () {
+    var idx = 0;
+    var total = 4;
+    var paused = false;
+    var timer = null;
+
+    function resetTimer() {
+      if (timer) clearInterval(timer);
+      timer = setInterval(function () {
+        if (!paused) window.setTripSlide(idx + 1, false);
+      }, 10000);
+    }
+
+    window.setTripSlide = function (n, userAction) {
+      idx = (n + total) % total;
+      var panels = document.querySelectorAll("[data-trip-panel]");
+      var tabs = document.querySelectorAll("[data-trip-slide]");
+      var dots = document.querySelectorAll("[data-trip-dot]");
+      for (var i = 0; i < total; i++) {
+        if (panels[i]) panels[i].classList.toggle("is-active", i === idx);
+        if (tabs[i]) tabs[i].classList.toggle("is-active", i === idx);
+        if (dots[i]) dots[i].classList.toggle("is-active", i === idx);
+      }
+      if (userAction !== false) resetTimer();
+    };
+    window.moveTripSlide = function (delta) { window.setTripSlide(idx + delta, true); };
+
+    document.addEventListener("DOMContentLoaded", function () {
+      var tabs = document.querySelectorAll("[data-trip-slide]");
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].addEventListener("click", function () {
+          window.setTripSlide(parseInt(this.getAttribute("data-trip-slide"), 10), true);
+        });
+      }
+      var slider = document.getElementById("uu-trip-slider");
+      if (slider) {
+        slider.addEventListener("mouseenter", function () { paused = true; });
+        slider.addEventListener("mouseleave", function () { paused = false; });
+      }
+      resetTimer();
+    });
+  })();
+</script>
+{% endblock %}

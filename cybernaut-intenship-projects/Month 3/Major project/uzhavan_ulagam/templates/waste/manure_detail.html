@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras %}
+
+{% block title %}{{ listing.get_manure_type_display }} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:1rem;">
+  <a href="{% url 'waste:manure_market' %}" class="uu-btn uu-btn-outline uu-btn-sm">&larr; {% trans "Natural Manure Market" %}</a>
+</div>
+
+<div class="uu-grid-2">
+  <article class="uu-card">
+    <div class="uu-listing-media" style="height:290px;border-radius:var(--radius-sm);margin-bottom:1rem;">
+      <img src="{{ listing.photo_url }}" alt="{{ listing.get_manure_type_display }}">
+      <div class="uu-media-scrim"></div>
+      <span class="uu-grade-pill uu-grade-A">{{ listing.get_manure_type_display }}</span>
+      {% if listing.uploaded_photo %}<span class="uu-photo-tag">{% trans "Farm photo" %}</span>{% endif %}
+    </div>
+    <div class="uu-section-head">
+      <div>
+        <h1>{{ listing.get_manure_type_display }}</h1>
+        <span class="uu-badge">{{ listing.readable_id }}</span>
+      </div>
+      <div class="uu-price">₹{{ listing.price_per_kg }} <small>/ {{ listing.unit }}</small></div>
+    </div>
+    <div class="uu-table-wrap">
+      <table class="uu-table">
+        <tbody>
+          <tr><th>{% trans "Farm" %}</th><td>{{ listing.farm_owner.profile.display_name }}</td></tr>
+          <tr><th>{% trans "Category" %}</th><td>{{ listing.get_category_display }}</td></tr>
+          <tr>
+            <th>{% trans "Contact" %}</th>
+            <td>{% if listing.farm_owner.profile.contact_phone %}<a href="tel:{{ listing.farm_owner.profile.contact_phone }}"><strong>{{ listing.farm_owner.profile.contact_phone }}</strong></a>{% else %}-{% endif %}</td>
+          </tr>
+          <tr><th>{% trans "Village / area" %}</th><td>{{ listing.village_area|ta_text }}</td></tr>
+          <tr><th>{% trans "Available" %}</th><td><strong>{{ listing.available_qty_kg }} / {{ listing.initial_qty_kg }} {{ listing.unit }}</strong></td></tr>
+          {% if listing.notes %}<tr><th>{% trans "Note" %}</th><td>{{ listing.notes }}</td></tr>{% endif %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <aside class="uu-card">
+    {% if is_owner %}
+      <h2>{% trans "Your manure listing" %}</h2>
+      <p style="color:var(--text-muted);">{% trans "You own this listing, so you cannot order from yourself." %}</p>
+      <a href="{% url 'waste:manure_orders' %}" class="uu-btn uu-btn-primary uu-btn-block">{% trans "Manage Manure Orders" %}</a>
+    {% elif not user.is_authenticated %}
+      <h2>{% trans "Order natural manure" %}</h2>
+      <a href="{% url 'core:login' %}?next={{ request.path }}" class="uu-btn uu-btn-primary uu-btn-block">{% trans "Sign in to Order" %}</a>
+    {% elif can_order %}
+      <h2>{% trans "Order Natural Manure" %}</h2>
+      <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+          {% if field.is_hidden %}
+            {{ field }}
+          {% else %}
+            <div class="uu-field">
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {% if field.errors %}<ul class="uu-errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+        <button type="submit" class="uu-btn uu-btn-primary uu-btn-block">{% trans "Confirm Manure Order" %}</button>
+      </form>
+    {% else %}
+      <h2>{% trans "Unavailable" %}</h2>
+      <p style="color:var(--text-muted);">{% trans "Out of stock." %}</p>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

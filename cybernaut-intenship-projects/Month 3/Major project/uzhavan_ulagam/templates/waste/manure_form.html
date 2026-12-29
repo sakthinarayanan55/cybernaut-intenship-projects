@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "List" %} {{ farm_type_label }} {% trans "Product" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div style="max-width:610px;margin:0 auto 0.75rem auto;display:flex;gap:0.5rem;flex-wrap:wrap;">
+  <a href="{% url 'core:farm_home' %}" class="uu-btn uu-btn-outline uu-btn-sm">&larr; {{ farm_type_label }} {% trans "Farm Dashboard" %}</a>
+</div>
+
+<div class="uu-card uu-form-card">
+  <h1>{% trans "List" %} {{ farm_type_label }} {% trans "Product" %}</h1>
+  <p style="color:var(--text-muted);margin-bottom:1.25rem;">
+    {% if allowed_product_labels %}
+      {% trans "Allowed products for your farm" %}: <strong>{{ allowed_product_labels|join:", " }}</strong>
+    {% else %}
+      {% trans "List your farm's own products and organic manure." %}
+    {% endif %}
+  </p>
+
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% for field in form %}
+      {% if field.is_hidden %}
+        {{ field }}
+      {% elif field.name == "photo_file" %}
+        <div class="uu-field uu-photo-drop">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          <div class="uu-help" data-photo-status="manure"></div>
+          <img class="uu-photo-preview" data-photo-preview="manure" alt="Preview">
+          {% if field.errors %}<ul class="uu-errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      {% else %}
+        <div class="uu-field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<ul class="uu-errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+    <button type="submit" class="uu-btn uu-btn-primary uu-btn-block">{% trans "Publish Manure Listing" %}</button>
+  </form>
+
+  <datalist id="uu-manure-options">
+    {% for key, label in form.manure_options %}
+      <option value="{{ label }}"></option>
+    {% endfor %}
+  </datalist>
+  <datalist id="uu-manure-price-presets">
+    <option value="5"></option><option value="8"></option><option value="10"></option>
+    <option value="12"></option><option value="15"></option><option value="20"></option>
+  </datalist>
+  <datalist id="uu-manure-qty-presets">
+    <option value="50"></option><option value="100"></option><option value="200"></option>
+    <option value="500"></option><option value="1000"></option>
+  </datalist>
+</div>
+{% endblock %}

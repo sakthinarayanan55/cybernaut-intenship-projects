@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Orders & Bookings" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div class="uu-section-head">
+  <div>
+    <h1>{% trans "Orders & Bookings" %}</h1>
+    <p style="color:var(--text-muted);margin:0;">{% trans "Filter, track, pay, refund, and download invoices for all vegetable orders." %}</p>
+  </div>
+  <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+    <a href="{% url 'payments:invoices_list' %}" class="uu-btn uu-btn-outline">{% trans "Invoices" %}</a>
+    <a href="{% url 'payments:history' %}" class="uu-btn uu-btn-outline">{% trans "Payments" %}</a>
+    <a href="{% url 'market:browse' %}" class="uu-btn uu-btn-primary">{% trans "Browse Market & Book" %}</a>
+  </div>
+</div>
+
+<!-- Status Filters, Search & Date Range -->
+<form method="get" class="uu-card uu-filter-bar" style="margin-bottom:1.5rem;">
+  <div>
+    <label>{% trans "Search" %}</label>
+    <input type="text" name="q" value="{{ filters.q }}" class="uu-input" placeholder="{% trans 'Order ID / user / veg' %}">
+  </div>
+  <div>
+    <label>{% trans "Status" %}</label>
+    <select name="status" class="uu-input">
+      {% for code, label in status_choices %}
+        <option value="{{ code }}" {% if filters.status == code %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label>{% trans "From Date" %}</label>
+    <input type="date" name="date_from" value="{{ filters.date_from }}" class="uu-input">
+  </div>
+  <div>
+    <label>{% trans "To Date" %}</label>
+    <input type="date" name="date_to" value="{{ filters.date_to }}" class="uu-input">
+  </div>
+  <button type="submit" class="uu-btn uu-btn-primary">{% trans "Apply" %}</button>
+  {% if filters.q or filters.status or filters.date_from or filters.date_to %}
+    <a href="{% url 'market:orders_list' %}" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "Reset" %}</a>
+  {% endif %}
+</form>
+
+<h2>{% trans "My Bookings" %}</h2>
+{% if my_bookings %}
+  <div class="uu-table-wrap" style="margin-bottom:1rem;">
+    <table class="uu-table">
+      <thead>
+        <tr>
+          <th>{% trans "Order ID" %}</th>
+          <th>{% trans "Vegetable" %}</th>
+          <th>{% trans "Farmer" %}</th>
+          <th>{% trans "Qty (kg)" %}</th>
+          <th>{% trans "Total" %}</th>
+          <th>{% trans "Payment" %}</th>
+          <th>{% trans "Status" %}</th>
+          <th>{% trans "Actions" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ord in my_bookings %}
+          <tr>
+            <td><strong>{{ ord.readable_id }}</strong></td>
+            <td>{{ ord.listing.vegetable.localized_name }}</td>
+            <td>{{ ord.listing.farmer.profile.display_name }}</td>
+            <td>{{ ord.qty_kg }}</td>
+            <td>₹{{ ord.total_price }}</td>
+            <td>
+              <span class="uu-badge{% if ord.payment_status == 'failed' or ord.payment_status == 'refunded' %} uu-badge-danger{% elif ord.payment_status != 'paid' %} uu-badge-warn{% endif %}">
+                {{ ord.get_payment_status_display }}
+              </span>
+            </td>
+            <td><span class="uu-badge{% if ord.status == 'rejected' or ord.status == 'cancelled' or ord.status == 'refunded' %} uu-badge-danger{% endif %}">{{ ord.get_status_display }}</span></td>
+            <td>
+              <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                <a href="{% url 'market:order_detail' ord.pk %}" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "View" %}</a>
+                {% if not ord.is_paid and ord.status != 'cancelled' and ord.status != 'rejected' and ord.status != 'refunded' %}
+                  <a href="{% url 'payments:checkout' 'veg_order' ord.pk %}" class="uu-btn uu-btn-primary uu-btn-sm">{% trans "Pay Now" %}</a>
+                {% endif %}
+                {% with inv=ord.invoices.first %}
+                  {% if inv %}
+                    <a href="{% url 'payments:invoice_pdf' inv.pk %}" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "Invoice" %}</a>
+                  {% endif %}
+                {% endwith %}
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "partials/pagination.html" with page_obj=my_page page_param="page" %}
+{% else %}
+  <div class="uu-empty" style="margin-bottom:2rem;">{% trans "No bookings match the selected filters." %}</div>
+{% endif %}
+
+{% if show_incoming %}
+  <h2 style="margin-top:2rem;">{% if user_role == "admin" %}{% trans "All Marketplace Orders" %}{% else %}{% trans "Incoming Orders on My Listings" %}{% endif %}</h2>
+  {% if incoming_orders %}
+    <div class="uu-table-wrap">
+      <table class="uu-table">
+        <thead>
+          <tr>
+            <th>{% trans "Order ID" %}</th>
+            <th>{% trans "Vegetable" %}</th>
+            <th>{% trans "Buyer" %}</th>
+            <th>{% trans "Qty (kg)" %}</th>
+            <th>{% trans "Total" %}</th>
+            <th>{% trans "Payment" %}</th>
+            <th>{% trans "Status" %}</th>
+            <th>{% trans "Actions" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ord in incoming_orders %}
+            <tr>
+              <td><strong>{{ ord.readable_id }}</strong></td>
+              <td>{{ ord.listing.vegetable.localized_name }}</td>
+              <td>{{ ord.buyer.profile.display_name }}</td>
+              <td>{{ ord.qty_kg }}</td>
+              <td>₹{{ ord.total_price }}</td>
+              <td>
+                <span class="uu-badge{% if ord.payment_status == 'failed' or ord.payment_status == 'refunded' %} uu-badge-danger{% elif ord.payment_status != 'paid' %} uu-badge-warn{% endif %}">
+                  {{ ord.get_payment_status_display }}
+                </span>
+              </td>
+              <td><span class="uu-badge{% if ord.status == 'rejected' or ord.status == 'cancelled' or ord.status == 'refunded' %} uu-badge-danger{% elif ord.status == 'ordered' %} uu-badge-warn{% endif %}">{{ ord.get_status_display }}</span></td>
+              <td>
+                <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                  <a href="{% url 'market:order_detail' ord.pk %}" class="uu-btn uu-btn-primary uu-btn-sm">{% trans "Manage" %}</a>
+                  {% with inv=ord.invoices.first %}
+                    {% if inv %}
+                      <a href="{% url 'payments:invoice_pdf' inv.pk %}" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "Invoice" %}</a>
+                    {% endif %}
+                  {% endwith %}
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include "partials/pagination.html" with page_obj=incoming_page page_param="in_page" %}
+  {% else %}
+    <div class="uu-empty">{% trans "No incoming orders match the selected filters." %}</div>
+  {% endif %}
+{% endif %}
+{% endblock %}

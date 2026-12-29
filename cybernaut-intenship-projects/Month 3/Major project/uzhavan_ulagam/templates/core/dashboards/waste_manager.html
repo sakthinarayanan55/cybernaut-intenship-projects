@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras %}
+
+{% block title %}{% trans "Green Wastage Dashboard" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div class="uu-banner">
+  <div>
+    <h1>{% trans "Green Wastage Dashboard" %}</h1>
+    <p>{{ user.profile.display_name }} &bull; {{ user.profile.village_area|ta_text }}</p>
+  </div>
+  <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+    <a href="{% url 'waste:store' %}" class="uu-btn uu-btn-light">{% trans "Open Wastage Store" %}</a>
+    <a href="{% url 'waste:requests_list' %}" class="uu-btn uu-btn-ghost-light">{% trans "Feed Requests" %}</a>
+    <a href="{% url 'core:export_csv' 'waste_lots' %}" class="uu-btn uu-btn-ghost-light">{% trans "Export CSV" %}</a>
+  </div>
+</div>
+
+<div class="uu-grid-stats">
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Unsorted lots" %}</div>
+    <div class="uu-stat-value">{{ stats.unsorted_lots }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Feed-safe lots" %}</div>
+    <div class="uu-stat-value">{{ stats.feed_safe_lots }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Compost-only lots" %}</div>
+    <div class="uu-stat-value">{{ stats.compost_lots }}</div>
+  </div>
+  <div class="uu-card uu-stat-card">
+    <div class="uu-stat-label">{% trans "Pending farm requests" %}</div>
+    <div class="uu-stat-value">{{ stats.pending_requests }}</div>
+  </div>
+</div>
+
+<h2>{% trans "Recent wastage lots" %}</h2>
+{% if recent_lots %}
+  <div class="uu-table-wrap">
+    <table class="uu-table">
+      <thead>
+        <tr>
+          <th>{% trans "Lot ID" %}</th>
+          <th>{% trans "Vegetable" %}</th>
+          <th>{% trans "Available (kg)" %}</th>
+          <th>{% trans "Disposition" %}</th>
+          <th>{% trans "Status" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for lot in recent_lots %}
+          <tr>
+            <td><a href="{% url 'waste:lot_detail' lot.pk %}"><strong>{{ lot.readable_id }}</strong></a></td>
+            <td>{{ lot.vegetable.localized_name }}</td>
+            <td>{{ lot.available_qty_kg }}</td>
+            <td>{{ lot.get_disposition_display }}</td>
+            <td><span class="uu-badge">{{ lot.get_status_display }}</span></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="uu-empty">{% trans "No wastage lots in store yet." %}</div>
+{% endif %}
+{% endblock %}

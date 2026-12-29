@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras %}
+
+{% block title %}{% trans "Vehicle Bookings" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div class="uu-section-head">
+  <div>
+    <h1>{% trans "Vehicle Bookings" %}</h1>
+    <p style="color:var(--text-muted);margin:0;">{% trans "Direct bookings of tractors, trucks, harvesters, and pickup vans." %}</p>
+  </div>
+  <a href="{% url 'transport:directory' %}" class="uu-btn uu-btn-primary">{% trans "Browse Vehicles" %}</a>
+</div>
+
+{% if bookings %}
+  <div class="uu-table-wrap">
+    <table class="uu-table">
+      <thead>
+        <tr>
+          <th>{% trans "Booking ID" %}</th>
+          <th>{% trans "Vehicle" %}</th>
+          <th>{% trans "Route" %}</th>
+          <th>{% trans "Date" %}</th>
+          <th>{% trans "Fare" %}</th>
+          <th>{% trans "Payment" %}</th>
+          <th>{% trans "Status" %}</th>
+          <th>{% trans "Actions" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in bookings %}
+          <tr>
+            <td><strong>{{ b.readable_id }}</strong></td>
+            <td>{{ b.vehicle.display_name }}<br><span style="font-size:0.78rem;color:var(--text-muted);">{{ b.vehicle.vehicle_number }}</span></td>
+            <td>{{ b.pickup_location|ta_text }} &rarr; {{ b.drop_location|ta_text }}<br><span style="font-size:0.78rem;color:var(--text-muted);">{{ b.distance_km }} km &bull; {{ b.duration_days }}d</span></td>
+            <td>{{ b.booking_date }}</td>
+            <td><strong>₹{{ b.total_price }}</strong></td>
+            <td><span class="uu-badge{% if b.payment_status != 'paid' %} uu-badge-warn{% endif %}">{{ b.get_payment_status_display }}</span></td>
+            <td><span class="uu-badge{% if b.status == 'refunded' or b.status == 'cancelled' %} uu-badge-danger{% endif %}">{{ b.get_status_display }}</span></td>
+            <td>
+              <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                {% if not b.is_paid and b.status == 'pending' %}
+                  <a href="{% url 'payments:checkout' 'transport_booking' b.pk %}" class="uu-btn uu-btn-primary uu-btn-sm">{% trans "Pay Now" %}</a>
+                {% endif %}
+                {% if b.invoice_obj %}
+                  <a href="{% url 'payments:invoice_detail' b.invoice_obj.pk %}" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "View Invoice" %}</a>
+                  <a href="{% url 'payments:invoice_pdf' b.invoice_obj.pk %}" class="uu-btn uu-btn-primary uu-btn-sm">{% trans "PDF" %}</a>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "partials/pagination.html" with page_obj=page_obj %}
+{% else %}
+  <div class="uu-empty">{% trans "No vehicle bookings yet." %}</div>
+{% endif %}
+{% endblock %}

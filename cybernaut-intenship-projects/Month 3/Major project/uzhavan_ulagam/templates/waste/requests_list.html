@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras %}
+
+{% block title %}{% trans "Feed Requests" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div class="uu-section-head">
+  <div>
+    <h1>{% trans "Wastage Feed Requests" %}</h1>
+    <p style="color:var(--text-muted);margin:0;">{% trans "Track your requested feed-safe vegetable lots." %}</p>
+  </div>
+  <a href="{% url 'waste:store' %}" class="uu-btn uu-btn-primary">{% trans "Green Wastage" %}</a>
+</div>
+
+<h2>{% trans "My Feed Requests" %}</h2>
+{% if my_requests %}
+  <div class="uu-table-wrap" style="margin-bottom:2rem;">
+    <table class="uu-table">
+      <thead>
+        <tr>
+          <th>{% trans "Request ID" %}</th>
+          <th>{% trans "Vegetable" %}</th>
+          <th>{% trans "Quantity (kg)" %}</th>
+          <th>{% trans "Drop point" %}</th>
+          <th>{% trans "Status" %}</th>
+          <th>{% trans "Actions" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for req in my_requests %}
+          <tr>
+            <td><strong>{{ req.readable_id }}</strong></td>
+            <td>{{ req.waste_lot.vegetable.localized_name }}</td>
+            <td>{{ req.qty_kg }}</td>
+            <td>{{ req.drop_area|ta_text }}</td>
+            <td><span class="uu-badge{% if req.status == 'rejected' or req.status == 'cancelled' %} uu-badge-danger{% endif %}">{{ req.get_status_display }}</span></td>
+            <td>
+              <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                {% if req.status == "approved" %}
+                  <a href="{% url 'payments:checkout' 'waste_feed' req.pk %}" class="uu-btn uu-btn-primary uu-btn-sm">{% trans "Pay & Invoice" %}</a>
+                {% endif %}
+                {% if req.status == "requested" or req.status == "approved" %}
+                  <form method="post" action="{% url 'waste:request_action' req.pk %}" style="display:inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="cancelled">
+                    <button type="submit" class="uu-btn uu-btn-danger uu-btn-sm">{% trans "Cancel" %}</button>
+                  </form>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="uu-empty" style="margin-bottom:2rem;">{% trans "No feed requests submitted yet." %}</div>
+{% endif %}
+
+{% if is_manager %}
+  <h2>{% trans "All Requests (Manager Approval)" %}</h2>
+  {% if all_requests %}
+    <div class="uu-table-wrap">
+      <table class="uu-table">
+        <thead>
+          <tr>
+            <th>{% trans "Request ID" %}</th>
+            <th>{% trans "Requester" %}</th>
+            <th>{% trans "Vegetable" %}</th>
+            <th>{% trans "Quantity (kg)" %}</th>
+            <th>{% trans "Status" %}</th>
+            <th>{% trans "Actions" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for req in all_requests %}
+            <tr>
+              <td><strong>{{ req.readable_id }}</strong></td>
+              <td>{{ req.farm_owner.profile.display_name }}</td>
+              <td>{{ req.waste_lot.vegetable.localized_name }}</td>
+              <td>{{ req.qty_kg }}</td>
+              <td><span class="uu-badge">{{ req.get_status_display }}</span></td>
+              <td>
+                {% if req.trip %}
+                  <a href="{% url 'transport:trip_detail' req.trip.pk %}" class="uu-btn uu-btn-primary uu-btn-sm">{% trans "Live Map" %}</a>
+                {% elif req.status == "approved" %}
+                  <a href="{% url 'transport:assign_trip' 'waste_request' req.pk %}" class="uu-btn uu-btn-primary uu-btn-sm">{% trans "Assign Transporter" %}</a>
+                {% elif req.status == "requested" %}
+                  <div style="display:flex;gap:0.4rem;">
+                    <form method="post" action="{% url 'waste:request_action' req.pk %}">
+                      {% csrf_token %}
+                      <input type="hidden" name="action" value="approved">
+                      <button type="submit" class="uu-btn uu-btn-primary uu-btn-sm">{% trans "Approve" %}</button>
+                    </form>
+                    <form method="post" action="{% url 'waste:request_action' req.pk %}">
+                      {% csrf_token %}
+                      <input type="hidden" name="action" value="rejected">
+                      <button type="submit" class="uu-btn uu-btn-danger uu-btn-sm">{% trans "Reject" %}</button>
+                    </form>
+                  </div>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="uu-empty">{% trans "No farm requests yet." %}</div>
+  {% endif %}
+{% endif %}
+{% endblock %}

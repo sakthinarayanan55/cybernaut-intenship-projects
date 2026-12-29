@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% trans "My Listings" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div class="uu-section-head">
+  <div>
+    <h1>{% trans "My Vegetable Listings" %}</h1>
+    <p style="color:var(--text-muted);margin:0;">{% trans "Create, edit, or manage your fresh produce stock and prices." %}</p>
+  </div>
+  <a href="{% url 'market:listing_create' %}" class="uu-btn uu-btn-primary">+ {% trans "Create Vegetable Listing" %}</a>
+</div>
+
+{% if listings %}
+  <div class="uu-table-wrap">
+    <table class="uu-table">
+      <thead>
+        <tr>
+          <th>{% trans "ID" %}</th>
+          <th>{% trans "Vegetable" %}</th>
+          <th>{% trans "Grade" %}</th>
+          <th>{% trans "Price / kg" %}</th>
+          <th>{% trans "Available (kg)" %}</th>
+          <th>{% trans "Reserved" %}</th>
+          <th>{% trans "Expiry" %}</th>
+          <th>{% trans "Status" %}</th>
+          <th>{% trans "Actions" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in listings %}
+          <tr>
+            <td><strong>{{ item.readable_id }}</strong></td>
+            <td>
+              <div style="display:flex;align-items:center;gap:0.5rem;">
+                <img src="{% static item.vegetable.image_path %}" alt="" style="width:28px;height:28px;">
+                {{ item.vegetable.localized_name }}
+              </div>
+            </td>
+            <td><span class="uu-badge uu-grade-{{ item.grade }}">{{ item.get_grade_display }}</span></td>
+            <td><strong>₹{{ item.price_per_kg }}</strong></td>
+            <td>{{ item.available_qty_kg }} / {{ item.initial_qty_kg }}</td>
+            <td>{{ item.reserved_qty_kg }}</td>
+            <td><span class="uu-badge" data-expires="{{ item.expires_at|date:'c' }}">&hellip;</span></td>
+            <td><span class="uu-badge{% if item.status == 'expired' %} uu-badge-danger{% endif %}">{{ item.get_status_display }}</span></td>
+            <td>
+              <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                <a href="{% url 'market:listing_edit' item.pk %}" class="uu-btn uu-btn-outline uu-btn-sm">{% trans "Edit" %}</a>
+                <form method="post" action="{% url 'market:listing_delete' item.pk %}" style="display:inline;">
+                  {% csrf_token %}
+                  <button type="submit" class="uu-btn uu-btn-danger uu-btn-sm">{% trans "Delete" %}</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="uu-empty">
+    <h3>{% trans "No listings created yet." %}</h3>
+    <p>{% trans "Publish your first vegetable listing with your own price per kg." %}</p>
+    <a href="{% url 'market:listing_create' %}" class="uu-btn uu-btn-primary">+ {% trans "Create Vegetable Listing" %}</a>
+  </div>
+{% endif %}
+{% endblock %}

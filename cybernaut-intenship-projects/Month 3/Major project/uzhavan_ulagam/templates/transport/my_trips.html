@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% load i18n i18n_extras %}
+
+{% block title %}{% trans "My Trips & Vehicles" %} — உழவன் உலகம்{% endblock %}
+
+{% block content %}
+<div class="uu-banner">
+  <div>
+    <h1>{% trans "My Trips & Vehicles" %}</h1>
+    <p>{% trans "Track vegetable, wastage feed, and manure deliveries in one unified place." %}</p>
+  </div>
+  <a href="{% url 'transport:directory' %}" class="uu-btn uu-btn-light">{% trans "Transport Directory" %}</a>
+</div>
+
+{% if is_transporter %}
+  <div class="uu-card" style="margin-bottom:1.5rem;">
+    <h2>{% trans "Add Vehicle" %}</h2>
+    <form method="post" class="uu-filter-bar" style="margin-bottom:0;">
+      {% csrf_token %}
+      <div>
+        <label>{% trans "Vehicle number (demo)" %}</label>
+        <input type="text" name="vehicle_number" class="uu-input" placeholder="TN-38-UU-4455" required>
+      </div>
+      <div>
+        <label>{% trans "Vehicle type (select or type)" %}</label>
+        <input type="text" name="vehicle_type" list="uu-vehicle-type-options" class="uu-input" placeholder="{% trans 'e.g. Tractor / Mini Truck' %}" autocomplete="off" required>
+      </div>
+      <div>
+        <label>{% trans "Capacity (kg)" %}</label>
+        <input type="number" name="capacity_kg" list="uu-capacity-presets" class="uu-input" min="10" step="10" value="800" required>
+      </div>
+      <div>
+        <label>{% trans "Rent for 10 km (₹)" %}</label>
+        <input type="number" name="rent_per_10km" list="uu-rent-presets" class="uu-input" min="0" step="10" placeholder="e.g. 350" required>
+      </div>
+      <button type="submit" class="uu-btn uu-btn-primary">{% trans "Add Vehicle" %}</button>
+    </form>
+    <datalist id="uu-vehicle-type-options">
+      {% for code, label in vehicle_types %}<option value="{{ label }}"></option>{% endfor %}
+    </datalist>
+    <datalist id="uu-capacity-presets">
+      <option value="500"></option><option value="800"></option><option value="1000"></option>
+      <option value="1200"></option><option value="2000"></option><option value="2500"></option>
+    </datalist>
+    <datalist id="uu-rent-presets">
+      <option value="200"></option><option value="280"></option><option value="350"></option>
+      <option value="450"></option><option value="500"></option><option value="750"></option>
+    </datalist>
+
+    {% if vehicles %}
+      <div class="uu-table-wrap" style="margin-top:1.1rem;">
+        <table class="uu-table">
+          <thead>
+            <tr>
+              <th>{% trans "Vehicle number" %}</th>
+              <th>{% trans "Vehicle type" %}</th>
+              <th>{% trans "Capacity (kg)" %}</th>
+              <th>{% trans "Rent for 10 km (₹)" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for v in vehicles %}
+              <tr>
+                <td><strong>{{ v.vehicle_number }}</strong></td>
+                <td>{{ v.get_vehicle_type_display }}</td>
+                <td>{{ v.capacity_kg|floatformat:0 }} kg</td>
+                <td><span class="uu-badge">₹{{ v.rent_per_10km|floatformat:0 }} / 10 km</span></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  </div>
+{% endif %}
+
+<h2>{% trans "Trips" %}</h2>
+{% if trips %}
+  <div class="uu-table-wrap">
+    <table class="uu-table">
+      <thead>
+        <tr>
+          <th>{% trans "Trip ID" %}</th>
+          <th>{% trans "Service" %}</th>
+          <th>{% trans "Transporter" %}</th>
+          <th>{% trans "Contact" %}</th>
+          <th>{% trans "Pickup" %}</th>
+          <th>{% trans "Drop" %}</th>
+          <th>{% trans "Status" %}</th>
+          <th>{% trans "Actions" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in trips %}
+          <tr>
+            <td><strong>{{ t.readable_id }}</strong></td>
+            <td>{{ t.get_service_type_display }}</td>
+            <td>{{ t.transporter.profile.display_name }}</td>
+            <td>{{ t.transporter.profile.contact_phone|default:"-" }}</td>
+            <td>{{ t.pickup_area|ta_text }}</td>
+            <td>{{ t.drop_area|ta_text }}</td>
+            <td><span class="uu-badge">{{ t.get_status_display }}</span></td>
+            <td><a href="{% url 'transport:trip_detail' t.pk %}" class="uu-btn uu-btn-primary uu-btn-sm">{% trans "Live Map" %}</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="uu-empty">{% trans "No trips assigned yet." %}</div>
+{% endif %}
+{% endblock %}

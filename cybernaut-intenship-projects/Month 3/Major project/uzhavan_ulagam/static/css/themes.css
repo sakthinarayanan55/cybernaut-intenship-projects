@@ -1,0 +1,402 @@
+/* ==========================================================
+   உழவன் உலகம் — FarmSetu-Inspired Clean Editorial Theme Tokens
+   Light mode: calm warm farm linen (#f7f5ee), crisp white cards,
+   deep forest green (#1b5e36), delicate hairline borders.
+   Dark mode: keeps every section's distinct identity.
+   ========================================================== */
+
+:root {
+  --font-sans: "Inter", "Noto Sans Tamil", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Source Serif 4", "Noto Serif Tamil", Georgia, "Times New Roman", serif;
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.12);
+  --border-hover: #9ca3af;
+  --focus-ring: rgba(17, 24, 39, 0.07);
+}
+
+html[data-theme="dark"] {
+  --border-hover: #525d6d;
+  --focus-ring: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- 1. Market & Home (Green, Warm White, Crisp Ink) ---------- */
+html[data-section="market"][data-theme="light"],
+html:not([data-theme])[data-section="market"] {
+  --bg: #f6f4ec;
+  --bg-pattern: none;
+  --surface: #ffffff;
+  --surface-2: #efece2;
+  --text: #161d17;
+  --text-muted: #606c62;
+  --border: #d1d5db;
+  --primary: #1b5e36;
+  --primary-hover: #144929;
+  --primary-text: #ffffff;
+  --accent: #1b5e36;
+  --hero-grad: linear-gradient(135deg, #102e1c 0%, #1b5e36 100%);
+  --hero-text: #ffffff;
+  --hero-muted: #d6e9dc;
+  --nav-bg: #ffffff;
+  --nav-text: #161d17;
+  --nav-muted: #647066;
+  --nav-border: #d1d5db;
+  --nav-track: #f1eee5;
+  --nav-active-bg: #ffffff;
+  --nav-active-text: #161d17;
+  --badge-bg: #e7f3eb;
+  --badge-text: #144929;
+  --grade-a-bg: #163020;
+  --grade-a-text: #ffffff;
+  --grade-b-bg: #fef3c7;
+  --grade-b-text: #78350f;
+  --grade-c-bg: #e5e7eb;
+  --grade-c-text: #1f2937;
+  --danger: #b91c1c;
+  --danger-bg: #fee2e2;
+  --warn: #92400e;
+  --warn-bg: #fef3c7;
+  --heading-font: var(--font-display);
+}
+
+html[data-section="market"][data-theme="dark"] {
+  --bg: #080c09;
+  --bg-pattern: none;
+  --surface: #111813;
+  --surface-2: #18231b;
+  --text: #eef5ef;
+  --text-muted: #99ad9d;
+  --border: #374151;
+  --primary: #22c55e;
+  --primary-hover: #4ade80;
+  --primary-text: #041409;
+  --accent: #4ade80;
+  --hero-grad: linear-gradient(135deg, #07190e 0%, #154c2b 100%);
+  --hero-text: #f0fdf4;
+  --hero-muted: #b1dfc0;
+  --nav-bg: #0d140f;
+  --nav-text: #eef5ef;
+  --nav-muted: #96ab9b;
+  --nav-border: #374151;
+  --nav-track: #18231b;
+  --nav-active-bg: #243829;
+  --nav-active-text: #f0fdf4;
+  --badge-bg: #15351f;
+  --badge-text: #86efac;
+  --grade-a-bg: #0f2618;
+  --grade-a-text: #bbf7d0;
+  --grade-b-bg: #3b2a06;
+  --grade-b-text: #fcd34d;
+  --grade-c-bg: #1f2937;
+  --grade-c-text: #cbd5e1;
+  --danger: #f87171;
+  --danger-bg: #3b0d0d;
+  --warn: #fbbf24;
+  --warn-bg: #382605;
+  --heading-font: var(--font-display);
+}
+
+/* ---------- 2. Waste section (unified theme matching Market & Farm) ---------- */
+html[data-section="waste"][data-theme="light"] {
+  --bg: #f6f4ec;
+  --bg-pattern: none;
+  --surface: #ffffff;
+  --surface-2: #efece2;
+  --text: #161d17;
+  --text-muted: #606c62;
+  --border: #d1d5db;
+  --primary: #1b5e36;
+  --primary-hover: #144929;
+  --primary-text: #ffffff;
+  --accent: #1b5e36;
+  --hero-grad: linear-gradient(135deg, #102e1c 0%, #1b5e36 100%);
+  --hero-text: #ffffff;
+  --hero-muted: #d6e9dc;
+  --nav-bg: #ffffff;
+  --nav-text: #161d17;
+  --nav-muted: #647066;
+  --nav-border: #d1d5db;
+  --nav-track: #f1eee5;
+  --nav-active-bg: #ffffff;
+  --nav-active-text: #161d17;
+  --badge-bg: #e7f3eb;
+  --badge-text: #144929;
+  --grade-a-bg: #163020;
+  --grade-a-text: #ffffff;
+  --grade-b-bg: #fef3c7;
+  --grade-b-text: #78350f;
+  --grade-c-bg: #e5e7eb;
+  --grade-c-text: #1f2937;
+  --danger: #b91c1c;
+  --danger-bg: #fee2e2;
+  --warn: #92400e;
+  --warn-bg: #fef3c7;
+  --heading-font: var(--font-display);
+}
+
+html[data-section="waste"][data-theme="dark"] {
+  --bg: #080c09;
+  --bg-pattern: none;
+  --surface: #111813;
+  --surface-2: #18231b;
+  --text: #eef5ef;
+  --text-muted: #99ad9d;
+  --border: #374151;
+  --primary: #22c55e;
+  --primary-hover: #4ade80;
+  --primary-text: #041409;
+  --accent: #4ade80;
+  --hero-grad: linear-gradient(135deg, #07190e 0%, #154c2b 100%);
+  --hero-text: #f0fdf4;
+  --hero-muted: #b1dfc0;
+  --nav-bg: #0d140f;
+  --nav-text: #eef5ef;
+  --nav-muted: #96ab9b;
+  --nav-border: #374151;
+  --nav-track: #18231b;
+  --nav-active-bg: #243829;
+  --nav-active-text: #f0fdf4;
+  --badge-bg: #15351f;
+  --badge-text: #86efac;
+  --grade-a-bg: #0f2618;
+  --grade-a-text: #bbf7d0;
+  --grade-b-bg: #3b2a06;
+  --grade-b-text: #fcd34d;
+  --grade-c-bg: #1f2937;
+  --grade-c-text: #cbd5e1;
+  --danger: #f87171;
+  --danger-bg: #3b0d0d;
+  --warn: #fbbf24;
+  --warn-bg: #382605;
+  --heading-font: var(--font-display);
+}
+
+/* ---------- 3. Animal Farm & Manure (unified forest green theme matching Market) ---------- */
+html[data-section="farm"][data-theme="light"] {
+  --bg: #f6f4ec;
+  --bg-pattern: none;
+  --surface: #ffffff;
+  --surface-2: #efece2;
+  --text: #161d17;
+  --text-muted: #606c62;
+  --border: #d1d5db;
+  --primary: #1b5e36;
+  --primary-hover: #144929;
+  --primary-text: #ffffff;
+  --accent: #1b5e36;
+  --hero-grad: linear-gradient(135deg, #102e1c 0%, #1b5e36 100%);
+  --hero-text: #ffffff;
+  --hero-muted: #d6e9dc;
+  --nav-bg: #ffffff;
+  --nav-text: #161d17;
+  --nav-muted: #647066;
+  --nav-border: #d1d5db;
+  --nav-track: #f1eee5;
+  --nav-active-bg: #ffffff;
+  --nav-active-text: #161d17;
+  --badge-bg: #e7f3eb;
+  --badge-text: #144929;
+  --grade-a-bg: #163020;
+  --grade-a-text: #ffffff;
+  --grade-b-bg: #fef3c7;
+  --grade-b-text: #78350f;
+  --grade-c-bg: #e5e7eb;
+  --grade-c-text: #1f2937;
+  --danger: #b91c1c;
+  --danger-bg: #fee2e2;
+  --warn: #92400e;
+  --warn-bg: #fef3c7;
+  --heading-font: var(--font-display);
+}
+
+html[data-section="farm"][data-theme="dark"] {
+  --bg: #080c09;
+  --bg-pattern: none;
+  --surface: #111813;
+  --surface-2: #18231b;
+  --text: #eef5ef;
+  --text-muted: #99ad9d;
+  --border: #374151;
+  --primary: #22c55e;
+  --primary-hover: #4ade80;
+  --primary-text: #041409;
+  --accent: #4ade80;
+  --hero-grad: linear-gradient(135deg, #07190e 0%, #154c2b 100%);
+  --hero-text: #f0fdf4;
+  --hero-muted: #b1dfc0;
+  --nav-bg: #0d140f;
+  --nav-text: #eef5ef;
+  --nav-muted: #96ab9b;
+  --nav-border: #374151;
+  --nav-track: #18231b;
+  --nav-active-bg: #243829;
+  --nav-active-text: #f0fdf4;
+  --badge-bg: #15351f;
+  --badge-text: #86efac;
+  --grade-a-bg: #0f2618;
+  --grade-a-text: #bbf7d0;
+  --grade-b-bg: #3b2a06;
+  --grade-b-text: #fcd34d;
+  --grade-c-bg: #1f2937;
+  --grade-c-text: #cbd5e1;
+  --danger: #f87171;
+  --danger-bg: #3b0d0d;
+  --warn: #fbbf24;
+  --warn-bg: #382605;
+  --heading-font: var(--font-display);
+}
+
+/* ---------- 4. Transport (unified theme matching Market & Farm) ---------- */
+html[data-section="transport"][data-theme="light"] {
+  --bg: #f6f4ec;
+  --bg-pattern: none;
+  --surface: #ffffff;
+  --surface-2: #efece2;
+  --text: #161d17;
+  --text-muted: #606c62;
+  --border: #d1d5db;
+  --primary: #1b5e36;
+  --primary-hover: #144929;
+  --primary-text: #ffffff;
+  --accent: #1b5e36;
+  --hero-grad: linear-gradient(135deg, #102e1c 0%, #1b5e36 100%);
+  --hero-text: #ffffff;
+  --hero-muted: #d6e9dc;
+  --nav-bg: #ffffff;
+  --nav-text: #161d17;
+  --nav-muted: #647066;
+  --nav-border: #d1d5db;
+  --nav-track: #f1eee5;
+  --nav-active-bg: #ffffff;
+  --nav-active-text: #161d17;
+  --badge-bg: #e7f3eb;
+  --badge-text: #144929;
+  --grade-a-bg: #163020;
+  --grade-a-text: #ffffff;
+  --grade-b-bg: #fef3c7;
+  --grade-b-text: #78350f;
+  --grade-c-bg: #e5e7eb;
+  --grade-c-text: #1f2937;
+  --danger: #b91c1c;
+  --danger-bg: #fee2e2;
+  --warn: #92400e;
+  --warn-bg: #fef3c7;
+  --heading-font: var(--font-display);
+}
+
+html[data-section="transport"][data-theme="dark"] {
+  --bg: #080c09;
+  --bg-pattern: none;
+  --surface: #111813;
+  --surface-2: #18231b;
+  --text: #eef5ef;
+  --text-muted: #99ad9d;
+  --border: #374151;
+  --primary: #22c55e;
+  --primary-hover: #4ade80;
+  --primary-text: #041409;
+  --accent: #4ade80;
+  --hero-grad: linear-gradient(135deg, #07190e 0%, #154c2b 100%);
+  --hero-text: #f0fdf4;
+  --hero-muted: #b1dfc0;
+  --nav-bg: #0d140f;
+  --nav-text: #eef5ef;
+  --nav-muted: #96ab9b;
+  --nav-border: #374151;
+  --nav-track: #18231b;
+  --nav-active-bg: #243829;
+  --nav-active-text: #f0fdf4;
+  --badge-bg: #15351f;
+  --badge-text: #86efac;
+  --grade-a-bg: #0f2618;
+  --grade-a-text: #bbf7d0;
+  --grade-b-bg: #3b2a06;
+  --grade-b-text: #fcd34d;
+  --grade-c-bg: #1f2937;
+  --grade-c-text: #cbd5e1;
+  --danger: #f87171;
+  --danger-bg: #3b0d0d;
+  --warn: #fbbf24;
+  --warn-bg: #382605;
+  --heading-font: var(--font-display);
+}
+
+/* ---------- 5. Admin ---------- */
+html[data-section="admin"][data-theme="light"] {
+  --bg: #f6f4ec;
+  --bg-pattern: none;
+  --surface: #ffffff;
+  --surface-2: #efece2;
+  --text: #161d17;
+  --text-muted: #606c62;
+  --border: #d1d5db;
+  --primary: #1b5e36;
+  --primary-hover: #144929;
+  --primary-text: #ffffff;
+  --accent: #1b5e36;
+  --hero-grad: linear-gradient(135deg, #102e1c 0%, #1b5e36 100%);
+  --hero-text: #ffffff;
+  --hero-muted: #d6e9dc;
+  --nav-bg: #ffffff;
+  --nav-text: #161d17;
+  --nav-muted: #647066;
+  --nav-border: #d1d5db;
+  --nav-track: #f1eee5;
+  --nav-active-bg: #ffffff;
+  --nav-active-text: #161d17;
+  --badge-bg: #e7f3eb;
+  --badge-text: #144929;
+  --grade-a-bg: #163020;
+  --grade-a-text: #ffffff;
+  --grade-b-bg: #fef3c7;
+  --grade-b-text: #92400e;
+  --grade-c-bg: #e2e8f0;
+  --grade-c-text: #1e293b;
+  --danger: #b91c1c;
+  --danger-bg: #fee2e2;
+  --warn: #92400e;
+  --warn-bg: #fef3c7;
+  --heading-font: var(--font-display);
+}
+
+html[data-section="admin"][data-theme="dark"] {
+  --bg: #080c09;
+  --bg-pattern: none;
+  --surface: #111813;
+  --surface-2: #18231b;
+  --text: #eef5ef;
+  --text-muted: #99ad9d;
+  --border: #374151;
+  --primary: #22c55e;
+  --primary-hover: #4ade80;
+  --primary-text: #041409;
+  --accent: #4ade80;
+  --hero-grad: linear-gradient(135deg, #07190e 0%, #154c2b 100%);
+  --hero-text: #f0fdf4;
+  --hero-muted: #b1dfc0;
+  --nav-bg: #0d140f;
+  --nav-text: #eef5ef;
+  --nav-muted: #96ab9b;
+  --nav-border: #374151;
+  --nav-track: #18231b;
+  --nav-active-bg: #243829;
+  --nav-active-text: #f0fdf4;
+  --badge-bg: #15351f;
+  --badge-text: #86efac;
+  --grade-a-bg: #0f2618;
+  --grade-a-text: #bbf7d0;
+  --grade-b-bg: #3b2a06;
+  --grade-b-text: #fcd34d;
+  --grade-c-bg: #1f2937;
+  --grade-c-text: #cbd5e1;
+  --danger: #f87171;
+  --danger-bg: #3b0d0d;
+  --warn: #fbbf24;
+  --warn-bg: #382605;
+  --heading-font: var(--font-display);
+}

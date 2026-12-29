@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Invoice {{ invoice.invoice_no }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; color: #1f2937; font-size: 12px; margin: 24px; }
+    h1 { color: #1b5e36; margin: 0 0 4px 0; font-size: 20px; }
+    .head { display: flex; justify-content: space-between; border-bottom: 2px solid #1b5e36; padding-bottom: 10px; margin-bottom: 14px; }
+    .grid { display: flex; gap: 12px; margin-bottom: 14px; }
+    .box { flex: 1; background: #f2f7f4; border: 1px solid #d1dfd6; padding: 10px; border-radius: 6px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+    th { background: #1b5e36; color: #fff; text-align: left; padding: 7px; }
+    td { border: 1px solid #d1dfd6; padding: 7px; }
+    .right { text-align: right; }
+    .totals { width: 260px; margin-left: auto; }
+    .grand td { background: #1b5e36; color: #fff; font-weight: bold; }
+    .muted { color: #4b5563; font-size: 10px; }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <div style="display:flex;align-items:center;gap:12px;">
+      {% if logo_data_uri %}
+        <img src="{{ logo_data_uri }}" alt="Uzhavan Ulagam" style="height:48px;width:auto;object-fit:contain;">
+      {% endif %}
+      <div>
+        <h1>{{ company_name }}</h1>
+        <div>{{ company_address }}</div>
+        <div class="muted">GSTIN: {{ company_gstin }} | {{ company_phone }}</div>
+      </div>
+    </div>
+    <div class="right">
+      <strong>{% if invoice.is_b2b %}TAX INVOICE (B2B){% else %}INVOICE (B2C){% endif %}</strong><br>
+      <strong style="font-size:15px;">{{ invoice.invoice_no }}</strong><br>
+      Date: {{ invoice.invoice_date }} | Due: {{ invoice.due_date }}<br>
+      Order Ref: <strong>{{ invoice.order_ref }}</strong>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="box">
+      <strong>SELLER / SUPPLIER</strong><br>
+      {{ invoice.seller_snapshot.business_name|default:invoice.seller_snapshot.name }}<br>
+      {{ invoice.seller_snapshot.address }}<br>
+      Phone: {{ invoice.seller_snapshot.phone }}<br>
+      {% if invoice.seller_snapshot.gstin %}GSTIN: {{ invoice.seller_snapshot.gstin }}{% endif %}
+    </div>
+    <div class="box">
+      <strong>BILL TO / BUYER</strong><br>
+      {{ invoice.buyer_snapshot.business_name|default:invoice.buyer_snapshot.name }}<br>
+      {{ invoice.buyer_snapshot.address }}<br>
+      Phone: {{ invoice.buyer_snapshot.phone }}<br>
+      {% if invoice.buyer_snapshot.gstin %}GSTIN: {{ invoice.buyer_snapshot.gstin }}{% endif %}
+    </div>
+  </div>
+  <table>
+    <thead><tr><th>Item</th><th class="right">Qty</th><th class="right">Unit Price</th><th class="right">GST %</th><th class="right">Tax</th><th class="right">Total</th></tr></thead>
+    <tbody>
+      {% for item in invoice.line_items %}
+        <tr>
+          <td><strong>{{ item.name }}</strong><br><span class="muted">{{ item.description }}</span></td>
+          <td class="right">{{ item.qty }} {{ item.unit }}</td>
+          <td class="right">Rs. {{ item.unit_price }}</td>
+          <td class="right">{{ item.tax_pct }}%</td>
+          <td class="right">Rs. {{ item.tax_amount }}</td>
+          <td class="right">Rs. {{ item.line_total }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <table class="totals">
+    <tr><td>Subtotal</td><td class="right">Rs. {{ invoice.subtotal }}</td></tr>
+    <tr><td>GST / Tax</td><td class="right">Rs. {{ invoice.tax }}</td></tr>
+    <tr><td>Shipping</td><td class="right">Rs. {{ invoice.shipping_charges }}</td></tr>
+    <tr><td>Discount</td><td class="right">- Rs. {{ invoice.discount }}</td></tr>
+    <tr class="grand"><td>GRAND TOTAL</td><td class="right">Rs. {{ invoice.total }}</td></tr>
+  </table>
+  <p><strong>Amount in Words:</strong> {{ invoice.amount_in_words }}</p>
+  <p><strong>Payment:</strong> {{ invoice.payment_method }} | Ref: {{ invoice.payment_ref }} | Status: {{ invoice.get_status_display }}</p>
+  <p class="muted">Computer-generated invoice issued via {{ company_name }}. Support: {{ company_email }}</p>
+</body>
+</html>
